@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/layerai/layer-go/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Features
+
+* campaigns, file lookup by content hash and ORC state in the generated client ([#9](https://github.com/layerai/layer-go/issues/9)) ([b280c8b](https://github.com/layerai/layer-go/commit/b280c8bfca7f6271b89832950aa69dc095f1a689))
+* create, update and delete output scoring rules ([#5](https://github.com/layerai/layer-go/issues/5)) ([1cd233c](https://github.com/layerai/layer-go/commit/1cd233cafa60daa4220d8432da17f24ec6ee7392))
+
 ## [0.3.0](https://github.com/layerai/layer-go/compare/v0.2.0...v0.3.0) (2026-12-16)
 
 

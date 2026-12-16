@@ -29,7 +29,7 @@ import (
 const DefaultBaseURL = "https://api.app.layer.ai/api"
 
 // Version is this SDK's version, sent in the User-Agent.
-const Version = "0.3.0" // x-release-please-version
+const Version = "0.4.0" // x-release-please-version
 
 // Client calls Layer's REST API.
 type Client struct {
