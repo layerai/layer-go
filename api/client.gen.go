@@ -4657,14 +4657,14 @@ type AudioAnchor string
 type AudioEditSection struct {
 	// Anchor Which boundary of the source clip a section's times are measured from.
 	Anchor       *AudioAnchor `json:"anchor,omitempty"`
-	EndSeconds   float32      `json:"end_seconds"`
-	StartSeconds float32      `json:"start_seconds"`
+	EndSeconds   float64      `json:"end_seconds"`
+	StartSeconds float64      `json:"start_seconds"`
 }
 
 // AudioExtension Outpaint: how much audio to add before/after the source clip.
 type AudioExtension struct {
-	AfterSeconds  *float32 `json:"after_seconds,omitempty"`
-	BeforeSeconds *float32 `json:"before_seconds,omitempty"`
+	AfterSeconds  *float64 `json:"after_seconds,omitempty"`
+	BeforeSeconds *float64 `json:"before_seconds,omitempty"`
 }
 
 // AudioOutputFormat Container for a delivered audio file.
@@ -4818,10 +4818,10 @@ type BaseModelCapabilitiesREST struct {
 	DurationSeconds *[]int `json:"duration_seconds,omitempty"`
 
 	// DurationSecondsMax Audio models: longest clip this model generates, in seconds. Pass duration_seconds between the min and max; a request outside them is refused.
-	DurationSecondsMax nullable.Nullable[float32] `json:"duration_seconds_max,omitempty"`
+	DurationSecondsMax nullable.Nullable[float64] `json:"duration_seconds_max,omitempty"`
 
 	// DurationSecondsMin Audio models: shortest clip this model generates, in seconds.
-	DurationSecondsMin nullable.Nullable[float32] `json:"duration_seconds_min,omitempty"`
+	DurationSecondsMin nullable.Nullable[float64] `json:"duration_seconds_min,omitempty"`
 
 	// DurationSecondsRequired This model has no default clip length; without duration_seconds the shortest is used.
 	DurationSecondsRequired *bool `json:"duration_seconds_required,omitempty"`
@@ -4974,7 +4974,7 @@ type BaseModelDetail struct {
 	Name string `json:"name"`
 
 	// PricePerUnit CU cost per measurement unit.
-	PricePerUnit nullable.Nullable[float32] `json:"price_per_unit,omitempty"`
+	PricePerUnit nullable.Nullable[float64] `json:"price_per_unit,omitempty"`
 
 	// PriceUnit Measurement unit, e.g. megapixel, second, generation.
 	PriceUnit nullable.Nullable[string] `json:"price_unit,omitempty"`
@@ -5007,7 +5007,7 @@ type BaseModelSummary struct {
 	Name string `json:"name"`
 
 	// PricePerUnit CU cost per measurement unit.
-	PricePerUnit nullable.Nullable[float32] `json:"price_per_unit,omitempty"`
+	PricePerUnit nullable.Nullable[float64] `json:"price_per_unit,omitempty"`
 
 	// PriceUnit Measurement unit, e.g. megapixel, second, generation.
 	PriceUnit nullable.Nullable[string] `json:"price_unit,omitempty"`
@@ -5090,29 +5090,29 @@ type BodyStartDeviceLogin struct {
 
 // CameraRotationDelta defines model for CameraRotationDelta.
 type CameraRotationDelta struct {
-	PitchDelta nullable.Nullable[float32] `json:"pitch_delta,omitempty"`
-	RollDelta  nullable.Nullable[float32] `json:"roll_delta,omitempty"`
-	YawDelta   nullable.Nullable[float32] `json:"yaw_delta,omitempty"`
+	PitchDelta nullable.Nullable[float64] `json:"pitch_delta,omitempty"`
+	RollDelta  nullable.Nullable[float64] `json:"roll_delta,omitempty"`
+	YawDelta   nullable.Nullable[float64] `json:"yaw_delta,omitempty"`
 }
 
 // CameraTrajectoryKeyframe One orbit-camera pose at a normalized point in a generated clip.
 type CameraTrajectoryKeyframe struct {
-	Azimuth   float32 `json:"azimuth"`
-	Distance  float32 `json:"distance"`
-	Elevation float32 `json:"elevation"`
-	Time      float32 `json:"time"`
+	Azimuth   float64 `json:"azimuth"`
+	Distance  float64 `json:"distance"`
+	Elevation float64 `json:"elevation"`
+	Time      float64 `json:"time"`
 }
 
 // CameraTransformDelta Relative adjustments to apply to an existing origin-locked orbit camera state.
 type CameraTransformDelta struct {
-	DistanceDelta nullable.Nullable[float32]             `json:"distance_delta,omitempty"`
+	DistanceDelta nullable.Nullable[float64]             `json:"distance_delta,omitempty"`
 	RotationDelta nullable.Nullable[CameraRotationDelta] `json:"rotation_delta,omitempty"`
 	ZoomDelta     nullable.Nullable[CameraZoomDelta]     `json:"zoom_delta,omitempty"`
 }
 
 // CameraZoomDelta defines model for CameraZoomDelta.
 type CameraZoomDelta struct {
-	FovYDelta nullable.Nullable[float32] `json:"fov_y_delta,omitempty"`
+	FovYDelta nullable.Nullable[float64] `json:"fov_y_delta,omitempty"`
 }
 
 // CancelTrainingRunResponse defines model for CancelTrainingRunResponse.
@@ -5282,7 +5282,7 @@ type CreateSessionBody struct {
 // DailyUsage defines model for DailyUsage.
 type DailyUsage struct {
 	// CreativeUnits Creative Units consumed on this day across all models.
-	CreativeUnits float32 `json:"creative_units"`
+	CreativeUnits float64 `json:"creative_units"`
 
 	// Date Calendar day (UTC), ISO format YYYY-MM-DD.
 	Date string `json:"date"`
@@ -5340,16 +5340,16 @@ type EstimateForgePriceOutput struct {
 	AllowNegativeBalance *bool `json:"allow_negative_balance,omitempty"`
 
 	// EstimatedPriceCreativeUnits Total estimated Creative Units price for this run.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// EstimatedRemainingBalanceCreativeUnits Usable balance after subtracting the estimated price. Can be negative.
-	EstimatedRemainingBalanceCreativeUnits float32 `json:"estimated_remaining_balance_creative_units"`
+	EstimatedRemainingBalanceCreativeUnits float64 `json:"estimated_remaining_balance_creative_units"`
 
 	// HasSufficientCreativeUnits Whether the workspace has enough available Creative Units to cover the estimated price.
 	HasSufficientCreativeUnits bool `json:"has_sufficient_creative_units"`
 
 	// WorkspaceBalanceCreativeUnits Usable Creative Units balance (total balance minus reserved by in-progress generations).
-	WorkspaceBalanceCreativeUnits float32 `json:"workspace_balance_creative_units"`
+	WorkspaceBalanceCreativeUnits float64 `json:"workspace_balance_creative_units"`
 }
 
 // EstimateInferencePriceRequest REST request body for estimating inference price. workspace_id comes from path.
@@ -5361,13 +5361,13 @@ type EstimateInferencePriceRequest struct {
 	CompositionPlan nullable.Nullable[CompositionPlan] `json:"composition_plan,omitempty"`
 
 	// Creativity Creative variation strength for upscaling.
-	Creativity nullable.Nullable[float32] `json:"creativity,omitempty"`
+	Creativity nullable.Nullable[float64] `json:"creativity,omitempty"`
 
 	// DetailedGeometry Denser, more detailed geometry (Meshy V7 ultra mode). Costs extra; support varies by model.
 	DetailedGeometry nullable.Nullable[bool] `json:"detailed_geometry,omitempty"`
 
 	// DurationSeconds Output length in seconds — a video clip's duration, or the clip length for audio models whose capabilities report duration_seconds_min and duration_seconds_max. A value outside a model's supported range is refused.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// FaceLimit Face/polygon limit for 3D mesh.
 	FaceLimit nullable.Nullable[int] `json:"face_limit,omitempty"`
@@ -5385,7 +5385,7 @@ type EstimateInferencePriceRequest struct {
 	GuidanceFiles *[]ForgeGuidanceFileInput `json:"guidance_files,omitempty"`
 
 	// GuidanceScale Guidance scale (CFG).
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// Height Output height in pixels. If not specified, a default resolution based on the model will be applied.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -5442,7 +5442,7 @@ type EstimateInferencePriceRequest struct {
 	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
 
 	// PromptStrength How closely the generated audio follows the text prompt (0-1); higher means less variation. Honored by ElevenLabs Sound Effects and the Sonilo video-to-music models, and ignored by every other model.
-	PromptStrength nullable.Nullable[float32] `json:"prompt_strength,omitempty"`
+	PromptStrength nullable.Nullable[float64] `json:"prompt_strength,omitempty"`
 
 	// QuadMesh Generate quad mesh.
 	QuadMesh nullable.Nullable[bool] `json:"quad_mesh,omitempty"`
@@ -5466,7 +5466,7 @@ type EstimateInferencePriceRequest struct {
 	RemoveLighting nullable.Nullable[bool] `json:"remove_lighting,omitempty"`
 
 	// Resemblance Resemblance to original for upscaling.
-	Resemblance nullable.Nullable[float32] `json:"resemblance,omitempty"`
+	Resemblance nullable.Nullable[float64] `json:"resemblance,omitempty"`
 
 	// SegmentBy What to split a mesh along: AUTO, or PARTS with the parts named in segment_part_names. Support varies by model.
 	SegmentBy nullable.Nullable[SegmentBy] `json:"segment_by,omitempty"`
@@ -5487,19 +5487,19 @@ type EstimateInferencePriceRequest struct {
 	SegmentTarget nullable.Nullable[SegmentTarget] `json:"segment_target,omitempty"`
 
 	// Sharpness Output sharpness.
-	Sharpness nullable.Nullable[float32] `json:"sharpness,omitempty"`
+	Sharpness nullable.Nullable[float64] `json:"sharpness,omitempty"`
 
 	// SimilarityBoost Voice similarity boost (0-1).
-	SimilarityBoost nullable.Nullable[float32] `json:"similarity_boost,omitempty"`
+	SimilarityBoost nullable.Nullable[float64] `json:"similarity_boost,omitempty"`
 
 	// Speed Speech speed multiplier.
-	Speed nullable.Nullable[float32] `json:"speed,omitempty"`
+	Speed nullable.Nullable[float64] `json:"speed,omitempty"`
 
 	// Stability Audio stability (0-1).
-	Stability nullable.Nullable[float32] `json:"stability,omitempty"`
+	Stability nullable.Nullable[float64] `json:"stability,omitempty"`
 
 	// StyleExaggeration Style exaggeration (0-1).
-	StyleExaggeration nullable.Nullable[float32] `json:"style_exaggeration,omitempty"`
+	StyleExaggeration nullable.Nullable[float64] `json:"style_exaggeration,omitempty"`
 
 	// SubtitleAlignment Where the captions sit vertically, for models whose capabilities report `subtitle_alignment`.
 	SubtitleAlignment nullable.Nullable[EstimateInferencePriceRequestSubtitleAlignment] `json:"subtitle_alignment,omitempty"`
@@ -5520,7 +5520,7 @@ type EstimateInferencePriceRequest struct {
 	ThinkingLevel nullable.Nullable[ThinkingLevel] `json:"thinking_level,omitempty"`
 
 	// UpscaleRatio Upscale factor (e.g. 2.0, 4.0).
-	UpscaleRatio nullable.Nullable[float32] `json:"upscale_ratio,omitempty"`
+	UpscaleRatio nullable.Nullable[float64] `json:"upscale_ratio,omitempty"`
 
 	// UseSpeakerBoost Boost speaker clarity.
 	UseSpeakerBoost nullable.Nullable[bool] `json:"use_speaker_boost,omitempty"`
@@ -5538,7 +5538,7 @@ type EstimateInferencePriceRequest struct {
 	VideoEffects *[]ForgeVideoEffectInput `json:"video_effects,omitempty"`
 
 	// Weight Style/LoRA strength applied to the model. 1.0 = as trained; lower weakens, higher over-applies the style. Only affects LoRA/adapter-backed styles; ignored for models without a trainable adapter.
-	Weight *float32 `json:"weight,omitempty"`
+	Weight *float64 `json:"weight,omitempty"`
 
 	// Width Output width in pixels. If not specified, a default resolution based on the model will be applied.
 	Width nullable.Nullable[int] `json:"width,omitempty"`
@@ -5559,10 +5559,10 @@ type EstimateInferencePriceV2Output struct {
 	BaseModelId string `json:"base_model_id"`
 
 	// EstimatedPriceCreativeUnits Total estimated Creative Units price for this run.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// EstimatedRemainingBalanceCreativeUnits Usable balance after subtracting the estimated price. Can be negative.
-	EstimatedRemainingBalanceCreativeUnits float32 `json:"estimated_remaining_balance_creative_units"`
+	EstimatedRemainingBalanceCreativeUnits float64 `json:"estimated_remaining_balance_creative_units"`
 
 	// HasSufficientCreativeUnits Whether the workspace has enough available Creative Units to cover the estimated price.
 	HasSufficientCreativeUnits bool `json:"has_sufficient_creative_units"`
@@ -5577,7 +5577,7 @@ type EstimateInferencePriceV2Output struct {
 	ReferenceSetsWarning nullable.Nullable[string] `json:"reference_sets_warning,omitempty"`
 
 	// WorkspaceBalanceCreativeUnits Usable Creative Units balance (total balance minus reserved by in-progress generations).
-	WorkspaceBalanceCreativeUnits float32 `json:"workspace_balance_creative_units"`
+	WorkspaceBalanceCreativeUnits float64 `json:"workspace_balance_creative_units"`
 }
 
 // EstimateInferencePriceV2Request REST request body for estimating inference price. workspace_id comes from path.
@@ -5625,16 +5625,16 @@ type EstimateInferencePriceV2Request struct {
 	CompositionPlan nullable.Nullable[CompositionPlan] `json:"composition_plan,omitempty"`
 
 	// CompressionRepair Compression-artifact removal. On the models whose capabilities report `compression_repair_range`, in that range; a value outside it is refused.
-	CompressionRepair nullable.Nullable[float32] `json:"compression_repair,omitempty"`
+	CompressionRepair nullable.Nullable[float64] `json:"compression_repair,omitempty"`
 
 	// Creativity Creative variation strength for upscaling.
-	Creativity nullable.Nullable[float32] `json:"creativity,omitempty"`
+	Creativity nullable.Nullable[float64] `json:"creativity,omitempty"`
 
 	// Denoise Noise removal. On the models whose capabilities report `denoise_range`, in that range; a value outside it is refused.
-	Denoise nullable.Nullable[float32] `json:"denoise,omitempty"`
+	Denoise nullable.Nullable[float64] `json:"denoise,omitempty"`
 
 	// Detail How much fine detail the model adds. On the models whose capabilities report `detail_range`, in that range; a value outside it is refused.
-	Detail nullable.Nullable[float32] `json:"detail,omitempty"`
+	Detail nullable.Nullable[float64] `json:"detail,omitempty"`
 
 	// DetailedGeometry Denser, more detailed geometry (Meshy V7 ultra mode). Costs extra; support varies by model.
 	DetailedGeometry nullable.Nullable[bool] `json:"detailed_geometry,omitempty"`
@@ -5643,7 +5643,7 @@ type EstimateInferencePriceV2Request struct {
 	Draft nullable.Nullable[bool] `json:"draft,omitempty"`
 
 	// DurationSeconds Output length in seconds — a video clip's duration, or the clip length for audio models whose capabilities report duration_seconds_min and duration_seconds_max. A value outside a model's supported range is refused.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// EnableAnimation Animate the generated 3D mesh with the motion of the animation reference set passed in `reference_sets` (category `animation`), or the provider's default motion without one; implies rigging. Honored by the models whose capabilities report `animation`.
 	EnableAnimation nullable.Nullable[bool] `json:"enable_animation,omitempty"`
@@ -5658,10 +5658,10 @@ type EstimateInferencePriceV2Request struct {
 	FaceEnhancement nullable.Nullable[bool] `json:"face_enhancement,omitempty"`
 
 	// FaceEnhancementCreativity Facial detail the face pass invents. On the models whose capabilities report `face_enhancement_creativity_range`, in that range; a value outside it is refused.
-	FaceEnhancementCreativity nullable.Nullable[float32] `json:"face_enhancement_creativity,omitempty"`
+	FaceEnhancementCreativity nullable.Nullable[float64] `json:"face_enhancement_creativity,omitempty"`
 
 	// FaceEnhancementStrength Strength of the face pass. On the models whose capabilities report `face_enhancement_strength_range`, in that range; a value outside it is refused.
-	FaceEnhancementStrength nullable.Nullable[float32] `json:"face_enhancement_strength,omitempty"`
+	FaceEnhancementStrength nullable.Nullable[float64] `json:"face_enhancement_strength,omitempty"`
 
 	// FaceLimit Face/polygon limit for 3D mesh.
 	FaceLimit nullable.Nullable[int] `json:"face_limit,omitempty"`
@@ -5676,16 +5676,16 @@ type EstimateInferencePriceV2Request struct {
 	GenerateParts nullable.Nullable[bool] `json:"generate_parts,omitempty"`
 
 	// Grain Film grain laid over the result. On the models whose capabilities report `grain_range`, in that range; a value outside it is refused.
-	Grain nullable.Nullable[float32] `json:"grain,omitempty"`
+	Grain nullable.Nullable[float64] `json:"grain,omitempty"`
 
 	// GuidanceFiles Reference images/files to guide generation.
 	GuidanceFiles *[]ForgeGuidanceFileInput `json:"guidance_files,omitempty"`
 
 	// GuidanceScale Guidance scale (CFG).
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// HaloReduction Removal of bright edge outlines. On the models whose capabilities report `halo_reduction_range`, in that range; a value outside it is refused.
-	HaloReduction nullable.Nullable[float32] `json:"halo_reduction,omitempty"`
+	HaloReduction nullable.Nullable[float64] `json:"halo_reduction,omitempty"`
 
 	// Height Output height in pixels. If not specified, a default resolution based on the model will be applied.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -5757,7 +5757,7 @@ type EstimateInferencePriceV2Request struct {
 	Projection nullable.Nullable[ImageProjection] `json:"projection,omitempty"`
 
 	// ProjectionStrength How strongly a model's 360 LoRA draws the projection, as its scale. Unset takes the LoRA's own.
-	ProjectionStrength nullable.Nullable[float32] `json:"projection_strength,omitempty"`
+	ProjectionStrength nullable.Nullable[float64] `json:"projection_strength,omitempty"`
 
 	// Prompt Text prompt.
 	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
@@ -5766,7 +5766,7 @@ type EstimateInferencePriceV2Request struct {
 	PromptEnhancement nullable.Nullable[PromptEnhancement] `json:"prompt_enhancement,omitempty"`
 
 	// PromptStrength How closely the generated audio follows the text prompt (0-1); higher means less variation. Honored by ElevenLabs Sound Effects and the Sonilo video-to-music models, and ignored by every other model. To control how closely an image or video generation follows an input image, set guidance_files[].weight instead.
-	PromptStrength nullable.Nullable[float32] `json:"prompt_strength,omitempty"`
+	PromptStrength nullable.Nullable[float64] `json:"prompt_strength,omitempty"`
 
 	// QuadMesh Generate quad mesh.
 	QuadMesh nullable.Nullable[bool] `json:"quad_mesh,omitempty"`
@@ -5775,10 +5775,10 @@ type EstimateInferencePriceV2Request struct {
 	Quality nullable.Nullable[InferenceQuality] `json:"quality,omitempty"`
 
 	// Realism Bias of added detail toward photorealism. On the models whose capabilities report `realism_range`, in that range; a value outside it is refused.
-	Realism nullable.Nullable[float32] `json:"realism,omitempty"`
+	Realism nullable.Nullable[float64] `json:"realism,omitempty"`
 
 	// RecoverDetail How much of the source's own detail is kept. On the models whose capabilities report `recover_detail_range`, in that range; a value outside it is refused.
-	RecoverDetail nullable.Nullable[float32] `json:"recover_detail,omitempty"`
+	RecoverDetail nullable.Nullable[float64] `json:"recover_detail,omitempty"`
 
 	// ReferenceSets Reference sets to apply, up to 25.
 	ReferenceSets *[]InferenceReferenceSetInput `json:"reference_sets,omitempty"`
@@ -5787,7 +5787,7 @@ type EstimateInferencePriceV2Request struct {
 	Refill nullable.Nullable[bool] `json:"refill,omitempty"`
 
 	// RefineStrength How strongly lettering and shapes are rebuilt. On the models whose capabilities report `refine_strength_range`, in that range; a value outside it is refused.
-	RefineStrength nullable.Nullable[float32] `json:"refine_strength,omitempty"`
+	RefineStrength nullable.Nullable[float64] `json:"refine_strength,omitempty"`
 
 	// Reframe Reframe/extend the image.
 	Reframe nullable.Nullable[bool] `json:"reframe,omitempty"`
@@ -5799,7 +5799,7 @@ type EstimateInferencePriceV2Request struct {
 	RemoveLighting nullable.Nullable[bool] `json:"remove_lighting,omitempty"`
 
 	// Resemblance Resemblance to original for upscaling.
-	Resemblance nullable.Nullable[float32] `json:"resemblance,omitempty"`
+	Resemblance nullable.Nullable[float64] `json:"resemblance,omitempty"`
 
 	// SceneLighting Relight the init image: one or more orbit lights, each placed by `rotation` (`yaw` around the subject and `pitch` above or below it, in degrees) with an `intensity` and a `color_hex`. Honored by the models whose capabilities report `scene_lighting`.
 	SceneLighting nullable.Nullable[SceneLightingConfig] `json:"scene_lighting,omitempty"`
@@ -5829,10 +5829,10 @@ type EstimateInferencePriceV2Request struct {
 	SessionName nullable.Nullable[string] `json:"session_name,omitempty"`
 
 	// Sharpness Output sharpness.
-	Sharpness nullable.Nullable[float32] `json:"sharpness,omitempty"`
+	Sharpness nullable.Nullable[float64] `json:"sharpness,omitempty"`
 
 	// SimilarityBoost Voice similarity boost (0-1).
-	SimilarityBoost nullable.Nullable[float32] `json:"similarity_boost,omitempty"`
+	SimilarityBoost nullable.Nullable[float64] `json:"similarity_boost,omitempty"`
 
 	// SkeletonTemplate The skeleton the rig is built on, which sets its bone names and hierarchy: one of the model's `skeleton_templates`. Unset rigs the provider's default skeleton. Applies only to a run that rigs: `enable_rigging` on a generation, an animation reference set, or a rig or animate model.
 	SkeletonTemplate nullable.Nullable[SkeletonTemplate] `json:"skeleton_template,omitempty"`
@@ -5841,13 +5841,13 @@ type EstimateInferencePriceV2Request struct {
 	SpeechLanguage nullable.Nullable[string] `json:"speech_language,omitempty"`
 
 	// Speed Speech speed multiplier.
-	Speed nullable.Nullable[float32] `json:"speed,omitempty"`
+	Speed nullable.Nullable[float64] `json:"speed,omitempty"`
 
 	// Stability Audio stability (0-1).
-	Stability nullable.Nullable[float32] `json:"stability,omitempty"`
+	Stability nullable.Nullable[float64] `json:"stability,omitempty"`
 
 	// StyleExaggeration Style exaggeration (0-1).
-	StyleExaggeration nullable.Nullable[float32] `json:"style_exaggeration,omitempty"`
+	StyleExaggeration nullable.Nullable[float64] `json:"style_exaggeration,omitempty"`
 
 	// SubtitleAlignment Where the captions sit vertically, for models whose capabilities report `subtitle_alignment`.
 	SubtitleAlignment nullable.Nullable[EstimateInferencePriceV2RequestSubtitleAlignment] `json:"subtitle_alignment,omitempty"`
@@ -5886,7 +5886,7 @@ type EstimateInferencePriceV2Request struct {
 	Transparency nullable.Nullable[bool] `json:"transparency,omitempty"`
 
 	// UpscaleRatio Upscale factor (e.g. 2.0, 4.0).
-	UpscaleRatio nullable.Nullable[float32] `json:"upscale_ratio,omitempty"`
+	UpscaleRatio nullable.Nullable[float64] `json:"upscale_ratio,omitempty"`
 
 	// UseSpeakerBoost Boost speaker clarity.
 	UseSpeakerBoost nullable.Nullable[bool] `json:"use_speaker_boost,omitempty"`
@@ -5916,7 +5916,7 @@ type EstimateInferencePriceV2Request struct {
 	VectorizationLayering nullable.Nullable[VectorizationLayering] `json:"vectorization_layering,omitempty"`
 
 	// VectorizationLengthThreshold Longest curve segment before it is subdivided (spline mode). Honored by the models whose capabilities report `vectorization_controls`.
-	VectorizationLengthThreshold nullable.Nullable[float32] `json:"vectorization_length_threshold,omitempty"`
+	VectorizationLengthThreshold nullable.Nullable[float64] `json:"vectorization_length_threshold,omitempty"`
 
 	// VectorizationMaxIterations Curve-fitting passes. Honored by the models whose capabilities report `vectorization_controls`.
 	VectorizationMaxIterations nullable.Nullable[int] `json:"vectorization_max_iterations,omitempty"`
@@ -5991,10 +5991,10 @@ type EstimateInferenceToolPriceOutput struct {
 	BaseModelId string `json:"base_model_id"`
 
 	// EstimatedPriceCreativeUnits Total estimated Creative Units price for this run.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// EstimatedRemainingBalanceCreativeUnits Usable balance after subtracting the estimated price. Can be negative.
-	EstimatedRemainingBalanceCreativeUnits float32 `json:"estimated_remaining_balance_creative_units"`
+	EstimatedRemainingBalanceCreativeUnits float64 `json:"estimated_remaining_balance_creative_units"`
 
 	// HasSufficientCreativeUnits Whether the workspace has enough available Creative Units to cover the estimated price.
 	HasSufficientCreativeUnits bool `json:"has_sufficient_creative_units"`
@@ -6009,7 +6009,7 @@ type EstimateInferenceToolPriceOutput struct {
 	ReferenceSetsWarning nullable.Nullable[string] `json:"reference_sets_warning,omitempty"`
 
 	// WorkspaceBalanceCreativeUnits Usable Creative Units balance (total balance minus reserved by in-progress generations).
-	WorkspaceBalanceCreativeUnits float32 `json:"workspace_balance_creative_units"`
+	WorkspaceBalanceCreativeUnits float64 `json:"workspace_balance_creative_units"`
 }
 
 // EstimateTrainingPriceRequest defines model for EstimateTrainingPriceRequest.
@@ -6039,16 +6039,16 @@ type EstimateTrainingPriceResponse struct {
 	BaseModelId string `json:"base_model_id"`
 
 	// EstimatedPriceCreativeUnits Estimated Creative Units to train this reference set.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// EstimatedRemainingBalanceCreativeUnits Usable balance after subtracting the estimated price. Can be negative.
-	EstimatedRemainingBalanceCreativeUnits float32 `json:"estimated_remaining_balance_creative_units"`
+	EstimatedRemainingBalanceCreativeUnits float64 `json:"estimated_remaining_balance_creative_units"`
 
 	// HasSufficientCreativeUnits Whether the workspace has enough available Creative Units to cover the estimate.
 	HasSufficientCreativeUnits bool `json:"has_sufficient_creative_units"`
 
 	// WorkspaceBalanceCreativeUnits Usable Creative Units balance (total minus reserved by in-progress work).
-	WorkspaceBalanceCreativeUnits float32 `json:"workspace_balance_creative_units"`
+	WorkspaceBalanceCreativeUnits float64 `json:"workspace_balance_creative_units"`
 }
 
 // EstimateWorkflowOutputCount defines model for EstimateWorkflowOutputCount.
@@ -6066,10 +6066,10 @@ type EstimateWorkflowPriceOutput struct {
 	AllowNegativeBalance *bool `json:"allow_negative_balance,omitempty"`
 
 	// EstimatedPriceCreativeUnits Total estimated Creative Units price for this run.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// EstimatedRemainingBalanceCreativeUnits Usable balance after subtracting the estimated price. Can be negative.
-	EstimatedRemainingBalanceCreativeUnits float32 `json:"estimated_remaining_balance_creative_units"`
+	EstimatedRemainingBalanceCreativeUnits float64 `json:"estimated_remaining_balance_creative_units"`
 
 	// HasSufficientCreativeUnits Whether the workspace has enough available Creative Units to cover the estimated price.
 	HasSufficientCreativeUnits bool `json:"has_sufficient_creative_units"`
@@ -6078,7 +6078,7 @@ type EstimateWorkflowPriceOutput struct {
 	OutputCounts []EstimateWorkflowOutputCount `json:"output_counts"`
 
 	// WorkspaceBalanceCreativeUnits Usable Creative Units balance (total balance minus reserved by in-progress generations).
-	WorkspaceBalanceCreativeUnits float32 `json:"workspace_balance_creative_units"`
+	WorkspaceBalanceCreativeUnits float64 `json:"workspace_balance_creative_units"`
 }
 
 // EstimateWorkflowPriceRequest defines model for EstimateWorkflowPriceRequest.
@@ -6093,7 +6093,7 @@ type ExecuteForgeOutput struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// EstimatedPriceCreativeUnits Estimated price in Creative Units.
-	EstimatedPriceCreativeUnits nullable.Nullable[float32] `json:"estimated_price_creative_units,omitempty"`
+	EstimatedPriceCreativeUnits nullable.Nullable[float64] `json:"estimated_price_creative_units,omitempty"`
 
 	// InferenceId Unique identifier for this forge run.
 	InferenceId openapi_types.UUID `json:"inference_id"`
@@ -6120,13 +6120,13 @@ type ExecuteInferenceRequest struct {
 	CompositionPlan nullable.Nullable[CompositionPlan] `json:"composition_plan,omitempty"`
 
 	// Creativity Creative variation strength for upscaling.
-	Creativity nullable.Nullable[float32] `json:"creativity,omitempty"`
+	Creativity nullable.Nullable[float64] `json:"creativity,omitempty"`
 
 	// DetailedGeometry Denser, more detailed geometry (Meshy V7 ultra mode). Costs extra; support varies by model.
 	DetailedGeometry nullable.Nullable[bool] `json:"detailed_geometry,omitempty"`
 
 	// DurationSeconds Output length in seconds — a video clip's duration, or the clip length for audio models whose capabilities report duration_seconds_min and duration_seconds_max. A value outside a model's supported range is refused.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// FaceLimit Face/polygon limit for 3D mesh.
 	FaceLimit nullable.Nullable[int] `json:"face_limit,omitempty"`
@@ -6144,7 +6144,7 @@ type ExecuteInferenceRequest struct {
 	GuidanceFiles *[]ForgeGuidanceFileInput `json:"guidance_files,omitempty"`
 
 	// GuidanceScale Guidance scale (CFG).
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// Height Output height in pixels. If not specified, a default resolution based on the model will be applied.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -6201,7 +6201,7 @@ type ExecuteInferenceRequest struct {
 	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
 
 	// PromptStrength How closely the generated audio follows the text prompt (0-1); higher means less variation. Honored by ElevenLabs Sound Effects and the Sonilo video-to-music models, and ignored by every other model. To control how closely an image or video generation follows an input image, set guidance_files[].weight instead.
-	PromptStrength nullable.Nullable[float32] `json:"prompt_strength,omitempty"`
+	PromptStrength nullable.Nullable[float64] `json:"prompt_strength,omitempty"`
 
 	// QuadMesh Generate quad mesh.
 	QuadMesh nullable.Nullable[bool] `json:"quad_mesh,omitempty"`
@@ -6225,7 +6225,7 @@ type ExecuteInferenceRequest struct {
 	RemoveLighting nullable.Nullable[bool] `json:"remove_lighting,omitempty"`
 
 	// Resemblance Resemblance to original for upscaling.
-	Resemblance nullable.Nullable[float32] `json:"resemblance,omitempty"`
+	Resemblance nullable.Nullable[float64] `json:"resemblance,omitempty"`
 
 	// Seed Random seed. -1 for random.
 	Seed *int `json:"seed,omitempty"`
@@ -6252,19 +6252,19 @@ type ExecuteInferenceRequest struct {
 	SessionName nullable.Nullable[string] `json:"session_name,omitempty"`
 
 	// Sharpness Output sharpness.
-	Sharpness nullable.Nullable[float32] `json:"sharpness,omitempty"`
+	Sharpness nullable.Nullable[float64] `json:"sharpness,omitempty"`
 
 	// SimilarityBoost Voice similarity boost (0-1).
-	SimilarityBoost nullable.Nullable[float32] `json:"similarity_boost,omitempty"`
+	SimilarityBoost nullable.Nullable[float64] `json:"similarity_boost,omitempty"`
 
 	// Speed Speech speed multiplier.
-	Speed nullable.Nullable[float32] `json:"speed,omitempty"`
+	Speed nullable.Nullable[float64] `json:"speed,omitempty"`
 
 	// Stability Audio stability (0-1).
-	Stability nullable.Nullable[float32] `json:"stability,omitempty"`
+	Stability nullable.Nullable[float64] `json:"stability,omitempty"`
 
 	// StyleExaggeration Style exaggeration (0-1).
-	StyleExaggeration nullable.Nullable[float32] `json:"style_exaggeration,omitempty"`
+	StyleExaggeration nullable.Nullable[float64] `json:"style_exaggeration,omitempty"`
 
 	// SubtitleAlignment Where the captions sit vertically, for models whose capabilities report `subtitle_alignment`.
 	SubtitleAlignment nullable.Nullable[ExecuteInferenceRequestSubtitleAlignment] `json:"subtitle_alignment,omitempty"`
@@ -6285,7 +6285,7 @@ type ExecuteInferenceRequest struct {
 	ThinkingLevel nullable.Nullable[ThinkingLevel] `json:"thinking_level,omitempty"`
 
 	// UpscaleRatio Upscale factor (e.g. 2.0, 4.0).
-	UpscaleRatio nullable.Nullable[float32] `json:"upscale_ratio,omitempty"`
+	UpscaleRatio nullable.Nullable[float64] `json:"upscale_ratio,omitempty"`
 
 	// UseSpeakerBoost Boost speaker clarity.
 	UseSpeakerBoost nullable.Nullable[bool] `json:"use_speaker_boost,omitempty"`
@@ -6303,7 +6303,7 @@ type ExecuteInferenceRequest struct {
 	VideoEffects *[]ForgeVideoEffectInput `json:"video_effects,omitempty"`
 
 	// Weight Style/LoRA strength applied to the model. 1.0 = as trained; lower weakens, higher over-applies the style. Only affects LoRA/adapter-backed styles; ignored for models without a trainable adapter.
-	Weight *float32 `json:"weight,omitempty"`
+	Weight *float64 `json:"weight,omitempty"`
 
 	// Width Output width in pixels. If not specified, a default resolution based on the model will be applied.
 	Width nullable.Nullable[int] `json:"width,omitempty"`
@@ -6321,7 +6321,7 @@ type ExecuteInferenceV2Output struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// EstimatedPriceCreativeUnits Estimated price in Creative Units.
-	EstimatedPriceCreativeUnits nullable.Nullable[float32] `json:"estimated_price_creative_units,omitempty"`
+	EstimatedPriceCreativeUnits nullable.Nullable[float64] `json:"estimated_price_creative_units,omitempty"`
 
 	// ExpectedEvents The events this run can deliver, resolved when it was submitted and narrowed by `webhook.events`; empty when no webhook was supplied. Of the outcome events listed (`inference.completed`, `inference.failed`, `inference.cancelled`), only the one that ends the run arrives, and none does when `webhook.events` leaves that one out. The scoring events are listed where this scope has automatic scoring rules, so this is how to tell 'more is coming' from 'that was everything'. Best-effort: a rule turned off mid-run can still remove a listed scoring event, and when the rules cannot be read at submission the scoring events are left out though they may still arrive.
 	ExpectedEvents *[]WebhookEventType `json:"expected_events,omitempty"`
@@ -6396,16 +6396,16 @@ type ExecuteInferenceV2Request struct {
 	CompositionPlan nullable.Nullable[CompositionPlan] `json:"composition_plan,omitempty"`
 
 	// CompressionRepair Compression-artifact removal. On the models whose capabilities report `compression_repair_range`, in that range; a value outside it is refused.
-	CompressionRepair nullable.Nullable[float32] `json:"compression_repair,omitempty"`
+	CompressionRepair nullable.Nullable[float64] `json:"compression_repair,omitempty"`
 
 	// Creativity Creative variation strength for upscaling.
-	Creativity nullable.Nullable[float32] `json:"creativity,omitempty"`
+	Creativity nullable.Nullable[float64] `json:"creativity,omitempty"`
 
 	// Denoise Noise removal. On the models whose capabilities report `denoise_range`, in that range; a value outside it is refused.
-	Denoise nullable.Nullable[float32] `json:"denoise,omitempty"`
+	Denoise nullable.Nullable[float64] `json:"denoise,omitempty"`
 
 	// Detail How much fine detail the model adds. On the models whose capabilities report `detail_range`, in that range; a value outside it is refused.
-	Detail nullable.Nullable[float32] `json:"detail,omitempty"`
+	Detail nullable.Nullable[float64] `json:"detail,omitempty"`
 
 	// DetailedGeometry Denser, more detailed geometry (Meshy V7 ultra mode). Costs extra; support varies by model.
 	DetailedGeometry nullable.Nullable[bool] `json:"detailed_geometry,omitempty"`
@@ -6414,7 +6414,7 @@ type ExecuteInferenceV2Request struct {
 	Draft nullable.Nullable[bool] `json:"draft,omitempty"`
 
 	// DurationSeconds Output length in seconds — a video clip's duration, or the clip length for audio models whose capabilities report duration_seconds_min and duration_seconds_max. A value outside a model's supported range is refused.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// EnableAnimation Animate the generated 3D mesh with the motion of the animation reference set passed in `reference_sets` (category `animation`), or the provider's default motion without one; implies rigging. Honored by the models whose capabilities report `animation`.
 	EnableAnimation nullable.Nullable[bool] `json:"enable_animation,omitempty"`
@@ -6429,10 +6429,10 @@ type ExecuteInferenceV2Request struct {
 	FaceEnhancement nullable.Nullable[bool] `json:"face_enhancement,omitempty"`
 
 	// FaceEnhancementCreativity Facial detail the face pass invents. On the models whose capabilities report `face_enhancement_creativity_range`, in that range; a value outside it is refused.
-	FaceEnhancementCreativity nullable.Nullable[float32] `json:"face_enhancement_creativity,omitempty"`
+	FaceEnhancementCreativity nullable.Nullable[float64] `json:"face_enhancement_creativity,omitempty"`
 
 	// FaceEnhancementStrength Strength of the face pass. On the models whose capabilities report `face_enhancement_strength_range`, in that range; a value outside it is refused.
-	FaceEnhancementStrength nullable.Nullable[float32] `json:"face_enhancement_strength,omitempty"`
+	FaceEnhancementStrength nullable.Nullable[float64] `json:"face_enhancement_strength,omitempty"`
 
 	// FaceLimit Face/polygon limit for 3D mesh.
 	FaceLimit nullable.Nullable[int] `json:"face_limit,omitempty"`
@@ -6447,16 +6447,16 @@ type ExecuteInferenceV2Request struct {
 	GenerateParts nullable.Nullable[bool] `json:"generate_parts,omitempty"`
 
 	// Grain Film grain laid over the result. On the models whose capabilities report `grain_range`, in that range; a value outside it is refused.
-	Grain nullable.Nullable[float32] `json:"grain,omitempty"`
+	Grain nullable.Nullable[float64] `json:"grain,omitempty"`
 
 	// GuidanceFiles Reference images/files to guide generation.
 	GuidanceFiles *[]ForgeGuidanceFileInput `json:"guidance_files,omitempty"`
 
 	// GuidanceScale Guidance scale (CFG).
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// HaloReduction Removal of bright edge outlines. On the models whose capabilities report `halo_reduction_range`, in that range; a value outside it is refused.
-	HaloReduction nullable.Nullable[float32] `json:"halo_reduction,omitempty"`
+	HaloReduction nullable.Nullable[float64] `json:"halo_reduction,omitempty"`
 
 	// Height Output height in pixels. If not specified, a default resolution based on the model will be applied.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -6531,7 +6531,7 @@ type ExecuteInferenceV2Request struct {
 	Projection nullable.Nullable[ImageProjection] `json:"projection,omitempty"`
 
 	// ProjectionStrength How strongly a model's 360 LoRA draws the projection, as its scale. Unset takes the LoRA's own.
-	ProjectionStrength nullable.Nullable[float32] `json:"projection_strength,omitempty"`
+	ProjectionStrength nullable.Nullable[float64] `json:"projection_strength,omitempty"`
 
 	// Prompt Text prompt.
 	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
@@ -6540,7 +6540,7 @@ type ExecuteInferenceV2Request struct {
 	PromptEnhancement nullable.Nullable[PromptEnhancement] `json:"prompt_enhancement,omitempty"`
 
 	// PromptStrength How closely the generated audio follows the text prompt (0-1); higher means less variation. Honored by ElevenLabs Sound Effects and the Sonilo video-to-music models, and ignored by every other model. To control how closely an image or video generation follows an input image, set guidance_files[].weight instead.
-	PromptStrength nullable.Nullable[float32] `json:"prompt_strength,omitempty"`
+	PromptStrength nullable.Nullable[float64] `json:"prompt_strength,omitempty"`
 
 	// QuadMesh Generate quad mesh.
 	QuadMesh nullable.Nullable[bool] `json:"quad_mesh,omitempty"`
@@ -6549,10 +6549,10 @@ type ExecuteInferenceV2Request struct {
 	Quality nullable.Nullable[InferenceQuality] `json:"quality,omitempty"`
 
 	// Realism Bias of added detail toward photorealism. On the models whose capabilities report `realism_range`, in that range; a value outside it is refused.
-	Realism nullable.Nullable[float32] `json:"realism,omitempty"`
+	Realism nullable.Nullable[float64] `json:"realism,omitempty"`
 
 	// RecoverDetail How much of the source's own detail is kept. On the models whose capabilities report `recover_detail_range`, in that range; a value outside it is refused.
-	RecoverDetail nullable.Nullable[float32] `json:"recover_detail,omitempty"`
+	RecoverDetail nullable.Nullable[float64] `json:"recover_detail,omitempty"`
 
 	// ReferenceSets Reference sets to apply, up to 25.
 	ReferenceSets *[]InferenceReferenceSetInput `json:"reference_sets,omitempty"`
@@ -6561,7 +6561,7 @@ type ExecuteInferenceV2Request struct {
 	Refill nullable.Nullable[bool] `json:"refill,omitempty"`
 
 	// RefineStrength How strongly lettering and shapes are rebuilt. On the models whose capabilities report `refine_strength_range`, in that range; a value outside it is refused.
-	RefineStrength nullable.Nullable[float32] `json:"refine_strength,omitempty"`
+	RefineStrength nullable.Nullable[float64] `json:"refine_strength,omitempty"`
 
 	// Reframe Reframe/extend the image.
 	Reframe nullable.Nullable[bool] `json:"reframe,omitempty"`
@@ -6573,7 +6573,7 @@ type ExecuteInferenceV2Request struct {
 	RemoveLighting nullable.Nullable[bool] `json:"remove_lighting,omitempty"`
 
 	// Resemblance Resemblance to original for upscaling.
-	Resemblance nullable.Nullable[float32] `json:"resemblance,omitempty"`
+	Resemblance nullable.Nullable[float64] `json:"resemblance,omitempty"`
 
 	// SceneLighting Relight the init image: one or more orbit lights, each placed by `rotation` (`yaw` around the subject and `pitch` above or below it, in degrees) with an `intensity` and a `color_hex`. Honored by the models whose capabilities report `scene_lighting`.
 	SceneLighting nullable.Nullable[SceneLightingConfig] `json:"scene_lighting,omitempty"`
@@ -6606,10 +6606,10 @@ type ExecuteInferenceV2Request struct {
 	SessionName nullable.Nullable[string] `json:"session_name,omitempty"`
 
 	// Sharpness Output sharpness.
-	Sharpness nullable.Nullable[float32] `json:"sharpness,omitempty"`
+	Sharpness nullable.Nullable[float64] `json:"sharpness,omitempty"`
 
 	// SimilarityBoost Voice similarity boost (0-1).
-	SimilarityBoost nullable.Nullable[float32] `json:"similarity_boost,omitempty"`
+	SimilarityBoost nullable.Nullable[float64] `json:"similarity_boost,omitempty"`
 
 	// SkeletonTemplate The skeleton the rig is built on, which sets its bone names and hierarchy: one of the model's `skeleton_templates`. Unset rigs the provider's default skeleton. Applies only to a run that rigs: `enable_rigging` on a generation, an animation reference set, or a rig or animate model.
 	SkeletonTemplate nullable.Nullable[SkeletonTemplate] `json:"skeleton_template,omitempty"`
@@ -6618,13 +6618,13 @@ type ExecuteInferenceV2Request struct {
 	SpeechLanguage nullable.Nullable[string] `json:"speech_language,omitempty"`
 
 	// Speed Speech speed multiplier.
-	Speed nullable.Nullable[float32] `json:"speed,omitempty"`
+	Speed nullable.Nullable[float64] `json:"speed,omitempty"`
 
 	// Stability Audio stability (0-1).
-	Stability nullable.Nullable[float32] `json:"stability,omitempty"`
+	Stability nullable.Nullable[float64] `json:"stability,omitempty"`
 
 	// StyleExaggeration Style exaggeration (0-1).
-	StyleExaggeration nullable.Nullable[float32] `json:"style_exaggeration,omitempty"`
+	StyleExaggeration nullable.Nullable[float64] `json:"style_exaggeration,omitempty"`
 
 	// SubtitleAlignment Where the captions sit vertically, for models whose capabilities report `subtitle_alignment`.
 	SubtitleAlignment nullable.Nullable[ExecuteInferenceV2RequestSubtitleAlignment] `json:"subtitle_alignment,omitempty"`
@@ -6663,7 +6663,7 @@ type ExecuteInferenceV2Request struct {
 	Transparency nullable.Nullable[bool] `json:"transparency,omitempty"`
 
 	// UpscaleRatio Upscale factor (e.g. 2.0, 4.0).
-	UpscaleRatio nullable.Nullable[float32] `json:"upscale_ratio,omitempty"`
+	UpscaleRatio nullable.Nullable[float64] `json:"upscale_ratio,omitempty"`
 
 	// UseSpeakerBoost Boost speaker clarity.
 	UseSpeakerBoost nullable.Nullable[bool] `json:"use_speaker_boost,omitempty"`
@@ -6693,7 +6693,7 @@ type ExecuteInferenceV2Request struct {
 	VectorizationLayering nullable.Nullable[VectorizationLayering] `json:"vectorization_layering,omitempty"`
 
 	// VectorizationLengthThreshold Longest curve segment before it is subdivided (spline mode). Honored by the models whose capabilities report `vectorization_controls`.
-	VectorizationLengthThreshold nullable.Nullable[float32] `json:"vectorization_length_threshold,omitempty"`
+	VectorizationLengthThreshold nullable.Nullable[float64] `json:"vectorization_length_threshold,omitempty"`
 
 	// VectorizationMaxIterations Curve-fitting passes. Honored by the models whose capabilities report `vectorization_controls`.
 	VectorizationMaxIterations nullable.Nullable[int] `json:"vectorization_max_iterations,omitempty"`
@@ -6732,7 +6732,7 @@ type ExecuteWorkflowOutput struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// EstimatedPriceCreativeUnits Estimated price in Creative Units.
-	EstimatedPriceCreativeUnits float32 `json:"estimated_price_creative_units"`
+	EstimatedPriceCreativeUnits float64 `json:"estimated_price_creative_units"`
 
 	// ExpectedEvents Deliveries this run will produce. Empty when no webhook was supplied.
 	ExpectedEvents *[]WebhookEventType `json:"expected_events,omitempty"`
@@ -6867,7 +6867,7 @@ type ForgeGuidanceFileInput struct {
 	View nullable.Nullable[MultiViewSlot] `json:"view,omitempty"`
 
 	// Weight Influence weight (0-1). Defaults to 0.5 for init, 1 for others.
-	Weight nullable.Nullable[float32] `json:"weight,omitempty"`
+	Weight nullable.Nullable[float64] `json:"weight,omitempty"`
 }
 
 // ForgeMaskInput defines model for ForgeMaskInput.
@@ -6927,7 +6927,7 @@ type ForgeRunAsset struct {
 	ContentType string `json:"content_type"`
 
 	// DurationSeconds Duration for video/audio assets.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// FileId File ID for the generated asset.
 	FileId openapi_types.UUID `json:"file_id"`
@@ -6957,13 +6957,13 @@ type ForgeVideoEffectInput struct {
 	Type VideoEffectType `json:"type"`
 
 	// Weight Effect strength (0-100).
-	Weight nullable.Nullable[float32] `json:"weight,omitempty"`
+	Weight nullable.Nullable[float64] `json:"weight,omitempty"`
 }
 
 // GetForgeRunOutput defines model for GetForgeRunOutput.
 type GetForgeRunOutput struct {
 	// ActualPriceCreativeUnits Actual Creative Units charged. Present only on COMPLETE.
-	ActualPriceCreativeUnits nullable.Nullable[float32] `json:"actual_price_creative_units,omitempty"`
+	ActualPriceCreativeUnits nullable.Nullable[float64] `json:"actual_price_creative_units,omitempty"`
 
 	// CompletedAt Completion timestamp. Present only on COMPLETE.
 	CompletedAt nullable.Nullable[time.Time] `json:"completed_at,omitempty"`
@@ -6990,7 +6990,7 @@ type GetForgeRunOutput struct {
 // GetInferenceRunV2Output defines model for GetInferenceRunV2Output.
 type GetInferenceRunV2Output struct {
 	// ActualPriceCreativeUnits Actual Creative Units charged. Present only on COMPLETE.
-	ActualPriceCreativeUnits nullable.Nullable[float32] `json:"actual_price_creative_units,omitempty"`
+	ActualPriceCreativeUnits nullable.Nullable[float64] `json:"actual_price_creative_units,omitempty"`
 
 	// BaseModelId Base model the run used, resolved or auto-picked.
 	BaseModelId nullable.Nullable[string] `json:"base_model_id,omitempty"`
@@ -7126,7 +7126,7 @@ type GetTrainingRunResponse struct {
 	PollIntervalSeconds nullable.Nullable[int] `json:"poll_interval_seconds,omitempty"`
 
 	// Progress Training progress in [0, 1]; 1.0 when complete.
-	Progress float32 `json:"progress"`
+	Progress float64 `json:"progress"`
 
 	// RawStatus Fine-grained run status.
 	RawStatus string                       `json:"raw_status"`
@@ -7206,7 +7206,7 @@ type GetTrendOutput struct {
 // GetWorkflowRunOutput defines model for GetWorkflowRunOutput.
 type GetWorkflowRunOutput struct {
 	// ActualPriceCreativeUnits Actual Creative Units price charged. Present only on SUCCESS.
-	ActualPriceCreativeUnits nullable.Nullable[float32] `json:"actual_price_creative_units,omitempty"`
+	ActualPriceCreativeUnits nullable.Nullable[float64] `json:"actual_price_creative_units,omitempty"`
 
 	// CompletedAt Completion timestamp. Present only on SUCCESS.
 	CompletedAt nullable.Nullable[time.Time] `json:"completed_at,omitempty"`
@@ -7218,7 +7218,7 @@ type GetWorkflowRunOutput struct {
 	ErrorCode nullable.Nullable[string] `json:"error_code,omitempty"`
 
 	// EstimatedPriceCreativeUnits Estimated Creative Units price. Present when available.
-	EstimatedPriceCreativeUnits nullable.Nullable[float32] `json:"estimated_price_creative_units,omitempty"`
+	EstimatedPriceCreativeUnits nullable.Nullable[float64] `json:"estimated_price_creative_units,omitempty"`
 
 	// Outputs Generated assets. Present only on SUCCESS.
 	Outputs nullable.Nullable[[]WorkflowRunAsset] `json:"outputs,omitempty"`
@@ -7336,8 +7336,8 @@ type ImageAnnotationKind string
 // video or a 3D model, the frame taken from it, “video_to_image“ / “mesh_to_image“) after its
 // flip, scale, rotation and crop. Marks are the last edit on it.
 type ImageAnnotationPoint struct {
-	X float32 `json:"x"`
-	Y float32 `json:"y"`
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
 }
 
 // ImageAnnotations The marks drawn on one image, in the order they are numbered.
@@ -7372,7 +7372,7 @@ type InferenceReferenceSetInput struct {
 	SetId openapi_types.UUID `json:"set_id"`
 
 	// Weight Weight for the set's LoRA adapter when one applies. Ignored for sets applied as reference images or prompt text.
-	Weight *float32 `json:"weight,omitempty"`
+	Weight *float64 `json:"weight,omitempty"`
 }
 
 // InferenceStatus defines model for InferenceStatus.
@@ -7393,22 +7393,22 @@ type InferenceToolSource struct {
 // InferenceToolSourceCrop The frame of a reframe as a box over its source, in the source's pixels after its rotation.
 type InferenceToolSourceCrop struct {
 	// Height The frame's height in the source's pixels. Where the frame reaches past the source's bottom edge, the model fills that area.
-	Height float32 `json:"height"`
+	Height float64 `json:"height"`
 
 	// Width The frame's width in the source's pixels. Where the frame reaches past the source's right edge, the model fills that area.
-	Width float32 `json:"width"`
+	Width float64 `json:"width"`
 
 	// X The frame's left edge, in the source's pixels from the source's left edge, or from its bounding box's when `rotate` turns it. Negative where the frame starts left of the source: the model fills that area.
-	X float32 `json:"x"`
+	X float64 `json:"x"`
 
 	// Y The frame's top edge, in the source's pixels from the source's top edge, or from its bounding box's when `rotate` turns it. Negative where the frame starts above the source: the model fills that area.
-	Y float32 `json:"y"`
+	Y float64 `json:"y"`
 }
 
 // InferenceToolSourceSizeInput An edit's source by its size, before it is uploaded.
 type InferenceToolSourceSizeInput struct {
 	// DurationSeconds A video source's length in seconds. Required for a video; an image takes none.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// Height The source's height in pixels, as displayed.
 	Height int `json:"height"`
@@ -7425,7 +7425,7 @@ type InferenceToolSourceTransform struct {
 	Crop InferenceToolSourceCrop `json:"crop"`
 
 	// Rotate Degrees to turn the source clockwise about its center before the crop, -360 to 360. The turned source's canvas grows to its bounding box, the source centered in it, and `crop` is measured from that box's top-left corner.
-	Rotate nullable.Nullable[float32] `json:"rotate,omitempty"`
+	Rotate nullable.Nullable[float64] `json:"rotate,omitempty"`
 }
 
 // InferenceToolSummary defines model for InferenceToolSummary.
@@ -7720,7 +7720,7 @@ type MaterialSeamView struct {
 	Axis MaterialSeamViewAxis `json:"axis"`
 
 	// Jump How far the map jumps across the wrap, in multiples of its ordinary pixel step; above 2.5 shows.
-	Jump float32 `json:"jump"`
+	Jump float64 `json:"jump"`
 
 	// MapType The map that breaks, such as `baseColor`, `normal` or `roughness`.
 	MapType string `json:"map_type"`
@@ -7764,7 +7764,7 @@ type MemberOutput struct {
 // MemberUsageBucket defines model for MemberUsageBucket.
 type MemberUsageBucket struct {
 	// CreativeUnits Creative Units the member spent in the bucket, inside the window.
-	CreativeUnits float32 `json:"creative_units"`
+	CreativeUnits float64 `json:"creative_units"`
 
 	// StartDate First day of the bucket (UTC): the day itself, or the first of the month.
 	StartDate openapi_types.Date `json:"start_date"`
@@ -7773,10 +7773,10 @@ type MemberUsageBucket struct {
 // MemberUsageLimit defines model for MemberUsageLimit.
 type MemberUsageLimit struct {
 	// CuLimit Creative Units the member may spend in each period.
-	CuLimit float32 `json:"cu_limit"`
+	CuLimit float64 `json:"cu_limit"`
 
 	// CuUsed Creative Units the member has spent in the current period.
-	CuUsed float32 `json:"cu_used"`
+	CuUsed float64 `json:"cu_used"`
 
 	// GroupId The group that sets the cap, for a group cap.
 	GroupId nullable.Nullable[openapi_types.UUID] `json:"group_id,omitempty"`
@@ -7824,7 +7824,7 @@ type MemberUsageOutput struct {
 	StartDate openapi_types.Date `json:"start_date"`
 
 	// TotalCreativeUnits Creative Units the member spent in the workspace over the window.
-	TotalCreativeUnits float32 `json:"total_creative_units"`
+	TotalCreativeUnits float64 `json:"total_creative_units"`
 }
 
 // MeshDensity How many faces a mesh keeps, as a level the provider sizes adaptively.
@@ -7848,10 +7848,10 @@ type ModelCapabilitiesREST struct {
 	DurationSeconds *[]int `json:"duration_seconds,omitempty"`
 
 	// DurationSecondsMax Audio models: longest clip this model generates, in seconds. Pass duration_seconds between the min and max; a request outside them is refused.
-	DurationSecondsMax nullable.Nullable[float32] `json:"duration_seconds_max,omitempty"`
+	DurationSecondsMax nullable.Nullable[float64] `json:"duration_seconds_max,omitempty"`
 
 	// DurationSecondsMin Audio models: shortest clip this model generates, in seconds.
-	DurationSecondsMin nullable.Nullable[float32] `json:"duration_seconds_min,omitempty"`
+	DurationSecondsMin nullable.Nullable[float64] `json:"duration_seconds_min,omitempty"`
 
 	// DurationSecondsRequired This model has no default clip length; without duration_seconds the shortest is used.
 	DurationSecondsRequired *bool `json:"duration_seconds_required,omitempty"`
@@ -7937,7 +7937,7 @@ type MultiViewSlot string
 // what keep it empty of something the rest of the track has, the plan-wide negatives
 // cannot express "no percussion until the second section".
 type MusicSection struct {
-	DurationSeconds float32   `json:"duration_seconds"`
+	DurationSeconds float64   `json:"duration_seconds"`
 	Lines           *[]string `json:"lines,omitempty"`
 	Name            string    `json:"name"`
 	NegativeStyles  *[]string `json:"negative_styles,omitempty"`
@@ -7977,13 +7977,13 @@ type NormalizedInferenceParameters struct {
 	BatchSize nullable.Nullable[int] `json:"batch_size,omitempty"`
 
 	// DurationSeconds Resolved output length in seconds — video duration or audio clip length.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// Fps Resolved FPS.
 	Fps nullable.Nullable[int] `json:"fps,omitempty"`
 
 	// GuidanceScale Resolved guidance scale.
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// Height Resolved output height in pixels.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -8004,13 +8004,13 @@ type NormalizedInferenceParametersV2 struct {
 	BatchSize nullable.Nullable[int] `json:"batch_size,omitempty"`
 
 	// DurationSeconds Resolved output length in seconds — video duration or audio clip length.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// Fps Resolved FPS.
 	Fps nullable.Nullable[int] `json:"fps,omitempty"`
 
 	// GuidanceScale Resolved guidance scale.
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// Height Resolved output height in pixels.
 	Height nullable.Nullable[int] `json:"height,omitempty"`
@@ -8027,7 +8027,7 @@ type ObjectEventType string
 
 // OrbitLight defines model for OrbitLight.
 type OrbitLight struct {
-	Distance   float32              `json:"distance"`
+	Distance   float64              `json:"distance"`
 	Id         string               `json:"id"`
 	Properties OrbitLightProperties `json:"properties"`
 	Rotation   OrbitLightRotation   `json:"rotation"`
@@ -8037,13 +8037,13 @@ type OrbitLight struct {
 type OrbitLightProperties struct {
 	CastShadows nullable.Nullable[bool] `json:"cast_shadows,omitempty"`
 	ColorHex    string                  `json:"color_hex"`
-	Intensity   float32                 `json:"intensity"`
+	Intensity   float64                 `json:"intensity"`
 }
 
 // OrbitLightRotation defines model for OrbitLightRotation.
 type OrbitLightRotation struct {
-	Pitch float32 `json:"pitch"`
-	Yaw   float32 `json:"yaw"`
+	Pitch float64 `json:"pitch"`
+	Yaw   float64 `json:"yaw"`
 }
 
 // OutputFit defines model for OutputFit.
@@ -8101,7 +8101,7 @@ type ParallaxLayerView struct {
 	Name string `json:"name"`
 
 	// Scroll Share of the camera's movement the layer moves by: 1 moves with the camera, as the playfield does, and 0 stays put, as a sky at infinity does.
-	Scroll float32 `json:"scroll"`
+	Scroll float64 `json:"scroll"`
 }
 
 // ParallaxMetadataView How a parallax split's layers scroll. Its layers pair, in order, with top-level `layers` (`group` null).
@@ -8115,7 +8115,7 @@ type ParallaxMetadataView struct {
 
 // ParallaxSplit defines model for ParallaxSplit.
 type ParallaxSplit struct {
-	Cuts   nullable.Nullable[[]float32] `json:"cuts,omitempty"`
+	Cuts   nullable.Nullable[[]float64] `json:"cuts,omitempty"`
 	Layers *int                         `json:"layers,omitempty"`
 	Loop   *bool                        `json:"loop,omitempty"`
 }
@@ -8357,7 +8357,7 @@ type ResolvedBool struct {
 // ResolvedFloat defines model for Resolved_float_.
 type ResolvedFloat struct {
 	Source nullable.Nullable[AiPolicySource] `json:"source,omitempty"`
-	Value  float32                           `json:"value"`
+	Value  float64                           `json:"value"`
 }
 
 // ResolvedInt defines model for Resolved_int_.
@@ -8432,7 +8432,7 @@ type RunInferenceToolOutput struct {
 	CreatedAt time.Time `json:"created_at"`
 
 	// EstimatedPriceCreativeUnits Estimated price in Creative Units.
-	EstimatedPriceCreativeUnits nullable.Nullable[float32] `json:"estimated_price_creative_units,omitempty"`
+	EstimatedPriceCreativeUnits nullable.Nullable[float64] `json:"estimated_price_creative_units,omitempty"`
 
 	// ExpectedEvents The events this run can deliver, resolved when it was submitted and narrowed by `webhook.events`; empty when no webhook was supplied. Of the outcome events listed (`inference.completed`, `inference.failed`, `inference.cancelled`), only the one that ends the run arrives, and none does when `webhook.events` leaves that one out. The scoring events are listed where this scope has automatic scoring rules, so this is how to tell 'more is coming' from 'that was everything'. Best-effort: a rule turned off mid-run can still remove a listed scoring event, and when the rules cannot be read at submission the scoring events are left out though they may still arrive.
 	ExpectedEvents *[]WebhookEventType `json:"expected_events,omitempty"`
@@ -8764,7 +8764,7 @@ type SessionSummary struct {
 // SetUsageLimitBody defines model for SetUsageLimitBody.
 type SetUsageLimitBody struct {
 	// CuLimit Creative Units cap for the period.
-	CuLimit float32 `json:"cu_limit"`
+	CuLimit float64 `json:"cu_limit"`
 
 	// Mode WARN tells members they are past the cap; BLOCK also stops anything that charges Creative Units.
 	Mode *UsageLimitMode `json:"mode,omitempty"`
@@ -8779,7 +8779,7 @@ type SetUsageLimitBody struct {
 // SettingAnnotatedFloatGe defines model for Setting_Annotated_float__Ge__.
 type SettingAnnotatedFloatGe struct {
 	Locked *bool   `json:"locked,omitempty"`
-	Value  float32 `json:"value"`
+	Value  float64 `json:"value"`
 }
 
 // SettingAnnotatedIntFieldInfoAnnotationNoneTypeRequiredTrueMetadataGeGe1LeLe6 defines model for Setting_Annotated_int__FieldInfo_annotation_NoneType__required_True__metadata__Ge_ge_1___Le_le_6_____.
@@ -8838,7 +8838,7 @@ type SkippedFileOutput struct {
 // SpriteSheetAnimationView defines model for SpriteSheetAnimationView.
 type SpriteSheetAnimationView struct {
 	// Fps Frames per second.
-	Fps float32 `json:"fps"`
+	Fps float64 `json:"fps"`
 
 	// Frames Frame indexes (`frames[].index`), in play order.
 	Frames []int `json:"frames"`
@@ -9143,7 +9143,7 @@ type TileFacing int
 // TileGrid One tile's place on the grid. Every tile of a set shares all but the footprint and height.
 type TileGrid struct {
 	// Elevation Unset takes 30 (2:1 dimetric) for a square, 60 for a hexagon.
-	Elevation nullable.Nullable[float32] `json:"elevation,omitempty"`
+	Elevation nullable.Nullable[float64] `json:"elevation,omitempty"`
 
 	// Facing A quarter turn of the camera around a diamond tile, in degrees clockwise seen from above.
 	//
@@ -9152,7 +9152,7 @@ type TileGrid struct {
 	Facing         *TileFacing `json:"facing,omitempty"`
 	FootprintDepth *int        `json:"footprint_depth,omitempty"`
 	FootprintWidth *int        `json:"footprint_width,omitempty"`
-	Height         *float32    `json:"height,omitempty"`
+	Height         *float64    `json:"height,omitempty"`
 
 	// LightFrom The side the key light comes from, seen from the camera.
 	LightFrom *TileLightSide `json:"light_from,omitempty"`
@@ -9180,13 +9180,13 @@ type TileMetadataView struct {
 	CellCenter TilePointView `json:"cell_center"`
 
 	// Elevation Camera tilt in degrees above the ground plane; 90 is straight down.
-	Elevation float32 `json:"elevation"`
+	Elevation float64 `json:"elevation"`
 
 	// Facing Quarter turn of the camera around the tile, in degrees clockwise seen from above: 0, 90, 180, or 270. A hexagon is only drawn facing 0.
 	Facing int `json:"facing"`
 
 	// Fit How well the drawing stands on the grid once fitted, from 0 to 1. Null on an older tile.
-	Fit nullable.Nullable[float32] `json:"fit,omitempty"`
+	Fit nullable.Nullable[float64] `json:"fit,omitempty"`
 
 	// FootprintDepth Cells the footprint covers deep (the base's left-hand edge) at facing 0.
 	FootprintDepth int `json:"footprint_depth"`
@@ -9195,7 +9195,7 @@ type TileMetadataView struct {
 	FootprintWidth int `json:"footprint_width"`
 
 	// Height Wall height in cell sides: 0 is a flat ground tile, 1 a cube on a square.
-	Height float32 `json:"height"`
+	Height float64 `json:"height"`
 
 	// IsOffGrid True when the drawing did not settle on the grid and may not sit exactly on its cell. Check its placement before using it.
 	IsOffGrid *bool `json:"is_off_grid,omitempty"`
@@ -9226,10 +9226,10 @@ type TileOrientation string
 // TilePointView defines model for TilePointView.
 type TilePointView struct {
 	// X Pixels right of the sprite's left edge.
-	X float32 `json:"x"`
+	X float64 `json:"x"`
 
 	// Y Pixels down from the sprite's top edge.
-	Y float32 `json:"y"`
+	Y float64 `json:"y"`
 }
 
 // TileShape The outline of one cell of the grid, seen from straight above.
@@ -9259,13 +9259,13 @@ type ToolGuidanceFileTypeSupport struct {
 	MaxCount int `json:"max_count"`
 
 	// MaxDurationSeconds Longest single video or audio this slot accepts, in seconds. A cap on the combined length of several files is listed under shared_guidance_limits. Null when the model states no cap.
-	MaxDurationSeconds nullable.Nullable[float32] `json:"max_duration_seconds,omitempty"`
+	MaxDurationSeconds nullable.Nullable[float64] `json:"max_duration_seconds,omitempty"`
 
 	// MinCount Minimum number of files of this type a run must supply. 0 means the input is optional.
 	MinCount *int `json:"min_count,omitempty"`
 
 	// MinDurationSeconds Shortest video or audio this slot accepts, in seconds; a shorter one is rejected. Null when the model states no floor.
-	MinDurationSeconds nullable.Nullable[float32] `json:"min_duration_seconds,omitempty"`
+	MinDurationSeconds nullable.Nullable[float64] `json:"min_duration_seconds,omitempty"`
 
 	// Type Guidance file type, such as init_image, reference_image, first_frame, pose, or depth.
 	Type string `json:"type"`
@@ -9274,13 +9274,13 @@ type ToolGuidanceFileTypeSupport struct {
 // ToolSharedGuidanceLimit defines model for ToolSharedGuidanceLimit.
 type ToolSharedGuidanceLimit struct {
 	// MaxCombinedDurationSeconds Longest summed length, in seconds, of the videos or audio of these types. Null when unbounded.
-	MaxCombinedDurationSeconds nullable.Nullable[float32] `json:"max_combined_duration_seconds,omitempty"`
+	MaxCombinedDurationSeconds nullable.Nullable[float64] `json:"max_combined_duration_seconds,omitempty"`
 
 	// MaxCount Most files of these types one run may attach combined. Only one first_frame counts.
 	MaxCount int `json:"max_count"`
 
 	// MinCombinedDurationSeconds Shortest summed length, in seconds, of the videos or audio of these types. Null when unbounded.
-	MinCombinedDurationSeconds nullable.Nullable[float32] `json:"min_combined_duration_seconds,omitempty"`
+	MinCombinedDurationSeconds nullable.Nullable[float64] `json:"min_combined_duration_seconds,omitempty"`
 
 	// Types Guidance file types that count toward this limit.
 	Types []string `json:"types"`
@@ -9307,19 +9307,19 @@ type TrainingOverrides struct {
 	Epochs nullable.Nullable[int] `json:"epochs,omitempty"`
 
 	// GuidanceScale How closely the designed voice follows the prompt. Offered by ElevenLabs voice-design only.
-	GuidanceScale nullable.Nullable[float32] `json:"guidance_scale,omitempty"`
+	GuidanceScale nullable.Nullable[float64] `json:"guidance_scale,omitempty"`
 
 	// LearningRate Optimizer learning rate.
-	LearningRate nullable.Nullable[float32] `json:"learning_rate,omitempty"`
+	LearningRate nullable.Nullable[float64] `json:"learning_rate,omitempty"`
 
 	// LoraRank LoRA rank (network dimension).
 	LoraRank nullable.Nullable[int] `json:"lora_rank,omitempty"`
 
 	// Loudness Loudness of the designed voice. Offered by ElevenLabs voice-design only.
-	Loudness nullable.Nullable[float32] `json:"loudness,omitempty"`
+	Loudness nullable.Nullable[float64] `json:"loudness,omitempty"`
 
 	// PromptStrength Weight of the prompt against a reference clip, when the reference set holds one. Offered by ElevenLabs voice-design only.
-	PromptStrength nullable.Nullable[float32] `json:"prompt_strength,omitempty"`
+	PromptStrength nullable.Nullable[float64] `json:"prompt_strength,omitempty"`
 
 	// Repeats Times each image is seen within one epoch, so one epoch is (images x repeats) steps. Offered by the ai-toolkit framework only.
 	Repeats nullable.Nullable[int] `json:"repeats,omitempty"`
@@ -9342,7 +9342,7 @@ type TrainingParametersView struct {
 	Framework nullable.Nullable[string] `json:"framework,omitempty"`
 
 	// LearningRate Optimizer learning rate.
-	LearningRate nullable.Nullable[float32] `json:"learning_rate,omitempty"`
+	LearningRate nullable.Nullable[float64] `json:"learning_rate,omitempty"`
 
 	// LoraRank LoRA rank (network dimension).
 	LoraRank nullable.Nullable[int] `json:"lora_rank,omitempty"`
@@ -9354,7 +9354,7 @@ type TrainingParametersView struct {
 // TrainingRunSummary defines model for TrainingRunSummary.
 type TrainingRunSummary struct {
 	// Progress Training progress in [0, 1]; 1.0 when complete.
-	Progress       float32                      `json:"progress"`
+	Progress       float64                      `json:"progress"`
 	RawStatus      string                       `json:"raw_status"`
 	ReferenceSetId openapi_types.UUID           `json:"reference_set_id"`
 	StartedAt      nullable.Nullable[time.Time] `json:"started_at,omitempty"`
@@ -9389,7 +9389,7 @@ type TrendReferenceFile struct {
 	ContentType string `json:"content_type"`
 
 	// DurationSeconds Length of a video; null when not probed.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// FileId Public file to pass by id as generation guidance, such as a reference video or image.
 	FileId openapi_types.UUID `json:"file_id"`
@@ -9597,7 +9597,7 @@ type UpdateSessionBody struct {
 
 // UsageCap A cap on the Creative Units each member may spend in a workspace over one period, as a policy sets it.
 type UsageCap struct {
-	CuLimit float32 `json:"cu_limit"`
+	CuLimit float64 `json:"cu_limit"`
 
 	// Mode What a cap does once its member has used all of it.
 	Mode             UsageLimitMode `json:"mode"`
@@ -9656,8 +9656,8 @@ type VideoEffectType string
 // A video insert cuts the source at “start_seconds“, plays a generated scene, then picks the
 // source back up at “end_seconds“.
 type VideoSection struct {
-	EndSeconds   float32 `json:"end_seconds"`
-	StartSeconds float32 `json:"start_seconds"`
+	EndSeconds   float64 `json:"end_seconds"`
+	StartSeconds float64 `json:"start_seconds"`
 }
 
 // WebhookDeliveryStatus defines model for WebhookDeliveryStatus.
@@ -9781,7 +9781,7 @@ type WorkflowRunAsset struct {
 	ContentType string `json:"content_type"`
 
 	// DurationSeconds Duration in seconds for video assets.
-	DurationSeconds nullable.Nullable[float32] `json:"duration_seconds,omitempty"`
+	DurationSeconds nullable.Nullable[float64] `json:"duration_seconds,omitempty"`
 
 	// FileId File ID — pass directly as input to forge or workflow runs without re-uploading.
 	FileId nullable.Nullable[openapi_types.UUID] `json:"file_id,omitempty"`
@@ -9859,10 +9859,10 @@ type WorkflowSummary struct {
 // WorkspaceInfo defines model for WorkspaceInfo.
 type WorkspaceInfo struct {
 	// AvailableCreativeUnits Usable balance (balance minus reserved). Can be negative.
-	AvailableCreativeUnits float32 `json:"available_creative_units"`
+	AvailableCreativeUnits float64 `json:"available_creative_units"`
 
 	// BalanceCreativeUnits Total Creative Units balance before reservations.
-	BalanceCreativeUnits float32 `json:"balance_creative_units"`
+	BalanceCreativeUnits float64 `json:"balance_creative_units"`
 
 	// LastActiveAt When the current user was last active in this workspace.
 	LastActiveAt nullable.Nullable[time.Time] `json:"last_active_at"`
@@ -9871,7 +9871,7 @@ type WorkspaceInfo struct {
 	Name string `json:"name"`
 
 	// ReservedCreativeUnits Creative Units reserved by in-progress generations.
-	ReservedCreativeUnits float32 `json:"reserved_creative_units"`
+	ReservedCreativeUnits float64 `json:"reserved_creative_units"`
 
 	// Slug The workspace slug (its representation in the app URL).
 	Slug string `json:"slug"`
@@ -9910,10 +9910,10 @@ type WorkspaceStorageOutput struct {
 // WorkspaceUsageOutput defines model for WorkspaceUsageOutput.
 type WorkspaceUsageOutput struct {
 	// AvailableCreativeUnits Balance minus reserved: what's spendable right now.
-	AvailableCreativeUnits float32 `json:"available_creative_units"`
+	AvailableCreativeUnits float64 `json:"available_creative_units"`
 
 	// BalanceCreativeUnits Current Creative Units balance.
-	BalanceCreativeUnits float32 `json:"balance_creative_units"`
+	BalanceCreativeUnits float64 `json:"balance_creative_units"`
 
 	// Daily Per-day Creative Units consumption over the window, oldest first.
 	Daily []DailyUsage `json:"daily"`
@@ -9925,10 +9925,10 @@ type WorkspaceUsageOutput struct {
 	PeriodStart string `json:"period_start"`
 
 	// ReservedCreativeUnits Creative Units reserved by in-flight generations.
-	ReservedCreativeUnits float32 `json:"reserved_creative_units"`
+	ReservedCreativeUnits float64 `json:"reserved_creative_units"`
 
 	// TotalCreativeUnits Total Creative Units consumed over the window.
-	TotalCreativeUnits float32 `json:"total_creative_units"`
+	TotalCreativeUnits float64 `json:"total_creative_units"`
 }
 
 // GetCliAuthConfigurationParams defines parameters for GetCliAuthConfiguration.
