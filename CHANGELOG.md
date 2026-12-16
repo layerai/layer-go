@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/layerai/layer-go/compare/v0.4.0...v0.5.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* read files by ID, and drop campaigns, which Layer's API removed ([#10](https://github.com/layerai/layer-go/issues/10))
+
+### Features
+
+* read files by ID, and drop campaigns, which Layer's API removed ([#10](https://github.com/layerai/layer-go/issues/10)) ([8c98b8e](https://github.com/layerai/layer-go/commit/8c98b8eea0c548f632bf545466f3b68267fc9a05))
+
 ## [0.4.0](https://github.com/layerai/layer-go/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
