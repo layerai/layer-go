@@ -229,12 +229,23 @@ func TestAPIKeyRules(t *testing.T) {
 func TestConflictsNameTheExistingObject(t *testing.T) {
 	resp := &http.Response{StatusCode: http.StatusConflict, Header: http.Header{}}
 
-	taken := layer.CheckResponse(resp, []byte(`{"status":409,"error_code":"EXTERNAL_REF_TAKEN","detail":"taken","existing_id":"2b6ee8d1-dffc-46f4-a5cf-aa49bb295caf"}`)).(*layer.Error)
+	problem := func(body string) *layer.Error {
+		t.Helper()
+
+		var e *layer.Error
+		if !errors.As(layer.CheckResponse(resp, []byte(body)), &e) {
+			t.Fatalf("not a *layer.Error for %s", body)
+		}
+
+		return e
+	}
+
+	taken := problem(`{"status":409,"error_code":"EXTERNAL_REF_TAKEN","detail":"taken","existing_id":"2b6ee8d1-dffc-46f4-a5cf-aa49bb295caf"}`)
 	if taken.ExistingID != "2b6ee8d1-dffc-46f4-a5cf-aa49bb295caf" || taken.Retryable() {
 		t.Errorf("taken = %+v, retryable %v", taken, taken.Retryable())
 	}
 
-	running := layer.CheckResponse(resp, []byte(`{"status":409,"error_code":"IDEMPOTENT_REQUEST_IN_PROGRESS","detail":"running"}`)).(*layer.Error)
+	running := problem(`{"status":409,"error_code":"IDEMPOTENT_REQUEST_IN_PROGRESS","detail":"running"}`)
 	if !running.Retryable() {
 		t.Errorf("an idempotent request still running is not retryable")
 	}
