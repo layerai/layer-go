@@ -12,3 +12,9 @@ output-options:
   # is sent only when asked for. Layer's update endpoints read null as
   # "clear this field".
   nullable-type: true
+  # A number with no format is a float64, so prices and durations keep their
+  # precision (0.1 CU reads 0.1, not 0.100000001).
+  type-mapping:
+    number:
+      default:
+        type: float64
