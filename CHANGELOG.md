@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/layerai/layer-go/compare/v0.2.0...v0.3.0) (2026-12-16)
+
+
+### Features
+
+* reference set external refs, and conflicts that name the existing object ([#6](https://github.com/layerai/layer-go/issues/6)) ([c458a77](https://github.com/layerai/layer-go/commit/c458a77d5e74f19374da7ac22413cd7e4556c3f8))
+
 ## [0.2.0](https://github.com/layerai/layer-go/compare/v0.1.0...v0.2.0) (2026-12-16)
 
 
