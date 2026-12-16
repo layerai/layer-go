@@ -1,0 +1,14 @@
+# Generates client.gen.go from openapi.json. Run `go generate ./...`.
+package: api
+output: client.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  # The schema has types named like the generated response wrappers
+  # (CreateReferenceSetResponse), so the wrappers take another suffix.
+  response-type-suffix: HTTPResponse
+  # Nullable fields become nullable.Nullable[T]: unset is omitted, and null
+  # is sent only when asked for. Layer's update endpoints read null as
+  # "clear this field".
+  nullable-type: true
