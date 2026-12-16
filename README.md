@@ -63,6 +63,15 @@ fileID, err := client.UploadFile(ctx, workspaceID, "yeti.png", "image/png", size
 Use the file ID as a guidance file or reference set input. `StartUpload` does the first half for
 callers that send the content themselves.
 
+To find content by hash later, name its SHA-256 and, optionally, the project to file it in. Layer
+checks the bytes against the hash once they arrive, and `LookupFilesV2WithResponse` then finds the
+file, with its URL, among the hashes you ask about:
+
+```go
+fileID, err := client.UploadFile(ctx, workspaceID, "yeti.png", "image/png", size, f,
+	layer.WithSHA256(sum), layer.WithProject(projectID))
+```
+
 ## The whole API
 
 `client.API` is the generated client, with a method for every operation in the

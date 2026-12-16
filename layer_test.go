@@ -34,9 +34,10 @@ type fakeLayer struct {
 	idempotencyKey atomic.Value
 	request        atomic.Value
 
-	polls    atomic.Int32
-	failRun  bool
-	uploaded atomic.Value
+	polls         atomic.Int32
+	failRun       bool
+	uploaded      atomic.Value
+	uploadRequest atomic.Value
 }
 
 func newFake(t *testing.T) *fakeLayer {
@@ -81,6 +82,9 @@ func newFake(t *testing.T) *fakeLayer {
 	})
 
 	mux.HandleFunc("POST /v2/workspaces/{ws}/files/upload-url", func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		f.uploadRequest.Store(string(body))
+
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		json.NewEncoder(w).Encode(map[string]any{
@@ -195,6 +199,47 @@ func TestUploadFile(t *testing.T) {
 	}
 	if id != file || f.uploaded.Load() != "data" {
 		t.Errorf("file id = %s, uploaded = %v", id, f.uploaded.Load())
+	}
+}
+
+func TestUploadFileNamesItsHashAndProject(t *testing.T) {
+	f := newFake(t)
+	project := uuid.MustParse("44444444-4444-4444-4444-444444444444")
+	sha256 := "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7" // of "data"
+
+	_, err := f.client(t).UploadFile(
+		context.Background(), workspace, "yeti.png", "image/png", 4, strings.NewReader("data"),
+		layer.WithSHA256(sha256), layer.WithProject(project),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var sent map[string]any
+	if err := json.Unmarshal([]byte(f.uploadRequest.Load().(string)), &sent); err != nil {
+		t.Fatal(err)
+	}
+	if sent["sha256"] != sha256 || sent["project_id"] != project.String() {
+		t.Errorf("upload request = %v", sent)
+	}
+}
+
+func TestUploadFileSendsNoHashOrProjectUnlessAsked(t *testing.T) {
+	f := newFake(t)
+
+	if _, err := f.client(t).UploadFile(context.Background(), workspace, "yeti.png", "image/png", 4, strings.NewReader("data")); err != nil {
+		t.Fatal(err)
+	}
+
+	var sent map[string]any
+	if err := json.Unmarshal([]byte(f.uploadRequest.Load().(string)), &sent); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := sent["sha256"]; ok {
+		t.Errorf("upload request = %v", sent)
+	}
+	if _, ok := sent["project_id"]; ok {
+		t.Errorf("upload request = %v", sent)
 	}
 }
 

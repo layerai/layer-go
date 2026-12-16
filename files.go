@@ -19,14 +19,36 @@ type Upload struct {
 	SessionURL string
 }
 
+// UploadOption sets something more about an upload.
+type UploadOption func(*api.RequestUploadUrlRequest)
+
+// WithSHA256 names the SHA-256 of the content, as 64 lowercase hex characters.
+// Once the upload finishes, Layer hashes the bytes: when they match, the file
+// records the hash and the lookup endpoint (API.LookupFilesV2WithResponse) finds
+// it, so a client can skip uploading content the workspace already holds; when
+// they do not, the file fails processing.
+func WithSHA256(sha256 string) UploadOption {
+	return func(body *api.RequestUploadUrlRequest) { body.Sha256.Set(sha256) }
+}
+
+// WithProject files the upload in a project. The file shows in the project, and
+// a lookup in the project finds it; the same content uploaded to another
+// project is another file.
+func WithProject(projectID uuid.UUID) UploadOption {
+	return func(body *api.RequestUploadUrlRequest) { body.ProjectId.Set(projectID) }
+}
+
 // StartUpload reserves a file and opens a resumable upload session for it.
 // PUT the content to SessionURL, then use FileID as a generation input.
 // UploadFile does both; StartUpload is for callers that send the content
 // themselves.
-func (c *Client) StartUpload(ctx context.Context, workspaceID uuid.UUID, name, contentType string, size int64) (*Upload, error) {
+func (c *Client) StartUpload(ctx context.Context, workspaceID uuid.UUID, name, contentType string, size int64, opts ...UploadOption) (*Upload, error) {
 	body := api.RequestUploadUrlRequest{ContentType: contentType, FileSizeBytes: int(size)}
 	if name != "" {
 		body.FileName.Set(name)
+	}
+	for _, opt := range opts {
+		opt(&body)
 	}
 
 	resp, err := c.API.RequestFileUploadUrlV2WithResponse(ctx, workspaceID, &api.RequestFileUploadUrlV2Params{}, body)
@@ -72,8 +94,8 @@ func (c *Client) StartUpload(ctx context.Context, workspaceID uuid.UUID, name, c
 
 // UploadFile uploads content and returns its file ID, ready to use as a
 // generation input. size must be the content's exact length in bytes.
-func (c *Client) UploadFile(ctx context.Context, workspaceID uuid.UUID, name, contentType string, size int64, content io.Reader) (uuid.UUID, error) {
-	upload, err := c.StartUpload(ctx, workspaceID, name, contentType, size)
+func (c *Client) UploadFile(ctx context.Context, workspaceID uuid.UUID, name, contentType string, size int64, content io.Reader, opts ...UploadOption) (uuid.UUID, error) {
+	upload, err := c.StartUpload(ctx, workspaceID, name, contentType, size, opts...)
 	if err != nil {
 		return uuid.Nil, err
 	}
