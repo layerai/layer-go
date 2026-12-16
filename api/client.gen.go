@@ -5309,6 +5309,33 @@ type CreateReferenceSetResponse struct {
 	Skipped *[]SkippedFile `json:"skipped,omitempty"`
 }
 
+// CreateScoringRuleBody defines model for CreateScoringRuleBody.
+type CreateScoringRuleBody struct {
+	// Metadata Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries.
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
+	// Modalities The modalities the rule applies to: `image`, `video` or `three_d`. Null means every scoreable modality.
+	Modalities nullable.Nullable[[]Modality] `json:"modalities,omitempty"`
+
+	// Name The rule's display name.
+	Name string `json:"name"`
+
+	// ProjectId Make the rule a project's own, applied to that project's work on top of the workspace's rules. Omit for a workspace rule, applied everywhere in the workspace.
+	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
+
+	// Prompt What the rule asks of an asset, in the scope's own words. The judge scores against it.
+	Prompt string `json:"prompt"`
+
+	// ReferenceFileIds Images that show what the prompt means, shown to the judge alongside it: files in this workspace, uploaded through the file upload flow. Images only, at most 10.
+	ReferenceFileIds *[]openapi_types.UUID `json:"reference_file_ids,omitempty"`
+
+	// RunMode `always` scores every new output automatically; `on_demand` only when asked.
+	RunMode *ScoringRunMode `json:"run_mode,omitempty"`
+
+	// Threshold The line below which a score reads as a fail. Null leaves the score informational.
+	Threshold nullable.Nullable[int] `json:"threshold,omitempty"`
+}
+
 // CreateSessionBody defines model for CreateSessionBody.
 type CreateSessionBody struct {
 	// Name The session's display name.
@@ -8637,6 +8664,9 @@ type ScoringRuleSummary struct {
 	// IsProjectRule True when the rule belongs to the project rather than being inherited from the workspace.
 	IsProjectRule bool `json:"is_project_rule"`
 
+	// Metadata Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries.
+	Metadata map[string]string `json:"metadata"`
+
 	// Modalities The modalities the rule applies to. Null means every scoreable modality.
 	Modalities nullable.Nullable[[]Modality] `json:"modalities,omitempty"`
 
@@ -9652,6 +9682,30 @@ type UpdateProjectBody struct {
 	Visibility nullable.Nullable[ProjectVisibility] `json:"visibility,omitempty"`
 }
 
+// UpdateScoringRuleBody Only the fields sent change. A field that can be empty is cleared by sending it as null.
+type UpdateScoringRuleBody struct {
+	// Metadata Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries. Replaces the whole map; an empty object removes every entry. Omit to leave it unchanged.
+	Metadata nullable.Nullable[map[string]string] `json:"metadata,omitempty"`
+
+	// Modalities The modalities the rule applies to: `image`, `video` or `three_d`. Null clears the filter, applying the rule to every scoreable modality. Omit to leave it unchanged.
+	Modalities nullable.Nullable[[]Modality] `json:"modalities,omitempty"`
+
+	// Name A new display name. Omit to leave it unchanged.
+	Name nullable.Nullable[string] `json:"name,omitempty"`
+
+	// Prompt What the rule asks of an asset, in the scope's own words. The judge scores against it. Omit to leave it unchanged.
+	Prompt nullable.Nullable[string] `json:"prompt,omitempty"`
+
+	// ReferenceFileIds Images that show what the prompt means, shown to the judge alongside it: files in this workspace, uploaded through the file upload flow. Images only, at most 10. Replaces every reference the rule has; an empty list removes them all. Omit to leave them unchanged.
+	ReferenceFileIds nullable.Nullable[[]openapi_types.UUID] `json:"reference_file_ids,omitempty"`
+
+	// RunMode `always` scores every new output automatically; `on_demand` only when asked. Omit to leave it unchanged.
+	RunMode nullable.Nullable[ScoringRunMode] `json:"run_mode,omitempty"`
+
+	// Threshold The line below which a score reads as a fail. Null clears it, leaving the score informational. Omit to leave it unchanged.
+	Threshold nullable.Nullable[int] `json:"threshold,omitempty"`
+}
+
 // UpdateSessionBody defines model for UpdateSessionBody.
 type UpdateSessionBody struct {
 	// Name The session's new display name.
@@ -10373,6 +10427,27 @@ type ScoreFilesParams struct {
 type ListScoringRulesParams struct {
 	// ProjectId Limit the results to rules scoped to this project.
 	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+
+	// Metadata Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs.
+	Metadata *[]string `form:"metadata,omitempty" json:"metadata,omitempty"`
+}
+
+// CreateScoringRuleParams defines parameters for CreateScoringRule.
+type CreateScoringRuleParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteScoringRuleParams defines parameters for DeleteScoringRule.
+type DeleteScoringRuleParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateScoringRuleParams defines parameters for UpdateScoringRule.
+type UpdateScoringRuleParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ClearAutoDeletePolicyParams defines parameters for ClearAutoDeletePolicy.
@@ -11006,6 +11081,27 @@ type ScoreFilesV2Params struct {
 type ListScoringRulesV2Params struct {
 	// ProjectId Limit the results to rules scoped to this project.
 	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
+
+	// Metadata Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs.
+	Metadata *[]string `form:"metadata,omitempty" json:"metadata,omitempty"`
+}
+
+// CreateScoringRuleV2Params defines parameters for CreateScoringRuleV2.
+type CreateScoringRuleV2Params struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteScoringRuleV2Params defines parameters for DeleteScoringRuleV2.
+type DeleteScoringRuleV2Params struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateScoringRuleV2Params defines parameters for UpdateScoringRuleV2.
+type UpdateScoringRuleV2Params struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // ListSessionsParams defines parameters for ListSessions.
@@ -11313,6 +11409,12 @@ type CreateReferenceSetJSONRequestBody = CreateReferenceSetRequest
 // ScoreFilesJSONRequestBody defines body for ScoreFiles for application/json ContentType.
 type ScoreFilesJSONRequestBody = ScoreFilesBody
 
+// CreateScoringRuleJSONRequestBody defines body for CreateScoringRule for application/json ContentType.
+type CreateScoringRuleJSONRequestBody = CreateScoringRuleBody
+
+// UpdateScoringRuleJSONRequestBody defines body for UpdateScoringRule for application/json ContentType.
+type UpdateScoringRuleJSONRequestBody = UpdateScoringRuleBody
+
 // SetAutoDeletePolicyJSONRequestBody defines body for SetAutoDeletePolicy for application/json ContentType.
 type SetAutoDeletePolicyJSONRequestBody = AutoDeletePolicyIO
 
@@ -11423,6 +11525,12 @@ type CreateReferenceSetV2JSONRequestBody = CreateReferenceSetRequest
 
 // ScoreFilesV2JSONRequestBody defines body for ScoreFilesV2 for application/json ContentType.
 type ScoreFilesV2JSONRequestBody = ScoreFilesBody
+
+// CreateScoringRuleV2JSONRequestBody defines body for CreateScoringRuleV2 for application/json ContentType.
+type CreateScoringRuleV2JSONRequestBody = CreateScoringRuleBody
+
+// UpdateScoringRuleV2JSONRequestBody defines body for UpdateScoringRuleV2 for application/json ContentType.
+type UpdateScoringRuleV2JSONRequestBody = UpdateScoringRuleBody
 
 // CreateSessionJSONRequestBody defines body for CreateSession for application/json ContentType.
 type CreateSessionJSONRequestBody = CreateSessionBody
@@ -12377,10 +12485,61 @@ type ClientInterface interface {
 	//
 	// The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 	//
-	// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+	// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 	//
 	// Corresponds with GET /v1/workspaces/{workspace_id}/scoring-rules (the `ListScoringRules` operationId).
 	ListScoringRules(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScoringRuleWithBody Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+	CreateScoringRuleWithBody(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScoringRule Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+	CreateScoringRule(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, body CreateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteScoringRule Delete an output scoring rule
+	//
+	// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+	//
+	// Corresponds with DELETE /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRule` operationId).
+	DeleteScoringRule(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScoringRuleWithBody Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+	UpdateScoringRuleWithBody(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScoringRule Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+	UpdateScoringRule(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, body UpdateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetScoringRun Get a scoring run
 	//
@@ -13448,10 +13607,61 @@ type ClientInterface interface {
 	//
 	// The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 	//
-	// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+	// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 	//
 	// Corresponds with GET /v2/workspaces/{workspace_id}/scoring-rules (the `ListScoringRulesV2` operationId).
 	ListScoringRulesV2(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScoringRuleV2WithBody Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+	CreateScoringRuleV2WithBody(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScoringRuleV2 Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+	CreateScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, body CreateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteScoringRuleV2 Delete an output scoring rule
+	//
+	// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+	//
+	// Corresponds with DELETE /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRuleV2` operationId).
+	DeleteScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScoringRuleV2WithBody Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+	UpdateScoringRuleV2WithBody(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScoringRuleV2 Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+	UpdateScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, body UpdateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetScoringRunV2 Get a scoring run
 	//
@@ -15518,11 +15728,112 @@ func (c *Client) ScoreFiles(ctx context.Context, workspaceId openapi_types.UUID,
 //
 // The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 //
-// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 //
 // Corresponds with GET /v1/workspaces/{workspace_id}/scoring-rules (the `ListScoringRules` operationId).
 func (c *Client) ListScoringRules(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScoringRulesRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateScoringRuleWithBody Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+func (c *Client) CreateScoringRuleWithBody(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScoringRuleRequestWithBody(c.Server, workspaceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateScoringRule Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+func (c *Client) CreateScoringRule(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, body CreateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScoringRuleRequest(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteScoringRule Delete an output scoring rule
+//
+// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+//
+// Corresponds with DELETE /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRule` operationId).
+func (c *Client) DeleteScoringRule(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteScoringRuleRequest(c.Server, workspaceId, ruleId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateScoringRuleWithBody Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+func (c *Client) UpdateScoringRuleWithBody(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScoringRuleRequestWithBody(c.Server, workspaceId, ruleId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateScoringRule Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+func (c *Client) UpdateScoringRule(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, body UpdateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScoringRuleRequest(c.Server, workspaceId, ruleId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17939,11 +18250,112 @@ func (c *Client) ScoreFilesV2(ctx context.Context, workspaceId openapi_types.UUI
 //
 // The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 //
-// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 //
 // Corresponds with GET /v2/workspaces/{workspace_id}/scoring-rules (the `ListScoringRulesV2` operationId).
 func (c *Client) ListScoringRulesV2(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScoringRulesV2Request(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateScoringRuleV2WithBody Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+func (c *Client) CreateScoringRuleV2WithBody(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScoringRuleV2RequestWithBody(c.Server, workspaceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateScoringRuleV2 Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+func (c *Client) CreateScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, body CreateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScoringRuleV2Request(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteScoringRuleV2 Delete an output scoring rule
+//
+// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+//
+// Corresponds with DELETE /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRuleV2` operationId).
+func (c *Client) DeleteScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteScoringRuleV2Request(c.Server, workspaceId, ruleId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateScoringRuleV2WithBody Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+func (c *Client) UpdateScoringRuleV2WithBody(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScoringRuleV2RequestWithBody(c.Server, workspaceId, ruleId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateScoringRuleV2 Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+func (c *Client) UpdateScoringRuleV2(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, body UpdateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScoringRuleV2Request(c.Server, workspaceId, ruleId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -22887,6 +23299,18 @@ func NewListScoringRulesRequest(server string, workspaceId openapi_types.UUID, p
 
 		}
 
+		if params.Metadata != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "metadata", *params.Metadata, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -22896,6 +23320,193 @@ func NewListScoringRulesRequest(server string, workspaceId openapi_types.UUID, p
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateScoringRuleRequest calls the generic CreateScoringRule builder with application/json body
+func NewCreateScoringRuleRequest(server string, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, body CreateScoringRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateScoringRuleRequestWithBody(server, workspaceId, params, "application/json", bodyReader)
+}
+
+// NewCreateScoringRuleRequestWithBody constructs an http.Request for the CreateScoringRule method, with any body, and a specified content type
+func NewCreateScoringRuleRequestWithBody(server string, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/workspaces/" + pathParam0 + "/scoring-rules"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteScoringRuleRequest constructs an http.Request for the DeleteScoringRule method
+func NewDeleteScoringRuleRequest(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/workspaces/" + pathParam0 + "/scoring-rules/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateScoringRuleRequest calls the generic UpdateScoringRule builder with application/json body
+func NewUpdateScoringRuleRequest(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, body UpdateScoringRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateScoringRuleRequestWithBody(server, workspaceId, ruleId, params, "application/json", bodyReader)
+}
+
+// NewUpdateScoringRuleRequestWithBody constructs an http.Request for the UpdateScoringRule method, with any body, and a specified content type
+func NewUpdateScoringRuleRequestWithBody(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/workspaces/" + pathParam0 + "/scoring-rules/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -29173,6 +29784,18 @@ func NewListScoringRulesV2Request(server string, workspaceId openapi_types.UUID,
 
 		}
 
+		if params.Metadata != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "metadata", *params.Metadata, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -29182,6 +29805,193 @@ func NewListScoringRulesV2Request(server string, workspaceId openapi_types.UUID,
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateScoringRuleV2Request calls the generic CreateScoringRuleV2 builder with application/json body
+func NewCreateScoringRuleV2Request(server string, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, body CreateScoringRuleV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateScoringRuleV2RequestWithBody(server, workspaceId, params, "application/json", bodyReader)
+}
+
+// NewCreateScoringRuleV2RequestWithBody constructs an http.Request for the CreateScoringRuleV2 method, with any body, and a specified content type
+func NewCreateScoringRuleV2RequestWithBody(server string, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/scoring-rules"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteScoringRuleV2Request constructs an http.Request for the DeleteScoringRuleV2 method
+func NewDeleteScoringRuleV2Request(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleV2Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/scoring-rules/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateScoringRuleV2Request calls the generic UpdateScoringRuleV2 builder with application/json body
+func NewUpdateScoringRuleV2Request(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, body UpdateScoringRuleV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateScoringRuleV2RequestWithBody(server, workspaceId, ruleId, params, "application/json", bodyReader)
+}
+
+// NewUpdateScoringRuleV2RequestWithBody constructs an http.Request for the UpdateScoringRuleV2 method, with any body, and a specified content type
+func NewUpdateScoringRuleV2RequestWithBody(server string, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "rule_id", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/scoring-rules/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -32328,12 +33138,65 @@ type ClientWithResponsesInterface interface {
 	//
 	// The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 	//
-	// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+	// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/workspaces/{workspace_id}/scoring-rules (the `ListScoringRules` operationId).
 	ListScoringRulesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesParams, reqEditors ...RequestEditorFn) (*ListScoringRulesHTTPResponse, error)
+
+	// CreateScoringRuleWithBodyWithResponse Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+	CreateScoringRuleWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScoringRuleHTTPResponse, error)
+
+	// CreateScoringRuleWithResponse Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+	CreateScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, body CreateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScoringRuleHTTPResponse, error)
+
+	// DeleteScoringRuleWithResponse Delete an output scoring rule
+	//
+	// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRule` operationId).
+	DeleteScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleParams, reqEditors ...RequestEditorFn) (*DeleteScoringRuleHTTPResponse, error)
+
+	// UpdateScoringRuleWithBodyWithResponse Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+	UpdateScoringRuleWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScoringRuleHTTPResponse, error)
+
+	// UpdateScoringRuleWithResponse Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+	UpdateScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, body UpdateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScoringRuleHTTPResponse, error)
 
 	// GetScoringRunWithResponse Get a scoring run
 	//
@@ -33521,12 +34384,65 @@ type ClientWithResponsesInterface interface {
 	//
 	// The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 	//
-	// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+	// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v2/workspaces/{workspace_id}/scoring-rules (the `ListScoringRulesV2` operationId).
 	ListScoringRulesV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *ListScoringRulesV2Params, reqEditors ...RequestEditorFn) (*ListScoringRulesV2HTTPResponse, error)
+
+	// CreateScoringRuleV2WithBodyWithResponse Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+	CreateScoringRuleV2WithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScoringRuleV2HTTPResponse, error)
+
+	// CreateScoringRuleV2WithResponse Create an output scoring rule
+	//
+	// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+	//
+	// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+	CreateScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, body CreateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScoringRuleV2HTTPResponse, error)
+
+	// DeleteScoringRuleV2WithResponse Delete an output scoring rule
+	//
+	// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRuleV2` operationId).
+	DeleteScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleV2Params, reqEditors ...RequestEditorFn) (*DeleteScoringRuleV2HTTPResponse, error)
+
+	// UpdateScoringRuleV2WithBodyWithResponse Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+	UpdateScoringRuleV2WithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScoringRuleV2HTTPResponse, error)
+
+	// UpdateScoringRuleV2WithResponse Update an output scoring rule
+	//
+	// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+	//
+	// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+	UpdateScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, body UpdateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScoringRuleV2HTTPResponse, error)
 
 	// GetScoringRunV2WithResponse Get a scoring run
 	//
@@ -58448,6 +59364,1193 @@ func (r ListScoringRulesHTTPResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListScoringRulesHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateScoringRuleHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ScoringRuleSummary
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateScoringRuleHTTPResponse) GetJSON201() *ScoringRuleSummary {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CreateScoringRuleHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateScoringRuleHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateScoringRuleHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateScoringRuleHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateScoringRuleHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteScoringRuleHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r DeleteScoringRuleHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteScoringRuleHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteScoringRuleHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteScoringRuleHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteScoringRuleHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateScoringRuleHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScoringRuleSummary
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateScoringRuleHTTPResponse) GetJSON200() *ScoringRuleSummary {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r UpdateScoringRuleHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateScoringRuleHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateScoringRuleHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateScoringRuleHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateScoringRuleHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -97381,6 +99484,1193 @@ func (r ListScoringRulesV2HTTPResponse) ContentType() string {
 	return ""
 }
 
+type CreateScoringRuleV2HTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ScoringRuleSummary
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateScoringRuleV2HTTPResponse) GetJSON201() *ScoringRuleSummary {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CreateScoringRuleV2HTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateScoringRuleV2HTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateScoringRuleV2HTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateScoringRuleV2HTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateScoringRuleV2HTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteScoringRuleV2HTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r DeleteScoringRuleV2HTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteScoringRuleV2HTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteScoringRuleV2HTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteScoringRuleV2HTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteScoringRuleV2HTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateScoringRuleV2HTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScoringRuleSummary
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetJSON200() *ScoringRuleSummary {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r UpdateScoringRuleV2HTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateScoringRuleV2HTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateScoringRuleV2HTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateScoringRuleV2HTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateScoringRuleV2HTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetScoringRunV2HTTPResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -113495,7 +116785,7 @@ func (c *ClientWithResponses) ScoreFilesWithResponse(ctx context.Context, worksp
 //
 // The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 //
-// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -113506,6 +116796,89 @@ func (c *ClientWithResponses) ListScoringRulesWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseListScoringRulesHTTPResponse(rsp)
+}
+
+// CreateScoringRuleWithBodyWithResponse Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+func (c *ClientWithResponses) CreateScoringRuleWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScoringRuleHTTPResponse, error) {
+	rsp, err := c.CreateScoringRuleWithBody(ctx, workspaceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScoringRuleHTTPResponse(rsp)
+}
+
+// CreateScoringRuleWithResponse Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRule` operationId).
+func (c *ClientWithResponses) CreateScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleParams, body CreateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScoringRuleHTTPResponse, error) {
+	rsp, err := c.CreateScoringRule(ctx, workspaceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScoringRuleHTTPResponse(rsp)
+}
+
+// DeleteScoringRuleWithResponse Delete an output scoring rule
+//
+// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRule` operationId).
+func (c *ClientWithResponses) DeleteScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleParams, reqEditors ...RequestEditorFn) (*DeleteScoringRuleHTTPResponse, error) {
+	rsp, err := c.DeleteScoringRule(ctx, workspaceId, ruleId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteScoringRuleHTTPResponse(rsp)
+}
+
+// UpdateScoringRuleWithBodyWithResponse Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+func (c *ClientWithResponses) UpdateScoringRuleWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScoringRuleHTTPResponse, error) {
+	rsp, err := c.UpdateScoringRuleWithBody(ctx, workspaceId, ruleId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScoringRuleHTTPResponse(rsp)
+}
+
+// UpdateScoringRuleWithResponse Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRule` operationId).
+func (c *ClientWithResponses) UpdateScoringRuleWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleParams, body UpdateScoringRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScoringRuleHTTPResponse, error) {
+	rsp, err := c.UpdateScoringRule(ctx, workspaceId, ruleId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScoringRuleHTTPResponse(rsp)
 }
 
 // GetScoringRunWithResponse Get a scoring run
@@ -115498,7 +118871,7 @@ func (c *ClientWithResponses) ScoreFilesV2WithResponse(ctx context.Context, work
 //
 // The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.
 //
-// Rules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back — the same number means different things under different rules.
+// Read them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -115509,6 +118882,89 @@ func (c *ClientWithResponses) ListScoringRulesV2WithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseListScoringRulesV2HTTPResponse(rsp)
+}
+
+// CreateScoringRuleV2WithBodyWithResponse Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+func (c *ClientWithResponses) CreateScoringRuleV2WithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScoringRuleV2HTTPResponse, error) {
+	rsp, err := c.CreateScoringRuleV2WithBody(ctx, workspaceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScoringRuleV2HTTPResponse(rsp)
+}
+
+// CreateScoringRuleV2WithResponse Create an output scoring rule
+//
+// Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.
+//
+// A workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/scoring-rules (the `CreateScoringRuleV2` operationId).
+func (c *ClientWithResponses) CreateScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, params *CreateScoringRuleV2Params, body CreateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScoringRuleV2HTTPResponse, error) {
+	rsp, err := c.CreateScoringRuleV2(ctx, workspaceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScoringRuleV2HTTPResponse(rsp)
+}
+
+// DeleteScoringRuleV2WithResponse Delete an output scoring rule
+//
+// Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `DeleteScoringRuleV2` operationId).
+func (c *ClientWithResponses) DeleteScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *DeleteScoringRuleV2Params, reqEditors ...RequestEditorFn) (*DeleteScoringRuleV2HTTPResponse, error) {
+	rsp, err := c.DeleteScoringRuleV2(ctx, workspaceId, ruleId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteScoringRuleV2HTTPResponse(rsp)
+}
+
+// UpdateScoringRuleV2WithBodyWithResponse Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+func (c *ClientWithResponses) UpdateScoringRuleV2WithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScoringRuleV2HTTPResponse, error) {
+	rsp, err := c.UpdateScoringRuleV2WithBody(ctx, workspaceId, ruleId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScoringRuleV2HTTPResponse(rsp)
+}
+
+// UpdateScoringRuleV2WithResponse Update an output scoring rule
+//
+// Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.
+//
+// Changing the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/workspaces/{workspace_id}/scoring-rules/{rule_id} (the `UpdateScoringRuleV2` operationId).
+func (c *ClientWithResponses) UpdateScoringRuleV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, ruleId openapi_types.UUID, params *UpdateScoringRuleV2Params, body UpdateScoringRuleV2JSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScoringRuleV2HTTPResponse, error) {
+	rsp, err := c.UpdateScoringRuleV2(ctx, workspaceId, ruleId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScoringRuleV2HTTPResponse(rsp)
 }
 
 // GetScoringRunV2WithResponse Get a scoring run
@@ -130331,6 +133787,689 @@ func ParseListScoringRulesHTTPResponse(rsp *http.Response) (*ListScoringRulesHTT
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListScoringRulesOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateScoringRuleHTTPResponse parses an HTTP response from a CreateScoringRuleWithResponse call
+func ParseCreateScoringRuleHTTPResponse(rsp *http.Response) (*CreateScoringRuleHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateScoringRuleHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ScoringRuleSummary
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteScoringRuleHTTPResponse parses an HTTP response from a DeleteScoringRuleWithResponse call
+func ParseDeleteScoringRuleHTTPResponse(rsp *http.Response) (*DeleteScoringRuleHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteScoringRuleHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateScoringRuleHTTPResponse parses an HTTP response from a UpdateScoringRuleWithResponse call
+func ParseUpdateScoringRuleHTTPResponse(rsp *http.Response) (*UpdateScoringRuleHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateScoringRuleHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScoringRuleSummary
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -152729,6 +156868,689 @@ func ParseListScoringRulesV2HTTPResponse(rsp *http.Response) (*ListScoringRulesV
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ListScoringRulesOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateScoringRuleV2HTTPResponse parses an HTTP response from a CreateScoringRuleV2WithResponse call
+func ParseCreateScoringRuleV2HTTPResponse(rsp *http.Response) (*CreateScoringRuleV2HTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateScoringRuleV2HTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ScoringRuleSummary
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteScoringRuleV2HTTPResponse parses an HTTP response from a DeleteScoringRuleV2WithResponse call
+func ParseDeleteScoringRuleV2HTTPResponse(rsp *http.Response) (*DeleteScoringRuleV2HTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteScoringRuleV2HTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateScoringRuleV2HTTPResponse parses an HTTP response from a UpdateScoringRuleV2WithResponse call
+func ParseUpdateScoringRuleV2HTTPResponse(rsp *http.Response) (*UpdateScoringRuleV2HTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateScoringRuleV2HTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScoringRuleSummary
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
