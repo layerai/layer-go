@@ -71278,7 +71278,7 @@
           "Scoring"
         ],
         "summary": "List output scoring rules",
-        "description": "The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.\n\nRules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back \u2014 the same number means different things under different rules.",
+        "description": "The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.\n\nRead them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.",
         "operationId": "listScoringRules",
         "parameters": [
           {
@@ -71311,6 +71311,27 @@
               "title": "Project ID"
             },
             "description": "Limit the results to rules scoped to this project."
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs.",
+              "title": "Metadata"
+            },
+            "description": "Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs."
           }
         ],
         "responses": {
@@ -71650,6 +71671,388 @@
           {
             "serviceAccount": [
               "projects:read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Create an output scoring rule",
+        "description": "Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.\n\nA workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.",
+        "operationId": "createScoringRule",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateScoringRuleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringRuleSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
             ]
           }
         ]
@@ -72797,7 +73200,7 @@
           "Scoring"
         ],
         "summary": "List output scoring rules",
-        "description": "The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.\n\nRules are authored in the app under workspace or project settings; this API reads them so a caller can pick which to score against and interpret the scores that come back \u2014 the same number means different things under different rules.",
+        "description": "The scoring rules in force for a workspace, or for a project inside it. Each rule is a studio's own standard that generated assets are judged against, scored 0-100.\n\nRead them to pick which to score against and to interpret the scores that come back: the same number means different things under different rules. Filter by `metadata` to find a rule your own client created.",
         "operationId": "listScoringRulesV2",
         "parameters": [
           {
@@ -72830,6 +73233,27 @@
               "title": "Project ID"
             },
             "description": "Limit the results to rules scoped to this project."
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs.",
+              "title": "Metadata"
+            },
+            "description": "Only the rules whose metadata holds this `key:value` pair, for example `orc_test:brand`. Repeat it to require several pairs."
           }
         ],
         "responses": {
@@ -73169,6 +73593,388 @@
           {
             "serviceAccount": [
               "projects:read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Create an output scoring rule",
+        "description": "Add a scoring rule to a workspace, or to a project inside it with `project_id`. The rule is in force as soon as it exists.\n\nA workspace rule needs workspace admin rights; a project rule needs the right to edit the project's content policy, and the project must not be archived. Tag the rule with `metadata` to find it again with `GET .../scoring-rules?metadata=key:value`, and send an `Idempotency-Key` so a retry cannot create a second rule.",
+        "operationId": "createScoringRuleV2",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateScoringRuleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringRuleSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
             ]
           }
         ]
@@ -76763,6 +77569,1552 @@
           }
         },
         "security": []
+      }
+    },
+    "/v1/workspaces/{workspace_id}/scoring-rules/{rule_id}": {
+      "patch": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Update an output scoring rule",
+        "description": "Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.\n\nChanging the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.",
+        "operationId": "updateScoringRule",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the scoring rule.",
+              "title": "Rule ID"
+            },
+            "description": "ID of the scoring rule."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateScoringRuleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringRuleSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Delete an output scoring rule",
+        "description": "Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.",
+        "operationId": "deleteScoringRule",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the scoring rule.",
+              "title": "Rule ID"
+            },
+            "description": "ID of the scoring rule."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
+            ]
+          }
+        ]
+      }
+    },
+    "/v2/workspaces/{workspace_id}/scoring-rules/{rule_id}": {
+      "patch": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Update an output scoring rule",
+        "description": "Change a scoring rule. Only the fields sent change; send `threshold` or `modalities` as null to clear it. A body that changes nothing returns the rule as it is.\n\nChanging the prompt or the reference images changes what a score means, so verdicts recorded before the change keep their own copy of the rule's name and revision.",
+        "operationId": "updateScoringRuleV2",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the scoring rule.",
+              "title": "Rule ID"
+            },
+            "description": "ID of the scoring rule."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateScoringRuleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringRuleSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Scoring"
+        ],
+        "summary": "Delete an output scoring rule",
+        "description": "Remove a scoring rule. Scores it already produced stay on their files with the rule's name as it was. A scope that nominated the rule for its headline score stops nominating any; headline scores already stamped stay.",
+        "operationId": "deleteScoringRuleV2",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the scoring rule.",
+              "title": "Rule ID"
+            },
+            "description": "ID of the scoring rule."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "projects:write"
+            ]
+          }
+        ]
       }
     }
   },
@@ -91242,6 +93594,14 @@
             "type": "boolean",
             "title": "Is Nominated",
             "description": "True for the one rule whose score is stamped on assets as their headline score."
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Metadata",
+            "description": "Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries."
           }
         },
         "type": "object",
@@ -91252,7 +93612,8 @@
           "run_mode",
           "reference_image_count",
           "is_project_rule",
-          "is_nominated"
+          "is_nominated",
+          "metadata"
         ],
         "title": "ScoringRuleSummary"
       },
@@ -95058,6 +97419,216 @@
           "daily"
         ],
         "title": "WorkspaceUsageOutput"
+      },
+      "CreateScoringRuleBody": {
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project ID",
+            "description": "Make the rule a project's own, applied to that project's work on top of the workspace's rules. Omit for a workspace rule, applied everywhere in the workspace."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "The rule's display name."
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "What the rule asks of an asset, in the scope's own words. The judge scores against it."
+          },
+          "reference_file_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Reference File IDs",
+            "description": "Images that show what the prompt means, shown to the judge alongside it: files in this workspace, uploaded through the file upload flow. Images only, at most 10.",
+            "default": []
+          },
+          "run_mode": {
+            "$ref": "#/components/schemas/ScoringRunMode",
+            "description": "`always` scores every new output automatically; `on_demand` only when asked.",
+            "default": "on_demand"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "The line below which a score reads as a fail. Null leaves the score informational."
+          },
+          "modalities": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Modality"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modalities",
+            "description": "The modalities the rule applies to: `image`, `video` or `three_d`. Null means every scoreable modality."
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "propertyNames": {
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 20,
+            "title": "Metadata",
+            "description": "Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries.",
+            "default": {}
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "prompt"
+        ],
+        "title": "CreateScoringRuleBody"
+      },
+      "UpdateScoringRuleBody": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "A new display name. Omit to leave it unchanged."
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "What the rule asks of an asset, in the scope's own words. The judge scores against it. Omit to leave it unchanged."
+          },
+          "reference_file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array",
+                "maxItems": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference File IDs",
+            "description": "Images that show what the prompt means, shown to the judge alongside it: files in this workspace, uploaded through the file upload flow. Images only, at most 10. Replaces every reference the rule has; an empty list removes them all. Omit to leave them unchanged."
+          },
+          "run_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoringRunMode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`always` scores every new output automatically; `on_demand` only when asked. Omit to leave it unchanged."
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "The line below which a score reads as a fail. Null clears it, leaving the score informational. Omit to leave it unchanged."
+          },
+          "modalities": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Modality"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modalities",
+            "description": "The modalities the rule applies to: `image`, `video` or `three_d`. Null clears the filter, applying the rule to every scoreable modality. Omit to leave it unchanged."
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                "propertyNames": {
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                "type": "object",
+                "maxProperties": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "Your own string tags on the rule, for finding it again: for example the name of the test that owns it and a hash of what it was built from. Layer stores them and returns them, and the judge never reads them. Keys are letters, digits, `_`, `.` and `-`, up to 64 characters; values up to 512 characters; at most 20 entries. Replaces the whole map; an empty object removes every entry. Omit to leave it unchanged."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UpdateScoringRuleBody",
+        "description": "Only the fields sent change. A field that can be empty is cleared by sending it as null."
       }
     },
     "securitySchemes": {
