@@ -225,3 +225,17 @@ func TestAPIKeyRules(t *testing.T) {
 		t.Errorf("WithoutAPIKey sent Authorization %q", got)
 	}
 }
+
+func TestConflictsNameTheExistingObject(t *testing.T) {
+	resp := &http.Response{StatusCode: http.StatusConflict, Header: http.Header{}}
+
+	taken := CheckResponse(resp, []byte(`{"status":409,"error_code":"EXTERNAL_REF_TAKEN","detail":"taken","existing_id":"2b6ee8d1-dffc-46f4-a5cf-aa49bb295caf"}`)).(*Error)
+	if taken.ExistingID != "2b6ee8d1-dffc-46f4-a5cf-aa49bb295caf" || taken.Retryable() {
+		t.Errorf("taken = %+v, retryable %v", taken, taken.Retryable())
+	}
+
+	running := CheckResponse(resp, []byte(`{"status":409,"error_code":"IDEMPOTENT_REQUEST_IN_PROGRESS","detail":"running"}`)).(*Error)
+	if !running.Retryable() {
+		t.Errorf("an idempotent request still running is not retryable")
+	}
+}

@@ -20,6 +20,10 @@ type Error struct {
 	// Field names the request field the error is about, when there is one.
 	Field string `json:"field,omitempty"`
 
+	// ExistingID names the object a 409 conflict is with, such as the
+	// reference set that holds an external ref (EXTERNAL_REF_TAKEN).
+	ExistingID string `json:"existing_id,omitempty"`
+
 	// RetryAfter is how long the API asked to wait, from Retry-After.
 	RetryAfter time.Duration `json:"-"`
 }
@@ -33,9 +37,17 @@ func (e *Error) Error() string {
 }
 
 // Retryable reports whether the same request may succeed later: rate
-// limiting, an idempotent request still running, or a server error.
+// limiting, an idempotent request still running, or a server error. Any
+// other conflict, such as a taken external ref, stands.
 func (e *Error) Retryable() bool {
-	return e.Status == http.StatusTooManyRequests || e.Status == http.StatusConflict || e.Status >= 500
+	switch {
+	case e.Status == http.StatusTooManyRequests, e.Status >= 500:
+		return true
+	case e.Status == http.StatusConflict:
+		return e.ErrorCode == "IDEMPOTENT_REQUEST_IN_PROGRESS"
+	}
+
+	return false
 }
 
 // CheckResponse returns nil for a 2xx response and an *Error otherwise, read

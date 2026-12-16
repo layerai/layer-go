@@ -2271,6 +2271,21 @@ func (e ExecuteInferenceV2RequestSubtitleAlignment) Valid() bool {
 	}
 }
 
+// Defines values for ExternalRefNamespace.
+const (
+	Orc ExternalRefNamespace = "orc"
+)
+
+// Valid indicates whether the value is a known member of the ExternalRefNamespace enum.
+func (e ExternalRefNamespace) Valid() bool {
+	switch e {
+	case Orc:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FileContentCategory.
 const (
 	FileContentCategoryAudio        FileContentCategory = "audio"
@@ -3279,6 +3294,27 @@ func (e PromptEnhancement) Valid() bool {
 	case Quality:
 		return true
 	case Standard:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReferenceSetSummaryStatus.
+const (
+	ReferenceSetSummaryStatusArchived ReferenceSetSummaryStatus = "archived"
+	ReferenceSetSummaryStatusComplete ReferenceSetSummaryStatus = "complete"
+	ReferenceSetSummaryStatusDraft    ReferenceSetSummaryStatus = "draft"
+)
+
+// Valid indicates whether the value is a known member of the ReferenceSetSummaryStatus enum.
+func (e ReferenceSetSummaryStatus) Valid() bool {
+	switch e {
+	case ReferenceSetSummaryStatusArchived:
+		return true
+	case ReferenceSetSummaryStatusComplete:
+		return true
+	case ReferenceSetSummaryStatusDraft:
 		return true
 	default:
 		return false
@@ -5244,6 +5280,9 @@ type CreateReferenceSetRequest struct {
 	// Description Optional description.
 	Description nullable.Nullable[string] `json:"description,omitempty"`
 
+	// ExternalRefs Your own keys for the set, such as a content hash, to find it again with `external_namespace` and `external_key` on the list. A key names one set in the workspace: one another set holds is refused with 409 `EXTERNAL_REF_TAKEN`, whose `existing_id` is that set. Never shown to a model, unlike the name and description.
+	ExternalRefs *[]ExternalRefBody `json:"external_refs,omitempty"`
+
 	// FileIds Ordered image, video or audio file IDs to include. Must belong to the workspace. Audio clips are what a voice-clone run trains on; a voice-import run takes no files, so leave this empty.
 	FileIds *[]openapi_types.UUID `json:"file_ids,omitempty"`
 
@@ -6765,6 +6804,18 @@ type ExecuteWorkflowRequest struct {
 	Webhook nullable.Nullable[WebhookInput] `json:"webhook,omitempty"`
 }
 
+// ExternalRefBody defines model for ExternalRefBody.
+type ExternalRefBody struct {
+	// Key The key, unique in its namespace in the workspace.
+	Key string `json:"key"`
+
+	// Namespace The system the key belongs to, such as `orc`.
+	Namespace ExternalRefNamespace `json:"namespace"`
+}
+
+// ExternalRefNamespace The system an external ref's key belongs to.
+type ExternalRefNamespace string
+
 // FileContentCategory defines model for FileContentCategory.
 type FileContentCategory string
 
@@ -7050,6 +7101,9 @@ type GetReferenceSetOutput struct {
 
 	// Description Free-text description.
 	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// ExternalRefs The set's external refs.
+	ExternalRefs *[]ExternalRefBody `json:"external_refs,omitempty"`
 
 	// Files Attached files, ordered by index.
 	Files *[]ReferenceSetFile `json:"files,omitempty"`
@@ -8275,6 +8329,9 @@ type ReferenceSetSummary struct {
 	// Category Category, e.g. character or object.
 	Category nullable.Nullable[StyleCategory] `json:"category,omitempty"`
 
+	// ExternalRefs The set's external refs.
+	ExternalRefs *[]ExternalRefBody `json:"external_refs,omitempty"`
+
 	// HasActiveFinetune True when the set has a trained custom model.
 	HasActiveFinetune bool `json:"has_active_finetune"`
 
@@ -8283,7 +8340,13 @@ type ReferenceSetSummary struct {
 
 	// ReferenceSetId Reference set identifier — pass it in `reference_sets`.
 	ReferenceSetId openapi_types.UUID `json:"reference_set_id"`
+
+	// Status Lifecycle status. Only `complete` sets are listed, except when finding one by its external ref.
+	Status ReferenceSetSummaryStatus `json:"status"`
 }
+
+// ReferenceSetSummaryStatus Lifecycle status. Only `complete` sets are listed, except when finding one by its external ref.
+type ReferenceSetSummaryStatus string
 
 // RefusalCode The error code a refused generation fails with.
 type RefusalCode string
@@ -10913,6 +10976,12 @@ type ListReferenceSetsParams struct {
 
 	// Category Only sets of this category, e.g. `animation` for the motions a rigged mesh can play.
 	Category *StyleCategory `form:"category,omitempty" json:"category,omitempty"`
+
+	// ExternalNamespace With `external_key`: only the set holding this external ref.
+	ExternalNamespace *ExternalRefNamespace `form:"external_namespace,omitempty" json:"external_namespace,omitempty"`
+
+	// ExternalKey With `external_namespace`: only the set holding this external ref, in any status but deleted, so an archived set is found and shows as archived.
+	ExternalKey *string `form:"external_key,omitempty" json:"external_key,omitempty"`
 
 	// Limit Maximum number of results to return.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
@@ -28821,6 +28890,30 @@ func NewListReferenceSetsRequest(server string, workspaceId openapi_types.UUID, 
 		if params.Category != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category", *params.Category, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalNamespace != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_namespace", *params.ExternalNamespace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_key", *params.ExternalKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

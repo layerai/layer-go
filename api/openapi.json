@@ -46775,6 +46775,44 @@
             "description": "Only sets of this category, e.g. `animation` for the motions a rigged mesh can play."
           },
           {
+            "name": "external_namespace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ExternalRefNamespace"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "With `external_key`: only the set holding this external ref.",
+              "title": "External Namespace"
+            },
+            "description": "With `external_key`: only the set holding this external ref."
+          },
+          {
+            "name": "external_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "With `external_namespace`: only the set holding this external ref, in any status but deleted, so an archived set is found and shows as archived.",
+              "title": "External Key"
+            },
+            "description": "With `external_namespace`: only the set holding this external ref, in any status but deleted, so an archived set is found and shows as archived."
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -80113,6 +80151,15 @@
             ],
             "title": "Cover File IDs",
             "description": "Optional ordered image file IDs to show as cover thumbnails. Omit to auto-pick."
+          },
+          "external_refs": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalRefBody"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "External Refs",
+            "description": "Your own keys for the set, such as a content hash, to find it again with `external_namespace` and `external_key` on the list. A key names one set in the workspace: one another set holds is refused with 409 `EXTERNAL_REF_TAKEN`, whose `existing_id` is that set. Never shown to a model, unlike the name and description."
           }
         },
         "type": "object",
@@ -85695,6 +85742,35 @@
         ],
         "title": "ExecuteWorkflowRequest"
       },
+      "ExternalRefBody": {
+        "properties": {
+          "namespace": {
+            "$ref": "#/components/schemas/ExternalRefNamespace",
+            "description": "The system the key belongs to, such as `orc`."
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Key",
+            "description": "The key, unique in its namespace in the workspace."
+          }
+        },
+        "type": "object",
+        "required": [
+          "namespace",
+          "key"
+        ],
+        "title": "ExternalRefBody"
+      },
+      "ExternalRefNamespace": {
+        "type": "string",
+        "enum": [
+          "orc"
+        ],
+        "title": "ExternalRefNamespace",
+        "description": "The system an external ref's key belongs to."
+      },
       "FileContentCategory": {
         "type": "string",
         "enum": [
@@ -86636,6 +86712,14 @@
             "type": "array",
             "title": "Files",
             "description": "Attached files, ordered by index."
+          },
+          "external_refs": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalRefBody"
+            },
+            "type": "array",
+            "title": "External Refs",
+            "description": "The set's external refs."
           }
         },
         "type": "object",
@@ -90301,13 +90385,32 @@
             "type": "boolean",
             "title": "Has Active Finetune",
             "description": "True when the set has a trained custom model."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "complete",
+              "archived"
+            ],
+            "title": "Status",
+            "description": "Lifecycle status. Only `complete` sets are listed, except when finding one by its external ref."
+          },
+          "external_refs": {
+            "items": {
+              "$ref": "#/components/schemas/ExternalRefBody"
+            },
+            "type": "array",
+            "title": "External Refs",
+            "description": "The set's external refs."
           }
         },
         "type": "object",
         "required": [
           "reference_set_id",
           "name",
-          "has_active_finetune"
+          "has_active_finetune",
+          "status"
         ],
         "title": "ReferenceSetSummary"
       },
