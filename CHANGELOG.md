@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/layerai/layer-go/compare/v0.5.0...v0.6.0) (2026-12-20)
+
+
+### Features
+
+* daily results of channel exports in the generated client ([#12](https://github.com/layerai/layer-go/issues/12)) ([1292025](https://github.com/layerai/layer-go/commit/1292025704e1cc1e744cbdf43afe86a95b309df2))
+
 ## [0.5.0](https://github.com/layerai/layer-go/compare/v0.4.0...v0.5.0) (2026-12-16)
 
 
