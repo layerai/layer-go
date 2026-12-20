@@ -40138,7 +40138,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -40514,7 +40514,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -41014,7 +41014,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -41416,7 +41416,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -41829,7 +41829,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -42207,7 +42207,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -43130,7 +43130,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -43563,7 +43563,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -44353,7 +44353,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -53116,7 +53116,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -55032,7 +55032,7 @@
           },
           {
             "serviceAccount": [
-              "generation:read"
+              "generation:write"
             ]
           }
         ]
@@ -56946,7 +56946,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -57761,7 +57761,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -58137,7 +58137,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -58899,7 +58899,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -59283,7 +59283,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -60098,7 +60098,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -60474,7 +60474,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -61236,7 +61236,7 @@
           },
           {
             "serviceAccount": [
-              "reference_sets:read"
+              "reference_sets:write"
             ]
           }
         ]
@@ -82241,6 +82241,437 @@
         ]
       }
     },
+    "/v1/workspaces/{workspace_id}/channel-exports/results": {
+      "get": {
+        "tags": [
+          "Channel Exports"
+        ],
+        "summary": "List channel exports' daily results",
+        "description": "How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.\n\nEach result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.\n\nThe span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.",
+        "operationId": "listChannelExportResults",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "The first day, like `2026-12-01`.",
+              "title": "Since"
+            },
+            "description": "The first day, like `2026-12-01`."
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "The last day, included.",
+              "title": "Until"
+            },
+            "description": "The last day, included."
+          },
+          {
+            "name": "channel_export_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep only these channel exports; repeat for each.",
+              "title": "Channel Export ID"
+            },
+            "description": "Keep only these channel exports; repeat for each."
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep only these metrics, by name, in this order; repeat for each, like `metric=spend&metric=installs`. Every metric when left out.",
+              "title": "Metric"
+            },
+            "description": "Keep only these metrics, by name, in this order; repeat for each, like `metric=spend&metric=installs`. Every metric when left out."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListChannelExportResultsOutput"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "integrations:read"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/workspaces/{workspace_id}/channel-exports/{channel_export_id}": {
       "get": {
         "tags": [
@@ -84985,6 +85416,437 @@
           {
             "serviceAccount": [
               "campaigns:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/v2/workspaces/{workspace_id}/channel-exports/results": {
+      "get": {
+        "tags": [
+          "Channel Exports"
+        ],
+        "summary": "List channel exports' daily results",
+        "description": "How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.\n\nEach result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.\n\nThe span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.",
+        "operationId": "listChannelExportResultsV2",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "ID of the workspace that owns the resource.",
+              "title": "Workspace ID"
+            },
+            "description": "ID of the workspace that owns the resource."
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "The first day, like `2026-12-01`.",
+              "title": "Since"
+            },
+            "description": "The first day, like `2026-12-01`."
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "The last day, included.",
+              "title": "Until"
+            },
+            "description": "The last day, included."
+          },
+          {
+            "name": "channel_export_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep only these channel exports; repeat for each.",
+              "title": "Channel Export ID"
+            },
+            "description": "Keep only these channel exports; repeat for each."
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep only these metrics, by name, in this order; repeat for each, like `metric=spend&metric=installs`. Every metric when left out.",
+              "title": "Metric"
+            },
+            "description": "Keep only these metrics, by name, in this order; repeat for each, like `metric=spend&metric=installs`. Every metric when left out."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListChannelExportResultsOutput"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated \u2014 missing or invalid Bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden \u2014 insufficient permissions, or the access token lacks the scope the operation requires.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The outcome of the request with this `Idempotency-Key` is not known yet: it is still running, or it failed without a stored response. Retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input parameters, or an `Idempotency-Key` reused for a different request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited \u2014 retry after the number of seconds in `Retry-After`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "https://api.layer.ai/errors/ERROR_CODE"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "Error Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "detail": {
+                      "type": "string",
+                      "example": "Human-readable description."
+                    },
+                    "error_code": {
+                      "type": "string",
+                      "example": "ERROR_CODE",
+                      "description": "Machine-readable error code: the last path segment of `type`."
+                    },
+                    "field": {
+                      "type": "string",
+                      "example": "tileability",
+                      "description": "The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "error_code"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          },
+          {
+            "serviceAccount": [
+              "integrations:read"
             ]
           }
         ]
@@ -90823,6 +91685,9 @@
           "happy-wan-prime-extend",
           "happy-wan-prime-us",
           "happy-wan-prime-us-extend",
+          "muse-video-2",
+          "muse-video-2-edit",
+          "muse-video-2-extend",
           "gemini-omni-flash",
           "gemini-omni-flash-edit",
           "gemini-omni-flash-reference",
@@ -90871,6 +91736,7 @@
           "seedance-v2.5-reference",
           "seedance-v2.5-draft-complete",
           "seedance-v2.5-flash",
+          "seedance-v2.6",
           "seedance-v2-us",
           "seedance-v2.5-us",
           "seedance-v2.5-us-draft-complete",
@@ -91694,6 +92560,67 @@
         "title": "Channel",
         "description": "A place Layer hands a campaign to, as a publication row records it."
       },
+      "ChannelExportDayOutput": {
+        "properties": {
+          "channel_export_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Channel Export ID"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "The code at the end of its name, like `E-1a2b3c4d`."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Its name on the network, ending with its `code`."
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External ID",
+            "description": "The network's ID for it, like a Meta ad ID."
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day",
+            "description": "The day, in the ad account's time zone, as the network reports it."
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "description": "The ad account's currency, like `USD`: the currency of `currency` metrics."
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Values",
+            "description": "The day's value of each metric in `metrics`, by its name. A metric the network reported nothing for that day is left out, never 0."
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel_export_id",
+          "code",
+          "name",
+          "external_id",
+          "day",
+          "currency",
+          "values"
+        ],
+        "title": "ChannelExportDayOutput"
+      },
       "ChannelExportInsightsOutput": {
         "properties": {
           "channel_export_id": {
@@ -92296,11 +93223,10 @@
               "general",
               "character",
               "object",
-              "scene",
-              "effect"
+              "scene"
             ],
             "title": "Category",
-            "description": "Training category: general (overall aesthetic), character (person/creature), object (specific item), scene (environment), or effect (visual effect)."
+            "description": "Training category: general (overall aesthetic), character (person/creature), object (specific item) or scene (environment)."
           },
           "file_ids": {
             "items": {
@@ -92656,7 +93582,7 @@
           "placement_key": {
             "type": "string",
             "title": "Placement Key",
-            "description": "Pass as `placement_key` to publish a post there, like `meta_ads:feed`."
+            "description": "Pass as `placement_key` to publish a post there, like `instagram_account:reel`."
           },
           "name": {
             "type": "string",
@@ -92857,7 +93783,7 @@
           "estimated_price_creative_units": {
             "type": "number",
             "title": "Estimated Price Creative Units",
-            "description": "Total estimated Creative Units price for this run."
+            "description": "Total estimated Creative Units price for this run, with the child runs it launches on its outputs (a background removal, a seam repair, an animation retarget), each charged on its own."
           },
           "workspace_balance_creative_units": {
             "type": "number",
@@ -93660,7 +94586,7 @@
           "estimated_price_creative_units": {
             "type": "number",
             "title": "Estimated Price Creative Units",
-            "description": "Total estimated Creative Units price for this run."
+            "description": "Total estimated Creative Units price for this run, with the child runs it launches on its outputs (a background removal, a seam repair, an animation retarget), each charged on its own."
           },
           "workspace_balance_creative_units": {
             "type": "number",
@@ -95328,7 +96254,7 @@
           "estimated_price_creative_units": {
             "type": "number",
             "title": "Estimated Price Creative Units",
-            "description": "Total estimated Creative Units price for this run."
+            "description": "Total estimated Creative Units price for this run, with the child runs it launches on its outputs (a background removal, a seam repair, an animation retarget), each charged on its own."
           },
           "workspace_balance_creative_units": {
             "type": "number",
@@ -95519,7 +96445,7 @@
           "estimated_price_creative_units": {
             "type": "number",
             "title": "Estimated Price Creative Units",
-            "description": "Total estimated Creative Units price for this run."
+            "description": "Total estimated Creative Units price for this run, with the child runs its generations launch on their outputs (a background removal, a seam repair, an animation retarget), each charged on its own."
           },
           "output_counts": {
             "items": {
@@ -98380,6 +99306,17 @@
             ],
             "title": "Material Seams",
             "description": "For a tileable PBR material: the maps that break where they wrap, measured once its maps are stored. Empty when every map wraps cleanly; null when the material does not tile or was not measured."
+          },
+          "mapping": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MappingMetadataView"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How an image maps onto a surface and whether its edges repeat. Null when the file records none: treat it as a flat image whose edges do not repeat."
           }
         },
         "type": "object",
@@ -100954,6 +101891,46 @@
         ],
         "title": "ListBaseModelsOutput"
       },
+      "ListChannelExportResultsOutput": {
+        "properties": {
+          "since": {
+            "type": "string",
+            "format": "date",
+            "title": "Since",
+            "description": "The first day covered."
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "title": "Until",
+            "description": "The last day covered."
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/ResultMetricOutput"
+            },
+            "type": "array",
+            "title": "Metrics",
+            "description": "The metrics in each result's `values`: those asked for with `metric`, in that order, else every one a channel reports. A metric has the same name and unit on every channel."
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ChannelExportDayOutput"
+            },
+            "type": "array",
+            "title": "Results",
+            "description": "One per channel export per day it delivered, by day and then by `channel_export_id`; a day it did not deliver has none."
+          }
+        },
+        "type": "object",
+        "required": [
+          "since",
+          "until",
+          "metrics",
+          "results"
+        ],
+        "title": "ListChannelExportResultsOutput"
+      },
       "ListChannelExportsOutput": {
         "properties": {
           "channel_exports": {
@@ -101407,6 +102384,62 @@
         ],
         "title": "LookupFilesResponse"
       },
+      "MappingMetadataView": {
+        "properties": {
+          "projection": {
+            "type": "string",
+            "enum": [
+              "PLANAR",
+              "EQUIRECTANGULAR",
+              "CUBEMAP"
+            ],
+            "title": "Projection",
+            "description": "`PLANAR` for a flat image such as a texture or sprite, `EQUIRECTANGULAR` for a 2:1 360 degree view (a skybox), `CUBEMAP` for the same view as six cube faces in one image."
+          },
+          "cubemap_layout": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "HORIZONTAL_CROSS"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cubemap Layout",
+            "description": "How a cubemap's faces sit in the image. `HORIZONTAL_CROSS` is 4 by 3 faces: +Y above, then -X, +Z, +X and -Z, then -Y below. Null for any other projection."
+          },
+          "wrap_s": {
+            "type": "string",
+            "enum": [
+              "REPEAT",
+              "CLAMP_TO_EDGE",
+              "MIRRORED_REPEAT"
+            ],
+            "title": "Wrap S",
+            "description": "What lies past the left and right edges. `REPEAT` when the image tiles across, so an engine can repeat it side by side without a seam."
+          },
+          "wrap_t": {
+            "type": "string",
+            "enum": [
+              "REPEAT",
+              "CLAMP_TO_EDGE",
+              "MIRRORED_REPEAT"
+            ],
+            "title": "Wrap T",
+            "description": "What lies past the top and bottom edges. `REPEAT` when the image tiles down, so an engine can repeat it above and below without a seam."
+          }
+        },
+        "type": "object",
+        "required": [
+          "projection",
+          "cubemap_layout",
+          "wrap_s",
+          "wrap_t"
+        ],
+        "title": "MappingMetadataView",
+        "description": "How an image maps onto a surface: the geometry its pixels cover, and what lies past each edge.\n\nThe wrap values are the glTF sampler's: `REPEAT` means the opposite edge continues the image, so it tiles\non that axis; `CLAMP_TO_EDGE` means the edge's own pixels carry on, so it does not; `MIRRORED_REPEAT`\nmeans the image continues flipped."
+      },
       "MaskedEditOutput": {
         "type": "string",
         "enum": [
@@ -101688,6 +102721,15 @@
         ],
         "title": "MeshDensity",
         "description": "How many faces a mesh keeps, as a level the provider sizes adaptively.\n\nStands in for a fixed face limit where the model's ``mesh_densities`` capability offers it."
+      },
+      "MetricUnit": {
+        "type": "string",
+        "enum": [
+          "count",
+          "currency"
+        ],
+        "title": "MetricUnit",
+        "description": "What a result metric measures."
       },
       "Modality": {
         "type": "string",
@@ -103025,7 +104067,7 @@
               }
             ],
             "title": "Placement Key",
-            "description": "The placement a post goes on, like `meta_ads:reel`. Null adds the file to the account's media library instead (a `LIBRARY` channel, like `tiktok_ads`)."
+            "description": "The placement a post goes on, like `instagram_account:reel`. Null adds the file to the account's media library instead (a `LIBRARY` channel, like `tiktok_ads`)."
           },
           "file_ids": {
             "items": {
@@ -103521,6 +104563,37 @@
         ],
         "title": "RestoreDeletedFilesOutput"
       },
+      "ResultMetricOutput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Its key in each result's `values`, like `spend`."
+          },
+          "unit": {
+            "$ref": "#/components/schemas/MetricUnit",
+            "description": "`count`, or `currency`: money in the result's `currency`, in the currency's major unit, so 12.34 is $12.34."
+          },
+          "additive": {
+            "type": "boolean",
+            "title": "Additive",
+            "description": "Whether its values can be summed across days and channel exports."
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What it measures."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "unit",
+          "additive",
+          "description"
+        ],
+        "title": "ResultMetricOutput"
+      },
       "RotateWebhookSecretResponse": {
         "properties": {
           "secret": {
@@ -103802,7 +104875,7 @@
           },
           "code": {
             "$ref": "#/components/schemas/RefusalCode",
-            "description": "Machine-readable refusal code: `INPUT_GUARDRAIL_VIOLATION` (a guardrail the workspace or project set blocked it, and nothing reached the provider), `CONTENT_POLICY_VIOLATION` (the provider's content policy), `PROMPT_INTELLECTUAL_PROPERTY` (the provider refused protected IP) or `NO_MEDIA_GENERATED` (the provider returned no output: a passing provider failure, a silent refusal of the prompt, or an input the model found nothing in; run it again before rewriting the prompt). A provider refusal of the prompt can be rewritten without the names it refuses with `POST .../inferences/{id}/prompt-rewrite`."
+            "description": "Machine-readable refusal code: `INPUT_GUARDRAIL_VIOLATION` (a guardrail the workspace or project set blocked it, and nothing reached the provider), `CONTENT_POLICY_VIOLATION` (the provider's content policy; when `error` says the model provider's safety check flagged the run, a refusal the check does not attribute to the prompt, an input or what the model generated, the same request can pass on a second try: run it once more before you change the prompt, and tell the user if it is refused again), `PROMPT_INTELLECTUAL_PROPERTY` (the provider refused protected IP) or `NO_MEDIA_GENERATED` (the provider returned no output: a passing provider failure, a silent refusal of the prompt, or an input the model found nothing in; run it again before rewriting the prompt). A provider refusal of the prompt can be rewritten without the names it refuses with `POST .../inferences/{id}/prompt-rewrite`."
           },
           "guardrails": {
             "items": {
