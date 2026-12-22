@@ -390,6 +390,9 @@ const (
 	Imagen4Fast                          BaseModelId = "imagen-4-fast"
 	Imagen4Ultra                         BaseModelId = "imagen-4-ultra"
 	InworldTts15Max                      BaseModelId = "inworld-tts-1.5-max"
+	Iris360Dev                           BaseModelId = "iris-360-dev"
+	Iris360DevFast                       BaseModelId = "iris-360-dev-fast"
+	Iris360Pro                           BaseModelId = "iris-360-pro"
 	Jev113                               BaseModelId = "jev-1.13"
 	Kandinsky6Lite                       BaseModelId = "kandinsky-6-lite"
 	KandinskyImageSrV2                   BaseModelId = "kandinsky-image-sr-v2"
@@ -464,6 +467,8 @@ const (
 	MaiImage25Pro                        BaseModelId = "mai-image-2.5-pro"
 	MaiImage27                           BaseModelId = "mai-image-2.7"
 	MaiImage27Flash                      BaseModelId = "mai-image-2.7-flash"
+	MaiVoice21                           BaseModelId = "mai-voice-2.1"
+	MaiVoice21Flash                      BaseModelId = "mai-voice-2.1-flash"
 	MeshyAutoSplit                       BaseModelId = "meshy-auto-split"
 	MeshyN1Retexture                     BaseModelId = "meshy-n1-retexture"
 	MeshyRemesh                          BaseModelId = "meshy-remesh"
@@ -515,8 +520,11 @@ const (
 	MireloSfx2                           BaseModelId = "mirelo-sfx-2"
 	MireloSfx2VideoToAudio               BaseModelId = "mirelo-sfx-2-video-to-audio"
 	MireloSfx2VideoToVideo               BaseModelId = "mirelo-sfx-2-video-to-video"
+	Mischief1                            BaseModelId = "mischief-1"
+	Mischief2                            BaseModelId = "mischief-2"
 	MistralLarge4                        BaseModelId = "mistral-large-4"
 	MistralMedium35                      BaseModelId = "mistral-medium-3.5"
+	MotionToCode                         BaseModelId = "motion-to-code"
 	MurekaInstrumental                   BaseModelId = "mureka-instrumental"
 	MurekaLyrics                         BaseModelId = "mureka-lyrics"
 	MurekaLyricsVideo                    BaseModelId = "mureka-lyrics-video"
@@ -652,6 +660,7 @@ const (
 	SeedanceV25Us                        BaseModelId = "seedance-v2.5-us"
 	SeedanceV25UsDraftComplete           BaseModelId = "seedance-v2.5-us-draft-complete"
 	SeedanceV26                          BaseModelId = "seedance-v2.6"
+	SeedanceV26Flash                     BaseModelId = "seedance-v2.6-flash"
 	SeedanceV2Fast                       BaseModelId = "seedance-v2-fast"
 	SeedanceV2FastReference              BaseModelId = "seedance-v2-fast-reference"
 	SeedanceV2Reference                  BaseModelId = "seedance-v2-reference"
@@ -1325,6 +1334,12 @@ func (e BaseModelId) Valid() bool {
 		return true
 	case InworldTts15Max:
 		return true
+	case Iris360Dev:
+		return true
+	case Iris360DevFast:
+		return true
+	case Iris360Pro:
+		return true
 	case Jev113:
 		return true
 	case Kandinsky6Lite:
@@ -1473,6 +1488,10 @@ func (e BaseModelId) Valid() bool {
 		return true
 	case MaiImage27Flash:
 		return true
+	case MaiVoice21:
+		return true
+	case MaiVoice21Flash:
+		return true
 	case MeshyAutoSplit:
 		return true
 	case MeshyN1Retexture:
@@ -1575,9 +1594,15 @@ func (e BaseModelId) Valid() bool {
 		return true
 	case MireloSfx2VideoToVideo:
 		return true
+	case Mischief1:
+		return true
+	case Mischief2:
+		return true
 	case MistralLarge4:
 		return true
 	case MistralMedium35:
+		return true
+	case MotionToCode:
 		return true
 	case MurekaInstrumental:
 		return true
@@ -1848,6 +1873,8 @@ func (e BaseModelId) Valid() bool {
 	case SeedanceV25UsDraftComplete:
 		return true
 	case SeedanceV26:
+		return true
+	case SeedanceV26Flash:
 		return true
 	case SeedanceV2Fast:
 		return true
@@ -2485,6 +2512,7 @@ const (
 	FileContentCategoryPlayable     FileContentCategory = "playable"
 	FileContentCategoryPose         FileContentCategory = "pose"
 	FileContentCategorySafetensors  FileContentCategory = "safetensors"
+	FileContentCategoryShader       FileContentCategory = "shader"
 	FileContentCategorySpine        FileContentCategory = "spine"
 	FileContentCategoryVideo        FileContentCategory = "video"
 	FileContentCategoryWorld        FileContentCategory = "world"
@@ -2512,6 +2540,8 @@ func (e FileContentCategory) Valid() bool {
 	case FileContentCategoryPose:
 		return true
 	case FileContentCategorySafetensors:
+		return true
+	case FileContentCategoryShader:
 		return true
 	case FileContentCategorySpine:
 		return true
@@ -2937,6 +2967,7 @@ const (
 	ImageMask            InferenceUseCase = "image_mask"
 	ImageSegment         InferenceUseCase = "image_segment"
 	ImageTo3d            InferenceUseCase = "image_to_3d"
+	ImageToShader        InferenceUseCase = "image_to_shader"
 	ImageToVideo         InferenceUseCase = "image_to_video"
 	ImageToVideoLipsync  InferenceUseCase = "image_to_video_lipsync"
 	ImageToWorld         InferenceUseCase = "image_to_world"
@@ -2959,6 +2990,7 @@ const (
 	SplitIntoLayers      InferenceUseCase = "split_into_layers"
 	TextTo3d             InferenceUseCase = "text_to_3d"
 	TextToImage          InferenceUseCase = "text_to_image"
+	TextToShader         InferenceUseCase = "text_to_shader"
 	TextToSpeech         InferenceUseCase = "text_to_speech"
 	TextToVideo          InferenceUseCase = "text_to_video"
 	TextToWorld          InferenceUseCase = "text_to_world"
@@ -2973,6 +3005,7 @@ const (
 	VideoLipsync         InferenceUseCase = "video_lipsync"
 	VideoObjectSwap      InferenceUseCase = "video_object_swap"
 	VideoSubtitle        InferenceUseCase = "video_subtitle"
+	VideoToShader        InferenceUseCase = "video_to_shader"
 	VirtualTryOn         InferenceUseCase = "virtual_try_on"
 	VoiceChange          InferenceUseCase = "voice_change"
 	WorldTo3d            InferenceUseCase = "world_to_3d"
@@ -3023,6 +3056,8 @@ func (e InferenceUseCase) Valid() bool {
 		return true
 	case ImageTo3d:
 		return true
+	case ImageToShader:
+		return true
 	case ImageToVideo:
 		return true
 	case ImageToVideoLipsync:
@@ -3067,6 +3102,8 @@ func (e InferenceUseCase) Valid() bool {
 		return true
 	case TextToImage:
 		return true
+	case TextToShader:
+		return true
 	case TextToSpeech:
 		return true
 	case TextToVideo:
@@ -3094,6 +3131,8 @@ func (e InferenceUseCase) Valid() bool {
 	case VideoObjectSwap:
 		return true
 	case VideoSubtitle:
+		return true
+	case VideoToShader:
 		return true
 	case VirtualTryOn:
 		return true
@@ -3324,6 +3363,7 @@ const (
 	ModalityAudio    Modality = "audio"
 	ModalityImage    Modality = "image"
 	ModalityPlayable Modality = "playable"
+	ModalityShader   Modality = "shader"
 	ModalityText     Modality = "text"
 	ModalityThreeD   Modality = "three_d"
 	ModalityVideo    Modality = "video"
@@ -3338,6 +3378,8 @@ func (e Modality) Valid() bool {
 	case ModalityImage:
 		return true
 	case ModalityPlayable:
+		return true
+	case ModalityShader:
 		return true
 	case ModalityText:
 		return true
@@ -3409,6 +3451,24 @@ func (e ObjectEventType) Valid() bool {
 	case ObjectEventTypeDeleted:
 		return true
 	case ObjectEventTypeUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrcFileMatch.
+const (
+	Resource OrcFileMatch = "resource"
+	Sha256   OrcFileMatch = "sha256"
+)
+
+// Valid indicates whether the value is a known member of the OrcFileMatch enum.
+func (e OrcFileMatch) Valid() bool {
+	switch e {
+	case Resource:
+		return true
+	case Sha256:
 		return true
 	default:
 		return false
@@ -3892,6 +3952,42 @@ func (e SkippedFileReason) Valid() bool {
 	case ForeignWorkspace:
 		return true
 	case NotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SlotMode.
+const (
+	Approve SlotMode = "approve"
+)
+
+// Valid indicates whether the value is a known member of the SlotMode enum.
+func (e SlotMode) Valid() bool {
+	switch e {
+	case Approve:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SlotStatus.
+const (
+	Canceled SlotStatus = "canceled"
+	Filled   SlotStatus = "filled"
+	Open     SlotStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the SlotStatus enum.
+func (e SlotStatus) Valid() bool {
+	switch e {
+	case Canceled:
+		return true
+	case Filled:
+		return true
+	case Open:
 		return true
 	default:
 		return false
@@ -4898,6 +4994,12 @@ type AddProjectMembersBody struct {
 	UserIds []openapi_types.UUID `json:"user_ids"`
 }
 
+// AddSlotCandidatesInput defines model for AddSlotCandidatesInput.
+type AddSlotCandidatesInput struct {
+	// FileIds The files to offer, at most 50: files of this workspace. A file already offered stays as it was. A slot holds at most 200 files.
+	FileIds []openapi_types.UUID `json:"file_ids"`
+}
+
 // AiPolicy The AI controls one scope sets. Anything absent is inherited from the less specific scopes.
 //
 // Every control is a setting, or a map of settings keyed by what it controls, so each value is
@@ -5038,6 +5140,15 @@ type AiPolicySource struct {
 
 	// Scope Where a policy is attached: a workspace, or a project, group or member inside one.
 	Scope AiPolicyScope `json:"scope"`
+}
+
+// AssignSlotInput defines model for AssignSlotInput.
+type AssignSlotInput struct {
+	// AssigneeActorId The agent to work the slot for its assignee, such as when they hand it to their agent: an active agent of the workspace that can reach the project. Needs `assignee_id`. Null when the assignee works it themselves.
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id,omitempty"`
+
+	// AssigneeId The person to ask to fill the slot: an active member of the workspace who can reach the project. Null leaves it unassigned. A new assignee is notified.
+	AssigneeId nullable.Nullable[openapi_types.UUID] `json:"assignee_id,omitempty"`
 }
 
 // AudioAnchor Which boundary of the source clip a section's times are measured from.
@@ -5355,6 +5466,9 @@ type BaseModelDetail struct {
 	// Capabilities Supported inputs, sizes, and generation features.
 	Capabilities BaseModelCapabilitiesREST `json:"capabilities"`
 
+	// DataRetention How long the model's provider keeps a request. It covers the provider on Layer's account, not a workspace's own provider key, and not the files Layer stores for the workspace.
+	DataRetention DataRetentionSummary `json:"data_retention"`
+
 	// Description Short description.
 	Description nullable.Nullable[string] `json:"description,omitempty"`
 
@@ -5387,6 +5501,9 @@ type BaseModelSummary struct {
 
 	// BaseModelId Base model identifier, e.g. flux-dev — pass it as `base_model_id`.
 	BaseModelId string `json:"base_model_id"`
+
+	// DataRetention How long the model's provider keeps a request. It covers the provider on Layer's account, not a workspace's own provider key, and not the files Layer stores for the workspace.
+	DataRetention DataRetentionSummary `json:"data_retention"`
 
 	// Description Short description.
 	Description nullable.Nullable[string] `json:"description,omitempty"`
@@ -5547,10 +5664,10 @@ type ChannelExportDayOutput struct {
 	// Day The day, in the ad account's time zone, as the network reports it.
 	Day openapi_types.Date `json:"day"`
 
-	// ExternalId The network's ID for it, like a Meta ad ID.
+	// ExternalId The network's ID for it, like a Meta ad ID or a Google Ads ad's or asset group's resource name.
 	ExternalId string `json:"external_id"`
 
-	// Name Its name on the network, ending with its `code`.
+	// Name The channel export's name, ending with its `code`, on every network.
 	Name string `json:"name"`
 
 	// Values The day's value of each metric in `metrics`, by its name. A metric the network reported nothing for that day is left out, never 0.
@@ -5852,6 +5969,36 @@ type CreateSessionBody struct {
 	ProjectId nullable.Nullable[openapi_types.UUID] `json:"project_id,omitempty"`
 }
 
+// CreateSlotInput defines model for CreateSlotInput.
+type CreateSlotInput struct {
+	// AssigneeActorId The agent to work the slot for its assignee: an active agent of the workspace that can reach the project. Needs `assignee_id`.
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id,omitempty"`
+
+	// AssigneeId The person to ask to fill the slot, from GET /v2/workspaces/{workspace_id}/members: an active member of the workspace who can reach the project. They are notified rather than the project's members. Anyone who can edit the project may still fill it.
+	AssigneeId nullable.Nullable[openapi_types.UUID] `json:"assignee_id,omitempty"`
+
+	// Description What a person is asked to do, as people see it.
+	Description nullable.Nullable[string] `json:"description,omitempty"`
+
+	// DueAt When you need it filled by.
+	DueAt nullable.Nullable[time.Time] `json:"due_at,omitempty"`
+
+	// FileIds The files to offer, at most 50: files of this workspace.
+	FileIds *[]openapi_types.UUID `json:"file_ids,omitempty"`
+
+	// Label What the slot is for, as people see it.
+	Label string `json:"label"`
+
+	// Mode What a person does to fill it: `approve` one file.
+	Mode *SlotMode `json:"mode,omitempty"`
+
+	// Ref Your own key for the slot, such as the ID of the job that waits on it. When the project has an open slot with this ref, that slot is returned (200) and nothing is made or offered.
+	Ref nullable.Nullable[string] `json:"ref,omitempty"`
+
+	// SessionId The session people work on the slot in, from GET /v2/workspaces/{workspace_id}/sessions. It must belong to the workspace, and to this project when it is in one.
+	SessionId nullable.Nullable[openapi_types.UUID] `json:"session_id,omitempty"`
+}
+
 // DailyUsage defines model for DailyUsage.
 type DailyUsage struct {
 	// CreativeUnits Creative Units consumed on this day across all models.
@@ -5859,6 +6006,15 @@ type DailyUsage struct {
 
 	// Date Calendar day (UTC), ISO format YYYY-MM-DD.
 	Date string `json:"date"`
+}
+
+// DataRetentionSummary The part of a policy that callers of the API and the agent tools see.
+type DataRetentionSummary struct {
+	// Hours The longest the provider keeps the prompt, input files and output, in hours. 0 is zero data retention: nothing is stored once the request is processed. Null when the length is not confirmed.
+	Hours nullable.Nullable[int] `json:"hours,omitempty"`
+
+	// SafetyOnly True when the provider keeps data only to detect and investigate abuse.
+	SafetyOnly *bool `json:"safety_only,omitempty"`
 }
 
 // DeleteStoredFilesOutput defines model for DeleteStoredFilesOutput.
@@ -7536,6 +7692,12 @@ type FileScoresOutput struct {
 // FileSourceType defines model for FileSourceType.
 type FileSourceType string
 
+// FillSlotInput defines model for FillSlotInput.
+type FillSlotInput struct {
+	// FileId The file to fill the slot with: one of its candidates, or another file of this workspace, which is offered first. The file takes the workspace's approved status.
+	FileId openapi_types.UUID `json:"file_id"`
+}
+
 // ForgeGuidanceFileInput defines model for ForgeGuidanceFileInput.
 type ForgeGuidanceFileInput struct {
 	// Annotations On the init image or a reference image: numbered marks saying what to change where, or what to use from a reference. Each item is a `BOX`, `ELLIPSE`, `ARROW`, `FREEHAND` path or `PIN`, placed with points from (0, 0) at the top left to (1, 1) at the bottom right of the image after any crop or rotation, with an `intent` (`EDIT`, `REMOVE`, or `MOVE` for an arrow whose `source_id` names the box or ellipse it moves) and a `note` saying what to do there. Models whose capabilities report `visual_annotations` `RENDERED` read them from a copy of each marked image with the marks drawn on; `NATIVE_BOXES` models take boxes and arrows moving a box, on the init image only. Other models ignore them. Leave `color` unset to have it chosen against the image.
@@ -7722,6 +7884,29 @@ type GetInferenceRunV2Output struct {
 // GetModelRESTOutput defines model for GetModelRESTOutput.
 type GetModelRESTOutput struct {
 	Model ModelDetailREST `json:"model"`
+}
+
+// GetOrcNodeOutput defines model for GetOrcNodeOutput.
+type GetOrcNodeOutput struct {
+	// Changes How the node changed between snapshots, newest first.
+	Changes           []OrcNodeChangeOutput `json:"changes"`
+	ChangesPagination PaginationOutput      `json:"changes_pagination"`
+
+	// Exports The channel export of the node's last publication, then each it replaced, newest first. Empty when Layer did not publish it.
+	Exports []OrcNodeExportOutput `json:"exports"`
+
+	// Files Each output of the node's last build, in order.
+	Files []OrcNodeFileOutput `json:"files"`
+	Node  OrcNodeOutput       `json:"node"`
+
+	// ResultsRefusal Why the networks gave no results, such as a connection that does not grant insights. Null when they did, or there is nothing to read.
+	ResultsRefusal nullable.Nullable[string] `json:"results_refusal"`
+
+	// ResultsSince The first day the exports' results cover.
+	ResultsSince openapi_types.Date `json:"results_since"`
+
+	// ResultsUntil The last day the exports' results cover.
+	ResultsUntil openapi_types.Date `json:"results_until"`
 }
 
 // GetReferenceSetOutput defines model for GetReferenceSetOutput.
@@ -8373,10 +8558,17 @@ type ListModelsOutput struct {
 	Pagination PaginationOutput `json:"pagination"`
 }
 
-// ListOrcStatesOutput defines model for ListOrcStatesOutput.
-type ListOrcStatesOutput struct {
-	// States The project's states, by key.
-	States []OrcStateVersionOutput `json:"states"`
+// ListOrcEnvironmentsOutput defines model for ListOrcEnvironmentsOutput.
+type ListOrcEnvironmentsOutput struct {
+	// Environments The project's environments, by key.
+	Environments []OrcEnvironmentOutput `json:"environments"`
+}
+
+// ListOrcNodesOutput defines model for ListOrcNodesOutput.
+type ListOrcNodesOutput struct {
+	// Nodes The nodes, by node ID.
+	Nodes      []OrcNodeListItemOutput `json:"nodes"`
+	Pagination PaginationOutput        `json:"pagination"`
 }
 
 // ListProductsOutput defines model for ListProductsOutput.
@@ -8413,6 +8605,21 @@ type ListSessionObjectsOutput struct {
 type ListSessionsOutput struct {
 	Pagination PaginationOutput `json:"pagination"`
 	Sessions   []SessionSummary `json:"sessions"`
+}
+
+// ListSlotsOutput defines model for ListSlotsOutput.
+type ListSlotsOutput struct {
+	// HasMoreResults If there are more results to page through
+	HasMoreResults bool `json:"has_more_results"`
+
+	// NextCursor Cursor to use to get the next page
+	NextCursor nullable.Nullable[string] `json:"next_cursor,omitempty"`
+
+	// Slots The page of slots, newest first.
+	Slots []SlotOutput `json:"slots"`
+
+	// TotalCount Total number of results matching the query
+	TotalCount nullable.Nullable[int] `json:"total_count,omitempty"`
 }
 
 // ListTrainingRunsResponse defines model for ListTrainingRunsResponse.
@@ -8825,13 +9032,304 @@ type OrbitLightRotation struct {
 	Yaw   float64 `json:"yaw"`
 }
 
+// OrcEnvironmentOutput defines model for OrcEnvironmentOutput.
+type OrcEnvironmentOutput struct {
+	// Key The environment's key: the branch or environment of the ORC project.
+	Key string `json:"key"`
+
+	// Snapshot The snapshot's version and header, or null when there is none.
+	Snapshot nullable.Nullable[OrcSnapshotVersionOutput] `json:"snapshot"`
+
+	// State The state's version, or null when there is none.
+	State nullable.Nullable[OrcStateVersionOutput] `json:"state"`
+
+	// StateMoved True when the state was written after the snapshot was taken, so the snapshot may be out of date. Null when either is missing or the snapshot names no state version.
+	StateMoved nullable.Nullable[bool] `json:"state_moved"`
+}
+
+// OrcExportResultsOutput defines model for OrcExportResultsOutput.
+type OrcExportResultsOutput struct {
+	// Currency The ad account's currency, like `USD`, for the `currency` metrics. Null when no day delivered.
+	Currency nullable.Nullable[string] `json:"currency"`
+
+	// Days How many days of the span it delivered on.
+	Days int `json:"days"`
+
+	// Values Each additive metric summed over those days, by name, as `listChannelExportResults` names them.
+	Values map[string]OrcExportResultsOutput_Values_AdditionalProperties `json:"values"`
+}
+
+// OrcExportResultsOutputValues0 defines model for OrcExportResultsOutput.Values.0.
+type OrcExportResultsOutputValues0 = int
+
+// OrcExportResultsOutputValues1 defines model for OrcExportResultsOutput.Values.1.
+type OrcExportResultsOutputValues1 = float64
+
+// OrcExportResultsOutput_Values_AdditionalProperties defines model for OrcExportResultsOutput.values.AdditionalProperties.
+type OrcExportResultsOutput_Values_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// OrcFileMatch How an output of a node was matched to a Layer file.
+type OrcFileMatch string
+
+// OrcNodeChangeOutput defines model for OrcNodeChangeOutput.
+type OrcNodeChangeOutput struct {
+	// ActorId The principal (a person or a service account) that wrote that snapshot.
+	ActorId nullable.Nullable[string] `json:"actor_id"`
+
+	// Because The IDs of the nodes whose change made this one need a rebuild.
+	Because []string `json:"because"`
+
+	// BuiltHash The hash the node was built at after the change.
+	BuiltHash nullable.Nullable[string] `json:"built_hash"`
+
+	// Command The ORC command that took that snapshot, such as `build` or `publish`.
+	Command nullable.Nullable[string] `json:"command"`
+
+	// GeneratedAt When ORC took the snapshot that showed the change.
+	GeneratedAt time.Time `json:"generated_at"`
+
+	// NewStatus The status after. Null when the node left the snapshot.
+	NewStatus nullable.Nullable[string] `json:"new_status"`
+
+	// OldStatus The status before. Null when the node appeared, or appeared again.
+	OldStatus nullable.Nullable[string] `json:"old_status"`
+
+	// OutputSha256 The SHA-256 of each output after the change, in hex.
+	OutputSha256 []string `json:"output_sha256"`
+
+	// PublicationVersion The version published after the change.
+	PublicationVersion nullable.Nullable[int] `json:"publication_version"`
+}
+
+// OrcNodeExportOutput defines model for OrcNodeExportOutput.
+type OrcNodeExportOutput struct {
+	// Channel The network it is on.
+	Channel         Channel            `json:"channel"`
+	ChannelExportId openapi_types.UUID `json:"channel_export_id"`
+
+	// ExternalId The network's ID for it.
+	ExternalId nullable.Nullable[string] `json:"external_id"`
+
+	// PublishedAt When it reached the network.
+	PublishedAt nullable.Nullable[time.Time] `json:"published_at"`
+
+	// ReplacesId The channel export it replaced.
+	ReplacesId nullable.Nullable[openapi_types.UUID] `json:"replaces_id"`
+
+	// Results How it did from `results_since` to `results_until`. Null when the network gave no results.
+	Results nullable.Nullable[OrcExportResultsOutput] `json:"results"`
+
+	// RetiredAt When it was taken down. Null while it runs.
+	RetiredAt nullable.Nullable[time.Time] `json:"retired_at"`
+
+	// Status Where the channel export is, as `getChannelExport` says.
+	Status PublishStatus `json:"status"`
+
+	// Url Where it is on the network.
+	Url nullable.Nullable[string] `json:"url"`
+}
+
+// OrcNodeFileOutput defines model for OrcNodeFileOutput.
+type OrcNodeFileOutput struct {
+	// ContentType The file's MIME type. Null when there is no file.
+	ContentType nullable.Nullable[string] `json:"content_type"`
+
+	// FileId The Layer file that holds the output: the one a plugin reported, else one in the workspace with the same bytes (in this project first, then the newest). Null when the output is only in ORC's own store.
+	FileId nullable.Nullable[openapi_types.UUID] `json:"file_id"`
+
+	// Index The output's place among the build's outputs, from 0.
+	Index int `json:"index"`
+
+	// MatchedBy `resource` when a plugin reported the file, `sha256` when it holds the same bytes.
+	MatchedBy nullable.Nullable[OrcFileMatch] `json:"matched_by"`
+
+	// Ref The output's reference as ORC recorded it, like `sha256:<hex>`.
+	Ref nullable.Nullable[string] `json:"ref"`
+
+	// Sha256 The output's SHA-256, in hex, when its reference is one.
+	Sha256 nullable.Nullable[string] `json:"sha256"`
+
+	// Url Where to download the file. Null when there is no file.
+	Url nullable.Nullable[string] `json:"url"`
+}
+
+// OrcNodeListItemOutput defines model for OrcNodeListItemOutput.
+type OrcNodeListItemOutput struct {
+	// Axes The node's value on each axis it varies on, like `{"locale": "fr"}`.
+	Axes map[string]any `json:"axes"`
+
+	// Because The IDs of the nodes whose change made this one need a rebuild.
+	Because []string `json:"because"`
+
+	// BuiltAt When the node was last built. Null when it never was.
+	BuiltAt nullable.Nullable[time.Time] `json:"built_at"`
+
+	// Kind The node's kind, such as `deliverable`, `asset`, `copy` or `entity`.
+	Kind string `json:"kind"`
+
+	// Labels The labels the project gave the node.
+	Labels map[string]any `json:"labels"`
+
+	// Name The node's name: the same for each variant of one deliverable across its axes.
+	Name string `json:"name"`
+
+	// NodeId The node's ID in the ORC project, like `deliverable.ua_video[meta.reels,en,reward]`.
+	NodeId string `json:"node_id"`
+
+	// PublicationVersion The version ORC last published. Null when never published.
+	PublicationVersion nullable.Nullable[int] `json:"publication_version"`
+
+	// Publisher The plugin that publishes the node.
+	Publisher nullable.Nullable[string] `json:"publisher"`
+
+	// RemovedAt When a snapshot stopped listing the node. Null while the latest snapshot lists it.
+	RemovedAt nullable.Nullable[time.Time] `json:"removed_at"`
+
+	// Status Where the node is, as ORC said in the latest snapshot that listed it, such as `current`, `stale` (needs a rebuild; `because` says why), `new` (not built yet) or `input`.
+	Status string `json:"status"`
+
+	// Target The target a deliverable is made for, like `meta.reels`.
+	Target nullable.Nullable[string] `json:"target"`
+
+	// ThumbnailFileId The Layer file that holds the node's first output, to show as its thumbnail. Null when there is no output or no file in the workspace that the caller can reach holds it.
+	ThumbnailFileId nullable.Nullable[openapi_types.UUID] `json:"thumbnail_file_id"`
+}
+
+// OrcNodeOutput defines model for OrcNodeOutput.
+type OrcNodeOutput struct {
+	// Axes The node's value on each axis it varies on.
+	Axes map[string]any `json:"axes"`
+
+	// Because The IDs of the nodes whose change made this one need a rebuild.
+	Because []string `json:"because"`
+
+	// Built The node's last build, as the snapshot sent it.
+	Built nullable.Nullable[map[string]any] `json:"built"`
+
+	// BuiltAt When the node was last built. Null when it never was.
+	BuiltAt nullable.Nullable[time.Time] `json:"built_at"`
+
+	// BuiltHash The hash the node was last built at.
+	BuiltHash nullable.Nullable[string] `json:"built_hash"`
+
+	// Deps The IDs of the nodes this one is made from.
+	Deps []string `json:"deps"`
+
+	// FirstSeenAt When a snapshot first listed the node.
+	FirstSeenAt time.Time `json:"first_seen_at"`
+
+	// Hash The hash of everything the node is made from, as ORC computed it.
+	Hash nullable.Nullable[string] `json:"hash"`
+
+	// Kind The node's kind, such as `deliverable`, `asset`, `copy` or `entity`.
+	Kind string `json:"kind"`
+
+	// Labels The labels the project gave the node.
+	Labels map[string]any `json:"labels"`
+
+	// LastSeenAt When a snapshot last listed the node.
+	LastSeenAt time.Time `json:"last_seen_at"`
+
+	// Model The model that makes the node.
+	Model nullable.Nullable[string] `json:"model"`
+
+	// Name The node's name: the same for each variant of one deliverable across its axes.
+	Name string `json:"name"`
+
+	// NodeId The node's ID in the ORC project, like `deliverable.ua_video[meta.reels,en,reward]`.
+	NodeId string `json:"node_id"`
+
+	// Plugin The plugin that makes the node.
+	Plugin nullable.Nullable[string] `json:"plugin"`
+
+	// Prompt The prompt the node is generated from.
+	Prompt nullable.Nullable[string] `json:"prompt"`
+
+	// Publication The node's last publication, as the snapshot sent it.
+	Publication nullable.Nullable[map[string]any] `json:"publication"`
+
+	// PublicationExternalId The ID of the last publication on its service: for one Layer published, its channel export's ID.
+	PublicationExternalId nullable.Nullable[string] `json:"publication_external_id"`
+
+	// PublicationVersion The version ORC last published. Null when never published.
+	PublicationVersion nullable.Nullable[int] `json:"publication_version"`
+
+	// Publisher The plugin that publishes the node.
+	Publisher nullable.Nullable[string] `json:"publisher"`
+
+	// Recipe The recipe that makes the node.
+	Recipe nullable.Nullable[string] `json:"recipe"`
+
+	// RemovedAt When a snapshot stopped listing the node. Null while the latest snapshot lists it.
+	RemovedAt nullable.Nullable[time.Time] `json:"removed_at"`
+
+	// Resources What plugins made of the node on their services, by plugin name.
+	Resources map[string]any `json:"resources"`
+
+	// Source Where the project defines the node, like `copy.yaml:1`.
+	Source nullable.Nullable[string] `json:"source"`
+
+	// Status Where the node is, as ORC said in the latest snapshot that listed it, such as `current`, `stale` (needs a rebuild; `because` says why), `new` (not built yet) or `input`.
+	Status string `json:"status"`
+
+	// Target The target a deliverable is made for, like `meta.reels`.
+	Target nullable.Nullable[string] `json:"target"`
+
+	// Text A copy node's text.
+	Text nullable.Nullable[string] `json:"text"`
+
+	// TextFields A copy node's text fields, by name.
+	TextFields nullable.Nullable[map[string]any] `json:"text_fields"`
+
+	// Versions The node's earlier versions, as the snapshot sent them.
+	Versions []any `json:"versions"`
+}
+
+// OrcSnapshotVersionOutput defines model for OrcSnapshotVersionOutput.
+type OrcSnapshotVersionOutput struct {
+	// Command The ORC command that took it, such as `build` or `publish`.
+	Command nullable.Nullable[string] `json:"command"`
+
+	// Etag The snapshot's ETag, also sent in the `ETag` header. Name it in `If-Match` to write.
+	Etag string `json:"etag"`
+
+	// Format The ORC snapshot format the document is in.
+	Format int `json:"format"`
+
+	// GeneratedAt When ORC took the snapshot, as the document says.
+	GeneratedAt time.Time `json:"generated_at"`
+
+	// OrcVersion The ORC release that took it.
+	OrcVersion nullable.Nullable[string] `json:"orc_version"`
+
+	// Project The ORC project's name, locales and axes, as the snapshot lists them.
+	Project map[string]any `json:"project"`
+
+	// Sha256 The SHA-256 of the document, in hex.
+	Sha256 string `json:"sha256"`
+
+	// SizeBytes Bytes the document holds.
+	SizeBytes int `json:"size_bytes"`
+
+	// StateVersion The ETag of the state the snapshot was taken against, as ORC read it.
+	StateVersion nullable.Nullable[string] `json:"state_version"`
+
+	// Summary The snapshot's nodes counted by status, as it lists them.
+	Summary map[string]any `json:"summary"`
+
+	// UpdatedAt When the snapshot was last written.
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// UpdatedById The principal (a person or a service account) that wrote it.
+	UpdatedById nullable.Nullable[string] `json:"updated_by_id"`
+}
+
 // OrcStateVersionOutput defines model for OrcStateVersionOutput.
 type OrcStateVersionOutput struct {
 	// Etag The state's ETag, also sent in the `ETag` header. Name it in `If-Match` to write.
 	Etag string `json:"etag"`
-
-	// Key The state's key: the branch or environment it records.
-	Key string `json:"key"`
 
 	// SizeBytes Bytes the document holds.
 	SizeBytes int `json:"size_bytes"`
@@ -9345,7 +9843,7 @@ type RunTeammateTriggerOutput struct {
 	// ExpectedEvents The events this run can deliver; only the one that ends the run arrives. Empty when no webhook was supplied.
 	ExpectedEvents *[]WebhookEventType `json:"expected_events,omitempty"`
 
-	// Outputs The files made during the run. Empty while running.
+	// Outputs The files made during the run, in its session and in sessions it started. Empty while running.
 	Outputs *[]TeammateJobFile `json:"outputs,omitempty"`
 
 	// PollIntervalSeconds Suggested polling interval in seconds. Present while running.
@@ -9372,7 +9870,7 @@ type RunTeammateTriggerOutput struct {
 	// TriggerId ID of the trigger that started the run.
 	TriggerId nullable.Nullable[openapi_types.UUID] `json:"trigger_id"`
 
-	// Url Where to open the run in Layer.
+	// Url Where to open the run in Layer: the session the teammate worked in.
 	Url string `json:"url"`
 
 	// Webhook The callback attached to this run and how its delivery has gone. Null when there is none.
@@ -9698,6 +10196,90 @@ type SkippedFileOutput struct {
 	Message string `json:"message"`
 }
 
+// SlotCandidateOutput defines model for SlotCandidateOutput.
+type SlotCandidateOutput struct {
+	// AddedById The principal (a person or a service account) that offered it.
+	AddedById nullable.Nullable[openapi_types.UUID] `json:"added_by_id"`
+
+	// CreatedAt When it was offered.
+	CreatedAt time.Time `json:"created_at"`
+
+	// FileId The file offered.
+	FileId openapi_types.UUID `json:"file_id"`
+}
+
+// SlotMode What a person does to fill a slot.
+type SlotMode string
+
+// SlotOutput defines model for SlotOutput.
+type SlotOutput struct {
+	// AssigneeActorId The agent working the slot for its assignee. Null when the assignee works it themselves.
+	AssigneeActorId nullable.Nullable[openapi_types.UUID] `json:"assignee_actor_id"`
+
+	// AssigneeId The person asked to fill the slot. Null when nobody in particular is. Anyone who can edit the project may still fill it.
+	AssigneeId nullable.Nullable[openapi_types.UUID] `json:"assignee_id"`
+
+	// CanceledAt When it was canceled. Null unless canceled.
+	CanceledAt nullable.Nullable[time.Time] `json:"canceled_at"`
+
+	// CanceledById Who canceled it. Null unless canceled.
+	CanceledById nullable.Nullable[openapi_types.UUID] `json:"canceled_by_id"`
+
+	// Candidates The files offered for the slot, oldest first.
+	Candidates []SlotCandidateOutput `json:"candidates"`
+
+	// CreatedAt When the slot was made.
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedById Who made the slot.
+	CreatedById nullable.Nullable[openapi_types.UUID] `json:"created_by_id"`
+
+	// Description What a person is asked to do, as people see it.
+	Description nullable.Nullable[string] `json:"description"`
+
+	// DueAt When the caller needs it filled by. Null when never.
+	DueAt nullable.Nullable[time.Time] `json:"due_at"`
+
+	// FilledAt When it was filled. Null until filled.
+	FilledAt nullable.Nullable[time.Time] `json:"filled_at"`
+
+	// FilledById Who filled it. Null until filled.
+	FilledById nullable.Nullable[openapi_types.UUID] `json:"filled_by_id"`
+
+	// FilledFileId The file the slot was filled with. Null until filled.
+	FilledFileId nullable.Nullable[openapi_types.UUID] `json:"filled_file_id"`
+
+	// Id The slot's ID.
+	Id openapi_types.UUID `json:"id"`
+
+	// Label What the slot is for, as people see it, like `Hero video`.
+	Label string `json:"label"`
+
+	// Mode What a person does to fill it: `approve` one file.
+	Mode SlotMode `json:"mode"`
+
+	// ProjectId The project the slot is in.
+	ProjectId openapi_types.UUID `json:"project_id"`
+
+	// Ref The caller's own key for the slot, opaque to Layer. At most one open slot of a project has a given ref.
+	Ref nullable.Nullable[string] `json:"ref"`
+
+	// SessionId The session people work on the slot in. Null when none.
+	SessionId nullable.Nullable[openapi_types.UUID] `json:"session_id"`
+
+	// Status `open` until a person fills it (`filled`) or someone cancels it (`canceled`). Both are final.
+	Status SlotStatus `json:"status"`
+
+	// UpdatedAt When the slot last changed.
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Url Where a person fills the slot in the Layer app: its session. Null when the slot has no session.
+	Url nullable.Nullable[string] `json:"url"`
+}
+
+// SlotStatus Where a slot is. Only an open slot takes candidates or a fill; filled and canceled are final.
+type SlotStatus string
+
 // SpriteSheetAnimationView defines model for SpriteSheetAnimationView.
 type SpriteSheetAnimationView struct {
 	// Fps Frames per second.
@@ -9937,7 +10519,7 @@ type TeammateJobView struct {
 	// CreatedAt When the run started.
 	CreatedAt time.Time `json:"created_at"`
 
-	// Outputs The files made during the run. Empty while running.
+	// Outputs The files made during the run, in its session and in sessions it started. Empty while running.
 	Outputs *[]TeammateJobFile `json:"outputs,omitempty"`
 
 	// PollIntervalSeconds Suggested polling interval in seconds. Present while running.
@@ -9964,7 +10546,7 @@ type TeammateJobView struct {
 	// TriggerId ID of the trigger that started the run.
 	TriggerId nullable.Nullable[openapi_types.UUID] `json:"trigger_id"`
 
-	// Url Where to open the run in Layer.
+	// Url Where to open the run in Layer: the session the teammate worked in.
 	Url string `json:"url"`
 
 	// Webhook The callback attached to this run and how its delivery has gone. Null when there is none.
@@ -11510,6 +12092,9 @@ type ListBaseModelsParams struct {
 	// Tileable Set true to list only models that can generate seamless tileable textures.
 	Tileable *bool `form:"tileable,omitempty" json:"tileable,omitempty"`
 
+	// ZeroDataRetention Set true to list only models whose provider stores nothing of a request once it is processed.
+	ZeroDataRetention *bool `form:"zero_data_retention,omitempty" json:"zero_data_retention,omitempty"`
+
 	// ProjectId Optional project the work would be filed in: the models and defaults answered are those a run in it gets. Without it or `session_id`, the answer is for the workspace.
 	ProjectId *openapi_types.UUID `form:"project_id,omitempty" json:"project_id,omitempty"`
 
@@ -11940,10 +12525,67 @@ type RemoveProjectMemberV2Params struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
-// DeleteOrcStateParams defines parameters for DeleteOrcState.
-type DeleteOrcStateParams struct {
-	// IfMatch Write only while the state's current ETag is this one.
+// DeleteOrcEnvironmentParams defines parameters for DeleteOrcEnvironment.
+type DeleteOrcEnvironmentParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// ListOrcNodesParams defines parameters for ListOrcNodes.
+type ListOrcNodesParams struct {
+	// Kind Keep the nodes of this kind, like `deliverable`; repeat for each.
+	Kind *[]string `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Status Keep the nodes in this status, like `stale`; repeat for each.
+	Status *[]string `form:"status,omitempty" json:"status,omitempty"`
+
+	// Name Keep the nodes of this name, like `ua_video`.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// Axis Keep the nodes with this value on an axis, as `<axis>:<value>`, like `locale:fr`; repeat for each axis.
+	Axis *[]string `form:"axis,omitempty" json:"axis,omitempty"`
+
+	// Label Keep the nodes with this label, as `<key>:<value>`, like `team:ua`; repeat for each.
+	Label *[]string `form:"label,omitempty" json:"label,omitempty"`
+
+	// DependsOn Keep the nodes made from this node ID, directly or through other nodes.
+	DependsOn *string `form:"depends_on,omitempty" json:"depends_on,omitempty"`
+
+	// IncludeRemoved Also list the nodes the latest snapshot no longer lists.
+	IncludeRemoved *bool `form:"include_removed,omitempty" json:"include_removed,omitempty"`
+
+	// Limit The most nodes to return.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The `next_cursor` of the page before.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// GetOrcNodeParams defines parameters for GetOrcNode.
+type GetOrcNodeParams struct {
+	// ChangesLimit The most changes to return.
+	ChangesLimit *int `form:"changes_limit,omitempty" json:"changes_limit,omitempty"`
+
+	// ChangesCursor The `next_cursor` of the changes before.
+	ChangesCursor *string `form:"changes_cursor,omitempty" json:"changes_cursor,omitempty"`
+
+	// ResultsSince The first day of results. By default 31 days before `results_until`.
+	ResultsSince *openapi_types.Date `form:"results_since,omitempty" json:"results_since,omitempty"`
+
+	// ResultsUntil The last day of results, included. By default today, in UTC.
+	ResultsUntil *openapi_types.Date `form:"results_until,omitempty" json:"results_until,omitempty"`
+}
+
+// PutOrcSnapshotJSONBody defines body for PutOrcSnapshot for application/json ContentType.
+type PutOrcSnapshotJSONBody map[string]any
+
+// PutOrcSnapshotParams defines parameters for PutOrcSnapshot.
+type PutOrcSnapshotParams struct {
+	// IfMatch Write only while the document's current ETag is this one.
 	IfMatch *string `json:"If-Match,omitempty"`
+
+	// IfNoneMatch `*`: create the document only if it does not exist.
+	IfNoneMatch *string `json:"If-None-Match,omitempty"`
 
 	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
@@ -11954,10 +12596,10 @@ type PutOrcStateJSONBody map[string]any
 
 // PutOrcStateParams defines parameters for PutOrcState.
 type PutOrcStateParams struct {
-	// IfMatch Write only while the state's current ETag is this one.
+	// IfMatch Write only while the document's current ETag is this one.
 	IfMatch *string `json:"If-Match,omitempty"`
 
-	// IfNoneMatch `*`: create the state only if it does not exist.
+	// IfNoneMatch `*`: create the document only if it does not exist.
 	IfNoneMatch *string `json:"If-None-Match,omitempty"`
 
 	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
@@ -11978,6 +12620,60 @@ type DeleteProductV2Params struct {
 
 // UpdateProductV2Params defines parameters for UpdateProductV2.
 type UpdateProductV2Params struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// ListSlotsParams defines parameters for ListSlots.
+type ListSlotsParams struct {
+	// Status Keep the slots in this status, like `open`; repeat for each.
+	Status *[]SlotStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// SessionId Keep the slots of this session.
+	SessionId *openapi_types.UUID `form:"session_id,omitempty" json:"session_id,omitempty"`
+
+	// Ref Keep the slots with this ref.
+	Ref *string `form:"ref,omitempty" json:"ref,omitempty"`
+
+	// AssigneeId Keep the slots assigned to this person.
+	AssigneeId *openapi_types.UUID `form:"assignee_id,omitempty" json:"assignee_id,omitempty"`
+
+	// AssigneeActorId Keep the slots this agent works for their assignee.
+	AssigneeActorId *openapi_types.UUID `form:"assignee_actor_id,omitempty" json:"assignee_actor_id,omitempty"`
+
+	// Limit The most slots to return.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The `next_cursor` of the page before.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// CreateSlotParams defines parameters for CreateSlot.
+type CreateSlotParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AssignSlotParams defines parameters for AssignSlot.
+type AssignSlotParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CancelSlotParams defines parameters for CancelSlot.
+type CancelSlotParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// AddSlotCandidatesParams defines parameters for AddSlotCandidates.
+type AddSlotCandidatesParams struct {
+	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// FillSlotParams defines parameters for FillSlot.
+type FillSlotParams struct {
 	// IdempotencyKey Opaque key making a retry of this request return the first result. A 2xx response is replayed for 24 hours with `Idempotent-Replayed: true`. A 4xx releases the key. A 5xx, or a request still running, holds the key for 120 seconds, during which a retry gets 409; after that a retry executes again. The key covers the method, path, query, and byte-identical body it was first used with; reusing it for a different request is rejected with 422. Protection is best effort: if the key store is unavailable, or a record is lost early, a retry can execute again even after an earlier 409. See the Idempotency section of the API description.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
@@ -12470,6 +13166,9 @@ type ReplaceProjectAiPolicyV2JSONRequestBody = AiPolicyReplacement
 // AddProjectMembersV2JSONRequestBody defines body for AddProjectMembersV2 for application/json ContentType.
 type AddProjectMembersV2JSONRequestBody = AddProjectMembersBody
 
+// PutOrcSnapshotJSONRequestBody defines body for PutOrcSnapshot for application/json ContentType.
+type PutOrcSnapshotJSONRequestBody PutOrcSnapshotJSONBody
+
 // PutOrcStateJSONRequestBody defines body for PutOrcState for application/json ContentType.
 type PutOrcStateJSONRequestBody PutOrcStateJSONBody
 
@@ -12478,6 +13177,18 @@ type CreateProductV2JSONRequestBody = CreateProductBody
 
 // UpdateProductV2JSONRequestBody defines body for UpdateProductV2 for application/json ContentType.
 type UpdateProductV2JSONRequestBody = UpdateProductBody
+
+// CreateSlotJSONRequestBody defines body for CreateSlot for application/json ContentType.
+type CreateSlotJSONRequestBody = CreateSlotInput
+
+// AssignSlotJSONRequestBody defines body for AssignSlot for application/json ContentType.
+type AssignSlotJSONRequestBody = AssignSlotInput
+
+// AddSlotCandidatesJSONRequestBody defines body for AddSlotCandidates for application/json ContentType.
+type AddSlotCandidatesJSONRequestBody = AddSlotCandidatesInput
+
+// FillSlotJSONRequestBody defines body for FillSlot for application/json ContentType.
+type FillSlotJSONRequestBody = FillSlotInput
 
 // CreateReferenceSetV2JSONRequestBody defines body for CreateReferenceSetV2 for application/json ContentType.
 type CreateReferenceSetV2JSONRequestBody = CreateReferenceSetRequest
@@ -12621,6 +13332,89 @@ func (t ChannelExportDayOutput_Values_AdditionalProperties) MarshalJSON() ([]byt
 }
 
 func (t *ChannelExportDayOutput_Values_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsOrcExportResultsOutputValues0 returns the union data inside the OrcExportResultsOutput_Values_AdditionalProperties as a OrcExportResultsOutputValues0
+func (t OrcExportResultsOutput_Values_AdditionalProperties) AsOrcExportResultsOutputValues0() (OrcExportResultsOutputValues0, error) {
+	var body OrcExportResultsOutputValues0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOrcExportResultsOutputValues0 overwrites any union data inside the OrcExportResultsOutput_Values_AdditionalProperties as the provided OrcExportResultsOutputValues0
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) FromOrcExportResultsOutputValues0(v OrcExportResultsOutputValues0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOrcExportResultsOutputValues0 performs a merge with any union data inside the OrcExportResultsOutput_Values_AdditionalProperties, using the provided OrcExportResultsOutputValues0
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) MergeOrcExportResultsOutputValues0(v OrcExportResultsOutputValues0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOrcExportResultsOutputValues1 returns the union data inside the OrcExportResultsOutput_Values_AdditionalProperties as a OrcExportResultsOutputValues1
+func (t OrcExportResultsOutput_Values_AdditionalProperties) AsOrcExportResultsOutputValues1() (OrcExportResultsOutputValues1, error) {
+	var body OrcExportResultsOutputValues1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOrcExportResultsOutputValues1 overwrites any union data inside the OrcExportResultsOutput_Values_AdditionalProperties as the provided OrcExportResultsOutputValues1
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) FromOrcExportResultsOutputValues1(v OrcExportResultsOutputValues1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOrcExportResultsOutputValues1 performs a merge with any union data inside the OrcExportResultsOutput_Values_AdditionalProperties, using the provided OrcExportResultsOutputValues1
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) MergeOrcExportResultsOutputValues1(v OrcExportResultsOutputValues1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// Text that is exactly a JSON integer or number, with nothing around it, is taken as one; anything else is an error.
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) UnmarshalText(text []byte) error {
+	var value any
+	decoder := json.NewDecoder(bytes.NewReader(text))
+	decoder.UseNumber()
+	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
+		if number, ok := value.(json.Number); ok {
+			t.union = json.RawMessage(number.String())
+			return nil
+		}
+	}
+	return fmt.Errorf("%q is not a valid OrcExportResultsOutput_Values_AdditionalProperties", text)
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t OrcExportResultsOutput_Values_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OrcExportResultsOutput_Values_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -12968,11 +13762,11 @@ type ClientInterface interface {
 
 	// ListChannelExportResults List channel exports' daily results
 	//
-	// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+	// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 	//
 	// Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 	//
-	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 	//
 	// Corresponds with GET /v1/workspaces/{workspace_id}/channel-exports/results (the `ListChannelExportResults` operationId).
 	ListChannelExportResults(ctx context.Context, workspaceId openapi_types.UUID, params *ListChannelExportResultsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12993,7 +13787,7 @@ type ClientInterface interface {
 
 	// RetireChannelExport Retire a channel export
 	//
-	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 	//
 	// Corresponds with POST /v1/workspaces/{workspace_id}/channel-exports/{channel_export_id}/retire (the `RetireChannelExport` operationId).
 	RetireChannelExport(ctx context.Context, workspaceId openapi_types.UUID, channelExportId openapi_types.UUID, params *RetireChannelExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14151,11 +14945,11 @@ type ClientInterface interface {
 
 	// ListChannelExportResultsV2 List channel exports' daily results
 	//
-	// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+	// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 	//
 	// Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 	//
-	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 	//
 	// Corresponds with GET /v2/workspaces/{workspace_id}/channel-exports/results (the `ListChannelExportResultsV2` operationId).
 	ListChannelExportResultsV2(ctx context.Context, workspaceId openapi_types.UUID, params *ListChannelExportResultsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14176,7 +14970,7 @@ type ClientInterface interface {
 
 	// RetireChannelExportV2 Retire a channel export
 	//
-	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 	//
 	// Corresponds with POST /v2/workspaces/{workspace_id}/channel-exports/{channel_export_id}/retire (the `RetireChannelExportV2` operationId).
 	RetireChannelExportV2(ctx context.Context, workspaceId openapi_types.UUID, channelExportId openapi_types.UUID, params *RetireChannelExportV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14788,55 +15582,117 @@ type ClientInterface interface {
 	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/members/{user_id} (the `RemoveProjectMemberV2` operationId).
 	RemoveProjectMemberV2(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, userId openapi_types.UUID, params *RemoveProjectMemberV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListOrcStates List ORC states
+	// ListOrcEnvironments List ORC environments
 	//
-	// The project's state documents by key, without their contents. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// The project's ORC environments by key, each with its state's version and its snapshot's header, without their documents. An environment exists while its state or its snapshot does. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
-	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states (the `ListOrcStates` operationId).
-	ListOrcStates(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments (the `ListOrcEnvironments` operationId).
+	ListOrcEnvironments(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteOrcState Delete an ORC state
+	// DeleteOrcEnvironment Delete an ORC environment
 	//
-	// Delete the state document stored under the key, while its current ETag is the one in `If-Match`. 412 when it is another or there is no state; 428 when `If-Match` is not sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Delete the environment's state, its snapshot and the graph read from the snapshot, in one step. The history of how the graph's nodes changed stays. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
-	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `DeleteOrcState` operationId).
-	DeleteOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcStateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `DeleteOrcEnvironment` operationId).
+	DeleteOrcEnvironment(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOrcEnvironment Get an ORC environment
+	//
+	// The environment's state version and snapshot header, without their documents, and whether the state moved on since the snapshot was taken. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `GetOrcEnvironment` operationId).
+	GetOrcEnvironment(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOrcNodes List ORC nodes
+	//
+	// The nodes of the environment's graph, as its latest snapshot lists them, by node ID, a page at a time. Each filter given must hold: `kind` and `status` keep any of the values repeated, `axis` and `label` keep the nodes with every value named, and `depends_on` keeps the nodes made from that node, directly or through others ("what uses the Yeti"), never through a removed one. Nodes the latest snapshot no longer lists are left out unless `include_removed` is true. Empty when there is no snapshot. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes (the `ListOrcNodes` operationId).
+	ListOrcNodes(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *ListOrcNodesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOrcNode Get an ORC node
+	//
+	// One node of the environment's graph, removed or not, with how it changed between snapshots (newest first, a page at a time), the Layer file holding each output of its last build, and, for a node Layer published, its channel export and each it replaced (newest first, at most 50), each with its results summed over the span from `results_since` to `results_until`. The node ID goes percent-encoded as one path segment. The networks are read as `listChannelExportResults` reads them: when they refuse, the node is still answered, with `results_refusal` saying why. 404 when the graph has no such node. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes/{node_id} (the `GetOrcNode` operationId).
+	GetOrcNode(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, nodeId string, params *GetOrcNodeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOrcSnapshot Get an ORC snapshot
+	//
+	// The environment's snapshot document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `snapshot_address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `GetOrcSnapshot` operationId).
+	GetOrcSnapshot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutOrcSnapshotWithBody Write an ORC snapshot
+	//
+	// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+	//
+	// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+	//
+	// Exactly one precondition is required:
+	// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+	// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+	//
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+	PutOrcSnapshotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutOrcSnapshot Write an ORC snapshot
+	//
+	// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+	//
+	// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+	//
+	// Exactly one precondition is required:
+	// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+	// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+	//
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+	PutOrcSnapshot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, body PutOrcSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOrcState Get an ORC state
 	//
-	// The state document stored under the key, as the bytes last written, with its `ETag`. 404 when there is none. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// The environment's state document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
-	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `GetOrcState` operationId).
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `GetOrcState` operationId).
 	GetOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutOrcStateWithBody Write an ORC state
 	//
-	// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+	// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 	//
 	// Exactly one precondition is required:
 	// - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 	// - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 	//
-	// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 	PutOrcStateWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutOrcState Write an ORC state
 	//
-	// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+	// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 	//
 	// Exactly one precondition is required:
 	// - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 	// - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 	//
-	// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 	PutOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, body PutOrcStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListProductsV2 List products
@@ -14881,6 +15737,99 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v2/workspaces/{workspace_id}/projects/{project_id}/products/{product_id} (the `UpdateProductV2` operationId).
 	UpdateProductV2(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, productId openapi_types.UUID, params *UpdateProductV2Params, body UpdateProductV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSlots List slots
+	//
+	// The project's slots, newest first. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `ListSlots` operationId).
+	ListSlots(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *ListSlotsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSlotWithBody Create a slot
+	//
+	// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+	CreateSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSlot Create a slot
+	//
+	// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+	CreateSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, body CreateSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSlot Get a slot
+	//
+	// The slot, with the files offered for it and the one it was filled with. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id} (the `GetSlot` operationId).
+	GetSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignSlotWithBody Assign a slot
+	//
+	// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+	AssignSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignSlot Assign a slot
+	//
+	// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+	AssignSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, body AssignSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelSlot Cancel a slot
+	//
+	// End an open slot without filling it, such as when the caller stops waiting for it. Canceling a canceled slot returns it as it is. 409 when the slot is filled. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/cancel (the `CancelSlot` operationId).
+	CancelSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *CancelSlotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddSlotCandidatesWithBody Offer files for a slot
+	//
+	// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+	AddSlotCandidatesWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddSlotCandidates Offer files for a slot
+	//
+	// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+	AddSlotCandidates(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, body AddSlotCandidatesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FillSlotWithBody Fill a slot
+	//
+	// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+	FillSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FillSlot Fill a slot
+	//
+	// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+	FillSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, body FillSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListReferenceSets List reference sets
 	//
@@ -15011,7 +15960,7 @@ type ClientInterface interface {
 
 	// ListSessions List sessions
 	//
-	// List the workspace's active sessions, most recently used first. A client resuming work can take the first row; one letting a person choose can page through the rest.
+	// List the workspace's active sessions, most recently used first. Sessions a teammate's jobs run in, and each teammate's home, are left out. A client resuming work can take the first row; one letting a person choose can page through the rest.
 	//
 	// Corresponds with GET /v2/workspaces/{workspace_id}/sessions (the `ListSessions` operationId).
 	ListSessions(ctx context.Context, workspaceId openapi_types.UUID, params *ListSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15778,11 +16727,11 @@ func (c *Client) CreateChannelExport(ctx context.Context, workspaceId openapi_ty
 
 // ListChannelExportResults List channel exports' daily results
 //
-// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 //
 // Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 //
-// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 //
 // Corresponds with GET /v1/workspaces/{workspace_id}/channel-exports/results (the `ListChannelExportResults` operationId).
 func (c *Client) ListChannelExportResults(ctx context.Context, workspaceId openapi_types.UUID, params *ListChannelExportResultsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15833,7 +16782,7 @@ func (c *Client) GetChannelExportInsights(ctx context.Context, workspaceId opena
 
 // RetireChannelExport Retire a channel export
 //
-// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 //
 // Corresponds with POST /v1/workspaces/{workspace_id}/channel-exports/{channel_export_id}/retire (the `RetireChannelExport` operationId).
 func (c *Client) RetireChannelExport(ctx context.Context, workspaceId openapi_types.UUID, channelExportId openapi_types.UUID, params *RetireChannelExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18429,11 +19378,11 @@ func (c *Client) CreateChannelExportV2(ctx context.Context, workspaceId openapi_
 
 // ListChannelExportResultsV2 List channel exports' daily results
 //
-// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 //
 // Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 //
-// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 //
 // Corresponds with GET /v2/workspaces/{workspace_id}/channel-exports/results (the `ListChannelExportResultsV2` operationId).
 func (c *Client) ListChannelExportResultsV2(ctx context.Context, workspaceId openapi_types.UUID, params *ListChannelExportResultsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18484,7 +19433,7 @@ func (c *Client) GetChannelExportInsightsV2(ctx context.Context, workspaceId ope
 
 // RetireChannelExportV2 Retire a channel export
 //
-// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 //
 // Corresponds with POST /v2/workspaces/{workspace_id}/channel-exports/{channel_export_id}/retire (the `RetireChannelExportV2` operationId).
 func (c *Client) RetireChannelExportV2(ctx context.Context, workspaceId openapi_types.UUID, channelExportId openapi_types.UUID, params *RetireChannelExportV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19876,13 +20825,13 @@ func (c *Client) RemoveProjectMemberV2(ctx context.Context, workspaceId openapi_
 	return c.Client.Do(req)
 }
 
-// ListOrcStates List ORC states
+// ListOrcEnvironments List ORC environments
 //
-// The project's state documents by key, without their contents. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// The project's ORC environments by key, each with its state's version and its snapshot's header, without their documents. An environment exists while its state or its snapshot does. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
-// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states (the `ListOrcStates` operationId).
-func (c *Client) ListOrcStates(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOrcStatesRequest(c.Server, workspaceId, projectId)
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments (the `ListOrcEnvironments` operationId).
+func (c *Client) ListOrcEnvironments(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrcEnvironmentsRequest(c.Server, workspaceId, projectId)
 	if err != nil {
 		return nil, err
 	}
@@ -19893,13 +20842,135 @@ func (c *Client) ListOrcStates(ctx context.Context, workspaceId openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// DeleteOrcState Delete an ORC state
+// DeleteOrcEnvironment Delete an ORC environment
 //
-// Delete the state document stored under the key, while its current ETag is the one in `If-Match`. 412 when it is another or there is no state; 428 when `If-Match` is not sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Delete the environment's state, its snapshot and the graph read from the snapshot, in one step. The history of how the graph's nodes changed stays. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
-// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `DeleteOrcState` operationId).
-func (c *Client) DeleteOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcStateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteOrcStateRequest(c.Server, workspaceId, projectId, key, params)
+// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `DeleteOrcEnvironment` operationId).
+func (c *Client) DeleteOrcEnvironment(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteOrcEnvironmentRequest(c.Server, workspaceId, projectId, key, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOrcEnvironment Get an ORC environment
+//
+// The environment's state version and snapshot header, without their documents, and whether the state moved on since the snapshot was taken. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `GetOrcEnvironment` operationId).
+func (c *Client) GetOrcEnvironment(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrcEnvironmentRequest(c.Server, workspaceId, projectId, key)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOrcNodes List ORC nodes
+//
+// The nodes of the environment's graph, as its latest snapshot lists them, by node ID, a page at a time. Each filter given must hold: `kind` and `status` keep any of the values repeated, `axis` and `label` keep the nodes with every value named, and `depends_on` keeps the nodes made from that node, directly or through others ("what uses the Yeti"), never through a removed one. Nodes the latest snapshot no longer lists are left out unless `include_removed` is true. Empty when there is no snapshot. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes (the `ListOrcNodes` operationId).
+func (c *Client) ListOrcNodes(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *ListOrcNodesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrcNodesRequest(c.Server, workspaceId, projectId, key, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOrcNode Get an ORC node
+//
+// One node of the environment's graph, removed or not, with how it changed between snapshots (newest first, a page at a time), the Layer file holding each output of its last build, and, for a node Layer published, its channel export and each it replaced (newest first, at most 50), each with its results summed over the span from `results_since` to `results_until`. The node ID goes percent-encoded as one path segment. The networks are read as `listChannelExportResults` reads them: when they refuse, the node is still answered, with `results_refusal` saying why. 404 when the graph has no such node. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes/{node_id} (the `GetOrcNode` operationId).
+func (c *Client) GetOrcNode(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, nodeId string, params *GetOrcNodeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrcNodeRequest(c.Server, workspaceId, projectId, key, nodeId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOrcSnapshot Get an ORC snapshot
+//
+// The environment's snapshot document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `snapshot_address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `GetOrcSnapshot` operationId).
+func (c *Client) GetOrcSnapshot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrcSnapshotRequest(c.Server, workspaceId, projectId, key)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutOrcSnapshotWithBody Write an ORC snapshot
+//
+// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+//
+// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+//
+// Exactly one precondition is required:
+// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+//
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+func (c *Client) PutOrcSnapshotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutOrcSnapshotRequestWithBody(c.Server, workspaceId, projectId, key, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutOrcSnapshot Write an ORC snapshot
+//
+// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+//
+// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+//
+// Exactly one precondition is required:
+// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+//
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+func (c *Client) PutOrcSnapshot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, body PutOrcSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutOrcSnapshotRequest(c.Server, workspaceId, projectId, key, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19912,9 +20983,9 @@ func (c *Client) DeleteOrcState(ctx context.Context, workspaceId openapi_types.U
 
 // GetOrcState Get an ORC state
 //
-// The state document stored under the key, as the bytes last written, with its `ETag`. 404 when there is none. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// The environment's state document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
-// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `GetOrcState` operationId).
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `GetOrcState` operationId).
 func (c *Client) GetOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOrcStateRequest(c.Server, workspaceId, projectId, key)
 	if err != nil {
@@ -19929,17 +21000,17 @@ func (c *Client) GetOrcState(ctx context.Context, workspaceId openapi_types.UUID
 
 // PutOrcStateWithBody Write an ORC state
 //
-// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 //
 // Exactly one precondition is required:
 // - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 // - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 //
-// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 func (c *Client) PutOrcStateWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutOrcStateRequestWithBody(c.Server, workspaceId, projectId, key, params, contentType, body)
 	if err != nil {
@@ -19954,17 +21025,17 @@ func (c *Client) PutOrcStateWithBody(ctx context.Context, workspaceId openapi_ty
 
 // PutOrcState Write an ORC state
 //
-// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 //
 // Exactly one precondition is required:
 // - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 // - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 //
-// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 func (c *Client) PutOrcState(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, body PutOrcStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutOrcStateRequest(c.Server, workspaceId, projectId, key, params, body)
 	if err != nil {
@@ -20080,6 +21151,209 @@ func (c *Client) UpdateProductV2WithBody(ctx context.Context, workspaceId openap
 // Corresponds with PATCH /v2/workspaces/{workspace_id}/projects/{project_id}/products/{product_id} (the `UpdateProductV2` operationId).
 func (c *Client) UpdateProductV2(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, productId openapi_types.UUID, params *UpdateProductV2Params, body UpdateProductV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateProductV2Request(c.Server, workspaceId, projectId, productId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSlots List slots
+//
+// The project's slots, newest first. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `ListSlots` operationId).
+func (c *Client) ListSlots(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *ListSlotsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSlotsRequest(c.Server, workspaceId, projectId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSlotWithBody Create a slot
+//
+// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+func (c *Client) CreateSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSlotRequestWithBody(c.Server, workspaceId, projectId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSlot Create a slot
+//
+// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+func (c *Client) CreateSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, body CreateSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSlotRequest(c.Server, workspaceId, projectId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSlot Get a slot
+//
+// The slot, with the files offered for it and the one it was filled with. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id} (the `GetSlot` operationId).
+func (c *Client) GetSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSlotRequest(c.Server, workspaceId, projectId, slotId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignSlotWithBody Assign a slot
+//
+// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+func (c *Client) AssignSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignSlotRequestWithBody(c.Server, workspaceId, projectId, slotId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignSlot Assign a slot
+//
+// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+func (c *Client) AssignSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, body AssignSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignSlotRequest(c.Server, workspaceId, projectId, slotId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CancelSlot Cancel a slot
+//
+// End an open slot without filling it, such as when the caller stops waiting for it. Canceling a canceled slot returns it as it is. 409 when the slot is filled. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/cancel (the `CancelSlot` operationId).
+func (c *Client) CancelSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *CancelSlotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelSlotRequest(c.Server, workspaceId, projectId, slotId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddSlotCandidatesWithBody Offer files for a slot
+//
+// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+func (c *Client) AddSlotCandidatesWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddSlotCandidatesRequestWithBody(c.Server, workspaceId, projectId, slotId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddSlotCandidates Offer files for a slot
+//
+// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+func (c *Client) AddSlotCandidates(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, body AddSlotCandidatesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddSlotCandidatesRequest(c.Server, workspaceId, projectId, slotId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FillSlotWithBody Fill a slot
+//
+// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+func (c *Client) FillSlotWithBody(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFillSlotRequestWithBody(c.Server, workspaceId, projectId, slotId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FillSlot Fill a slot
+//
+// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+func (c *Client) FillSlot(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, body FillSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFillSlotRequest(c.Server, workspaceId, projectId, slotId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -20349,7 +21623,7 @@ func (c *Client) GetScoringRunV2(ctx context.Context, workspaceId openapi_types.
 
 // ListSessions List sessions
 //
-// List the workspace's active sessions, most recently used first. A client resuming work can take the first row; one letting a person choose can page through the rest.
+// List the workspace's active sessions, most recently used first. Sessions a teammate's jobs run in, and each teammate's home, are left out. A client resuming work can take the first row; one letting a person choose can page through the rest.
 //
 // Corresponds with GET /v2/workspaces/{workspace_id}/sessions (the `ListSessions` operationId).
 func (c *Client) ListSessions(ctx context.Context, workspaceId openapi_types.UUID, params *ListSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -28290,6 +29564,18 @@ func NewListBaseModelsRequest(server string, workspaceId openapi_types.UUID, par
 
 		}
 
+		if params.ZeroDataRetention != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zero_data_retention", *params.ZeroDataRetention, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ProjectId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -32544,8 +33830,8 @@ func NewRemoveProjectMemberV2Request(server string, workspaceId openapi_types.UU
 	return req, nil
 }
 
-// NewListOrcStatesRequest constructs an http.Request for the ListOrcStates method
-func NewListOrcStatesRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID) (*http.Request, error) {
+// NewListOrcEnvironmentsRequest constructs an http.Request for the ListOrcEnvironments method
+func NewListOrcEnvironmentsRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -32567,7 +33853,7 @@ func NewListOrcStatesRequest(server string, workspaceId openapi_types.UUID, proj
 		return nil, err
 	}
 
-	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-states"
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -32585,8 +33871,8 @@ func NewListOrcStatesRequest(server string, workspaceId openapi_types.UUID, proj
 	return req, nil
 }
 
-// NewDeleteOrcStateRequest constructs an http.Request for the DeleteOrcState method
-func NewDeleteOrcStateRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcStateParams) (*http.Request, error) {
+// NewDeleteOrcEnvironmentRequest constructs an http.Request for the DeleteOrcEnvironment method
+func NewDeleteOrcEnvironmentRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcEnvironmentParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -32615,7 +33901,7 @@ func NewDeleteOrcStateRequest(server string, workspaceId openapi_types.UUID, pro
 		return nil, err
 	}
 
-	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-states/" + pathParam2
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -32632,6 +33918,467 @@ func NewDeleteOrcStateRequest(server string, workspaceId openapi_types.UUID, pro
 
 	if params != nil {
 
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetOrcEnvironmentRequest constructs an http.Request for the GetOrcEnvironment method
+func NewGetOrcEnvironmentRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListOrcNodesRequest constructs an http.Request for the ListOrcNodes method
+func NewListOrcNodesRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *ListOrcNodesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/nodes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Axis != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "axis", *params.Axis, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DependsOn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "depends_on", *params.DependsOn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeRemoved != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_removed", *params.IncludeRemoved, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetOrcNodeRequest constructs an http.Request for the GetOrcNode method
+func NewGetOrcNodeRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, nodeId string, params *GetOrcNodeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam3 string
+
+	pathParam3, err = runtime.StyleParamWithOptions("simple", false, "node_id", nodeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/nodes/" + pathParam3
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ChangesLimit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "changes_limit", *params.ChangesLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChangesCursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "changes_cursor", *params.ChangesCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResultsSince != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "results_since", *params.ResultsSince, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResultsUntil != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "results_until", *params.ResultsUntil, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetOrcSnapshotRequest constructs an http.Request for the GetOrcSnapshot method
+func NewGetOrcSnapshotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutOrcSnapshotRequest calls the generic PutOrcSnapshot builder with application/json body
+func NewPutOrcSnapshotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, body PutOrcSnapshotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutOrcSnapshotRequestWithBody(server, workspaceId, projectId, key, params, "application/json", bodyReader)
+}
+
+// NewPutOrcSnapshotRequestWithBody constructs an http.Request for the PutOrcSnapshot method, with any body, and a specified content type
+func NewPutOrcSnapshotRequestWithBody(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
 		if params.IfMatch != nil {
 			var headerParam0 string
 
@@ -32643,15 +34390,26 @@ func NewDeleteOrcStateRequest(server string, workspaceId openapi_types.UUID, pro
 			req.Header.Set("If-Match", headerParam0)
 		}
 
-		if params.IdempotencyKey != nil {
+		if params.IfNoneMatch != nil {
 			var headerParam1 string
 
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "If-None-Match", *params.IfNoneMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Idempotency-Key", headerParam1)
+			req.Header.Set("If-None-Match", headerParam1)
+		}
+
+		if params.IdempotencyKey != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam2)
 		}
 
 	}
@@ -32689,7 +34447,7 @@ func NewGetOrcStateRequest(server string, workspaceId openapi_types.UUID, projec
 		return nil, err
 	}
 
-	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-states/" + pathParam2
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/state"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -32748,7 +34506,7 @@ func NewPutOrcStateRequestWithBody(server string, workspaceId openapi_types.UUID
 		return nil, err
 	}
 
-	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-states/" + pathParam2
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/orc-environments/" + pathParam2 + "/state"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -33078,6 +34836,554 @@ func NewUpdateProductV2RequestWithBody(server string, workspaceId openapi_types.
 	}
 
 	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListSlotsRequest constructs an http.Request for the ListSlots method
+func NewListSlotsRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *ListSlotsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SessionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "session_id", *params.SessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ref != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ref", *params.Ref, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AssigneeId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_id", *params.AssigneeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AssigneeActorId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_actor_id", *params.AssigneeActorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateSlotRequest calls the generic CreateSlot builder with application/json body
+func NewCreateSlotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, body CreateSlotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSlotRequestWithBody(server, workspaceId, projectId, params, "application/json", bodyReader)
+}
+
+// NewCreateSlotRequestWithBody constructs an http.Request for the CreateSlot method, with any body, and a specified content type
+func NewCreateSlotRequestWithBody(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetSlotRequest constructs an http.Request for the GetSlot method
+func NewGetSlotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "slot_id", slotId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAssignSlotRequest calls the generic AssignSlot builder with application/json body
+func NewAssignSlotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, body AssignSlotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAssignSlotRequestWithBody(server, workspaceId, projectId, slotId, params, "application/json", bodyReader)
+}
+
+// NewAssignSlotRequestWithBody constructs an http.Request for the AssignSlot method, with any body, and a specified content type
+func NewAssignSlotRequestWithBody(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "slot_id", slotId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots/" + pathParam2 + "/assign"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCancelSlotRequest constructs an http.Request for the CancelSlot method
+func NewCancelSlotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *CancelSlotParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "slot_id", slotId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots/" + pathParam2 + "/cancel"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAddSlotCandidatesRequest calls the generic AddSlotCandidates builder with application/json body
+func NewAddSlotCandidatesRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, body AddSlotCandidatesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddSlotCandidatesRequestWithBody(server, workspaceId, projectId, slotId, params, "application/json", bodyReader)
+}
+
+// NewAddSlotCandidatesRequestWithBody constructs an http.Request for the AddSlotCandidates method, with any body, and a specified content type
+func NewAddSlotCandidatesRequestWithBody(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "slot_id", slotId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots/" + pathParam2 + "/candidates"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewFillSlotRequest calls the generic FillSlot builder with application/json body
+func NewFillSlotRequest(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, body FillSlotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFillSlotRequestWithBody(server, workspaceId, projectId, slotId, params, "application/json", bodyReader)
+}
+
+// NewFillSlotRequestWithBody constructs an http.Request for the FillSlot method, with any body, and a specified content type
+func NewFillSlotRequestWithBody(server string, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "slot_id", slotId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/workspaces/" + pathParam0 + "/projects/" + pathParam1 + "/slots/" + pathParam2 + "/fill"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -36172,11 +38478,11 @@ type ClientWithResponsesInterface interface {
 
 	// ListChannelExportResultsWithResponse List channel exports' daily results
 	//
-	// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+	// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 	//
 	// Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 	//
-	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36203,7 +38509,7 @@ type ClientWithResponsesInterface interface {
 
 	// RetireChannelExportWithResponse Retire a channel export
 	//
-	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -37489,11 +39795,11 @@ type ClientWithResponsesInterface interface {
 
 	// ListChannelExportResultsV2WithResponse List channel exports' daily results
 	//
-	// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+	// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 	//
 	// Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 	//
-	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+	// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -37520,7 +39826,7 @@ type ClientWithResponsesInterface interface {
 
 	// RetireChannelExportV2WithResponse Retire a channel export
 	//
-	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+	// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38196,61 +40502,131 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/members/{user_id} (the `RemoveProjectMemberV2` operationId).
 	RemoveProjectMemberV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, userId openapi_types.UUID, params *RemoveProjectMemberV2Params, reqEditors ...RequestEditorFn) (*RemoveProjectMemberV2HTTPResponse, error)
 
-	// ListOrcStatesWithResponse List ORC states
+	// ListOrcEnvironmentsWithResponse List ORC environments
 	//
-	// The project's state documents by key, without their contents. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// The project's ORC environments by key, each with its state's version and its snapshot's header, without their documents. An environment exists while its state or its snapshot does. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states (the `ListOrcStates` operationId).
-	ListOrcStatesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrcStatesHTTPResponse, error)
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments (the `ListOrcEnvironments` operationId).
+	ListOrcEnvironmentsWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrcEnvironmentsHTTPResponse, error)
 
-	// DeleteOrcStateWithResponse Delete an ORC state
+	// DeleteOrcEnvironmentWithResponse Delete an ORC environment
 	//
-	// Delete the state document stored under the key, while its current ETag is the one in `If-Match`. 412 when it is another or there is no state; 428 when `If-Match` is not sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Delete the environment's state, its snapshot and the graph read from the snapshot, in one step. The history of how the graph's nodes changed stays. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `DeleteOrcState` operationId).
-	DeleteOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcStateParams, reqEditors ...RequestEditorFn) (*DeleteOrcStateHTTPResponse, error)
+	// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `DeleteOrcEnvironment` operationId).
+	DeleteOrcEnvironmentWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcEnvironmentParams, reqEditors ...RequestEditorFn) (*DeleteOrcEnvironmentHTTPResponse, error)
+
+	// GetOrcEnvironmentWithResponse Get an ORC environment
+	//
+	// The environment's state version and snapshot header, without their documents, and whether the state moved on since the snapshot was taken. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `GetOrcEnvironment` operationId).
+	GetOrcEnvironmentWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcEnvironmentHTTPResponse, error)
+
+	// ListOrcNodesWithResponse List ORC nodes
+	//
+	// The nodes of the environment's graph, as its latest snapshot lists them, by node ID, a page at a time. Each filter given must hold: `kind` and `status` keep any of the values repeated, `axis` and `label` keep the nodes with every value named, and `depends_on` keeps the nodes made from that node, directly or through others ("what uses the Yeti"), never through a removed one. Nodes the latest snapshot no longer lists are left out unless `include_removed` is true. Empty when there is no snapshot. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes (the `ListOrcNodes` operationId).
+	ListOrcNodesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *ListOrcNodesParams, reqEditors ...RequestEditorFn) (*ListOrcNodesHTTPResponse, error)
+
+	// GetOrcNodeWithResponse Get an ORC node
+	//
+	// One node of the environment's graph, removed or not, with how it changed between snapshots (newest first, a page at a time), the Layer file holding each output of its last build, and, for a node Layer published, its channel export and each it replaced (newest first, at most 50), each with its results summed over the span from `results_since` to `results_until`. The node ID goes percent-encoded as one path segment. The networks are read as `listChannelExportResults` reads them: when they refuse, the node is still answered, with `results_refusal` saying why. 404 when the graph has no such node. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes/{node_id} (the `GetOrcNode` operationId).
+	GetOrcNodeWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, nodeId string, params *GetOrcNodeParams, reqEditors ...RequestEditorFn) (*GetOrcNodeHTTPResponse, error)
+
+	// GetOrcSnapshotWithResponse Get an ORC snapshot
+	//
+	// The environment's snapshot document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `snapshot_address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `GetOrcSnapshot` operationId).
+	GetOrcSnapshotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcSnapshotHTTPResponse, error)
+
+	// PutOrcSnapshotWithBodyWithResponse Write an ORC snapshot
+	//
+	// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+	//
+	// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+	//
+	// Exactly one precondition is required:
+	// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+	// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+	//
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+	PutOrcSnapshotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutOrcSnapshotHTTPResponse, error)
+
+	// PutOrcSnapshotWithResponse Write an ORC snapshot
+	//
+	// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+	//
+	// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+	//
+	// Exactly one precondition is required:
+	// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+	// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+	//
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+	PutOrcSnapshotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, body PutOrcSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*PutOrcSnapshotHTTPResponse, error)
 
 	// GetOrcStateWithResponse Get an ORC state
 	//
-	// The state document stored under the key, as the bytes last written, with its `ETag`. 404 when there is none. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// The environment's state document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `GetOrcState` operationId).
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `GetOrcState` operationId).
 	GetOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcStateHTTPResponse, error)
 
 	// PutOrcStateWithBodyWithResponse Write an ORC state
 	//
-	// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+	// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 	//
 	// Exactly one precondition is required:
 	// - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 	// - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 	//
-	// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 	PutOrcStateWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutOrcStateHTTPResponse, error)
 
 	// PutOrcStateWithResponse Write an ORC state
 	//
-	// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+	// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 	//
 	// Exactly one precondition is required:
 	// - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 	// - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 	//
-	// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+	// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 	PutOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, body PutOrcStateJSONRequestBody, reqEditors ...RequestEditorFn) (*PutOrcStateHTTPResponse, error)
 
 	// ListProductsV2WithResponse List products
@@ -38301,6 +40677,105 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v2/workspaces/{workspace_id}/projects/{project_id}/products/{product_id} (the `UpdateProductV2` operationId).
 	UpdateProductV2WithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, productId openapi_types.UUID, params *UpdateProductV2Params, body UpdateProductV2JSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductV2HTTPResponse, error)
+
+	// ListSlotsWithResponse List slots
+	//
+	// The project's slots, newest first. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `ListSlots` operationId).
+	ListSlotsWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *ListSlotsParams, reqEditors ...RequestEditorFn) (*ListSlotsHTTPResponse, error)
+
+	// CreateSlotWithBodyWithResponse Create a slot
+	//
+	// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+	CreateSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSlotHTTPResponse, error)
+
+	// CreateSlotWithResponse Create a slot
+	//
+	// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+	CreateSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, body CreateSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSlotHTTPResponse, error)
+
+	// GetSlotWithResponse Get a slot
+	//
+	// The slot, with the files offered for it and the one it was filled with. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id} (the `GetSlot` operationId).
+	GetSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetSlotHTTPResponse, error)
+
+	// AssignSlotWithBodyWithResponse Assign a slot
+	//
+	// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+	AssignSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignSlotHTTPResponse, error)
+
+	// AssignSlotWithResponse Assign a slot
+	//
+	// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+	AssignSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, body AssignSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignSlotHTTPResponse, error)
+
+	// CancelSlotWithResponse Cancel a slot
+	//
+	// End an open slot without filling it, such as when the caller stops waiting for it. Canceling a canceled slot returns it as it is. 409 when the slot is filled. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/cancel (the `CancelSlot` operationId).
+	CancelSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *CancelSlotParams, reqEditors ...RequestEditorFn) (*CancelSlotHTTPResponse, error)
+
+	// AddSlotCandidatesWithBodyWithResponse Offer files for a slot
+	//
+	// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+	AddSlotCandidatesWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddSlotCandidatesHTTPResponse, error)
+
+	// AddSlotCandidatesWithResponse Offer files for a slot
+	//
+	// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+	AddSlotCandidatesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, body AddSlotCandidatesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddSlotCandidatesHTTPResponse, error)
+
+	// FillSlotWithBodyWithResponse Fill a slot
+	//
+	// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+	FillSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FillSlotHTTPResponse, error)
+
+	// FillSlotWithResponse Fill a slot
+	//
+	// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+	FillSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, body FillSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*FillSlotHTTPResponse, error)
 
 	// ListReferenceSetsWithResponse List reference sets
 	//
@@ -38441,7 +40916,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListSessionsWithResponse List sessions
 	//
-	// List the workspace's active sessions, most recently used first. A client resuming work can take the first row; one letting a person choose can page through the rest.
+	// List the workspace's active sessions, most recently used first. Sessions a teammate's jobs run in, and each teammate's home, are left out. A client resuming work can take the first row; one letting a person choose can page through the rest.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -108251,11 +110726,11 @@ func (r RemoveProjectMemberV2HTTPResponse) ContentType() string {
 	return ""
 }
 
-type ListOrcStatesHTTPResponse struct {
+type ListOrcEnvironmentsHTTPResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListOrcStatesOutput
+	JSON200 *ListOrcEnvironmentsOutput
 	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationproblemJSON401 *struct {
 		// Detail Example: Human-readable description.
@@ -108427,12 +110902,12 @@ type ListOrcStatesHTTPResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOrcStatesHTTPResponse) GetJSON200() *ListOrcStatesOutput {
+func (r ListOrcEnvironmentsHTTPResponse) GetJSON200() *ListOrcEnvironmentsOutput {
 	return r.JSON200
 }
 
 // GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON401() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON401() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108459,7 +110934,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON401() *struct {
 }
 
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON403() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON403() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108486,7 +110961,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON403() *struct {
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON404() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON404() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108513,7 +110988,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON404() *struct {
 }
 
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON409() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON409() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108540,7 +111015,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON409() *struct {
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON422() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON422() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108567,7 +111042,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON422() *struct {
 }
 
 // GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON429() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON429() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108594,7 +111069,7 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON429() *struct {
 }
 
 // GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
-func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON500() *struct {
+func (r ListOrcEnvironmentsHTTPResponse) GetApplicationproblemJSON500() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108621,12 +111096,12 @@ func (r ListOrcStatesHTTPResponse) GetApplicationproblemJSON500() *struct {
 }
 
 // GetBody returns the raw response body bytes
-func (r ListOrcStatesHTTPResponse) GetBody() []byte {
+func (r ListOrcEnvironmentsHTTPResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ListOrcStatesHTTPResponse) Status() string {
+func (r ListOrcEnvironmentsHTTPResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -108634,7 +111109,7 @@ func (r ListOrcStatesHTTPResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ListOrcStatesHTTPResponse) StatusCode() int {
+func (r ListOrcEnvironmentsHTTPResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -108642,14 +111117,14 @@ func (r ListOrcStatesHTTPResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOrcStatesHTTPResponse) ContentType() string {
+func (r ListOrcEnvironmentsHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type DeleteOrcStateHTTPResponse struct {
+type DeleteOrcEnvironmentHTTPResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
@@ -108823,7 +111298,7 @@ type DeleteOrcStateHTTPResponse struct {
 }
 
 // GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON401() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON401() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108850,7 +111325,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON401() *struct {
 }
 
 // GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON403() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON403() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108877,7 +111352,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON403() *struct {
 }
 
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON404() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON404() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108904,7 +111379,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON404() *struct {
 }
 
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON409() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON409() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108931,7 +111406,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON409() *struct {
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON422() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON422() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108958,7 +111433,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON422() *struct {
 }
 
 // GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON429() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON429() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -108985,7 +111460,7 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON429() *struct {
 }
 
 // GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
-func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON500() *struct {
+func (r DeleteOrcEnvironmentHTTPResponse) GetApplicationproblemJSON500() *struct {
 	// Detail Example: Human-readable description.
 	Detail string `json:"detail"`
 
@@ -109012,12 +111487,12 @@ func (r DeleteOrcStateHTTPResponse) GetApplicationproblemJSON500() *struct {
 }
 
 // GetBody returns the raw response body bytes
-func (r DeleteOrcStateHTTPResponse) GetBody() []byte {
+func (r DeleteOrcEnvironmentHTTPResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r DeleteOrcStateHTTPResponse) Status() string {
+func (r DeleteOrcEnvironmentHTTPResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -109025,7 +111500,7 @@ func (r DeleteOrcStateHTTPResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DeleteOrcStateHTTPResponse) StatusCode() int {
+func (r DeleteOrcEnvironmentHTTPResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -109033,7 +111508,1974 @@ func (r DeleteOrcStateHTTPResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteOrcStateHTTPResponse) ContentType() string {
+func (r DeleteOrcEnvironmentHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOrcEnvironmentHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrcEnvironmentOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrcEnvironmentHTTPResponse) GetJSON200() *OrcEnvironmentOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetOrcEnvironmentHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrcEnvironmentHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrcEnvironmentHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrcEnvironmentHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrcEnvironmentHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOrcNodesHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListOrcNodesOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOrcNodesHTTPResponse) GetJSON200() *ListOrcNodesOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ListOrcNodesHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOrcNodesHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrcNodesHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrcNodesHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOrcNodesHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOrcNodeHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetOrcNodeOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrcNodeHTTPResponse) GetJSON200() *GetOrcNodeOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetOrcNodeHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrcNodeHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrcNodeHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrcNodeHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrcNodeHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetOrcSnapshotHTTPResponse200Headers the declared response headers of an HTTP 200 response for GetOrcSnapshot
+type GetOrcSnapshotHTTPResponse200Headers struct {
+	ETag *any
+}
+
+type GetOrcSnapshotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetOrcSnapshotHTTPResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrcSnapshotHTTPResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetOrcSnapshotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrcSnapshotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrcSnapshotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrcSnapshotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrcSnapshotHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// PutOrcSnapshotHTTPResponse200Headers the declared response headers of an HTTP 200 response for PutOrcSnapshot
+type PutOrcSnapshotHTTPResponse200Headers struct {
+	ETag *any
+}
+
+// PutOrcSnapshotHTTPResponse201Headers the declared response headers of an HTTP 201 response for PutOrcSnapshot
+type PutOrcSnapshotHTTPResponse201Headers struct {
+	ETag *any
+}
+
+type PutOrcSnapshotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrcSnapshotVersionOutput
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OrcSnapshotVersionOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *PutOrcSnapshotHTTPResponse200Headers
+	// Headers201 the parsed response headers for an HTTP 201 response
+	Headers201 *PutOrcSnapshotHTTPResponse201Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutOrcSnapshotHTTPResponse) GetJSON200() *OrcSnapshotVersionOutput {
+	return r.JSON200
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PutOrcSnapshotHTTPResponse) GetJSON201() *OrcSnapshotVersionOutput {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PutOrcSnapshotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PutOrcSnapshotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutOrcSnapshotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutOrcSnapshotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutOrcSnapshotHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -111841,6 +116283,2799 @@ func (r UpdateProductV2HTTPResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateProductV2HTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListSlotsHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListSlotsOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSlotsHTTPResponse) GetJSON200() *ListSlotsOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ListSlotsHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSlotsHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSlotsHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSlotsHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSlotsHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateSlotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateSlotHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateSlotHTTPResponse) GetJSON201() *SlotOutput {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CreateSlotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateSlotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSlotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSlotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSlotHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSlotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSlotHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetSlotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSlotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSlotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSlotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSlotHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AssignSlotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AssignSlotHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r AssignSlotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AssignSlotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AssignSlotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssignSlotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AssignSlotHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelSlotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CancelSlotHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CancelSlotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelSlotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelSlotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelSlotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelSlotHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddSlotCandidatesHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddSlotCandidatesHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r AddSlotCandidatesHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AddSlotCandidatesHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddSlotCandidatesHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddSlotCandidatesHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddSlotCandidatesHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FillSlotHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SlotOutput
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *struct {
+		// Detail Example: Human-readable description.
+		Detail string `json:"detail"`
+
+		// ErrorCode Machine-readable error code: the last path segment of `type`.
+		//
+		// Example: ERROR_CODE
+		ErrorCode string `json:"error_code"`
+
+		// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+		//
+		// Example: tileability
+		Field *string `json:"field,omitempty"`
+
+		// Status Example: 400
+		Status int `json:"status"`
+
+		// Title Example: Error Title
+		Title string `json:"title"`
+
+		// Type Example: https://api.layer.ai/errors/ERROR_CODE
+		Type string `json:"type"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FillSlotHTTPResponse) GetJSON200() *SlotOutput {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON401() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON403() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON404() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON409() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON422() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON429() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r FillSlotHTTPResponse) GetApplicationproblemJSON500() *struct {
+	// Detail Example: Human-readable description.
+	Detail string `json:"detail"`
+
+	// ErrorCode Machine-readable error code: the last path segment of `type`.
+	//
+	// Example: ERROR_CODE
+	ErrorCode string `json:"error_code"`
+
+	// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+	//
+	// Example: tileability
+	Field *string `json:"field,omitempty"`
+
+	// Status Example: 400
+	Status int `json:"status"`
+
+	// Title Example: Error Title
+	Title string `json:"title"`
+
+	// Type Example: https://api.layer.ai/errors/ERROR_CODE
+	Type string `json:"type"`
+} {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r FillSlotHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FillSlotHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FillSlotHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FillSlotHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -130084,11 +137319,11 @@ func (c *ClientWithResponses) CreateChannelExportWithResponse(ctx context.Contex
 
 // ListChannelExportResultsWithResponse List channel exports' daily results
 //
-// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 //
 // Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 //
-// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -130133,7 +137368,7 @@ func (c *ClientWithResponses) GetChannelExportInsightsWithResponse(ctx context.C
 
 // RetireChannelExportWithResponse Retire a channel export
 //
-// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -132282,11 +139517,11 @@ func (c *ClientWithResponses) CreateChannelExportV2WithResponse(ctx context.Cont
 
 // ListChannelExportResultsV2WithResponse List channel exports' daily results
 //
-// How the workspace's Meta ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as Meta reports it. Covers the `POST` channel exports to `meta_ads` that reached the network (`published`, `retiring` or `retired`), narrowed to `channel_export_id` when given.
+// How the workspace's ads did each day from `since` to `until`, both included: one entry per channel export per day it delivered, the day in its ad account's time zone, as its network reports it. Covers the `POST` channel exports that reached the network (`published`, `retiring` or `retired`) on `meta_ads` and `google_ads`, narrowed to `channel_export_id` when given. On Google Ads that is a Demand Gen ad, or an asset group the export made: files added to a group it already held have no results of their own, as Google reports only the whole group.
 //
 // Each result holds its metrics in `values`, by name, and `metrics` lists them with their units. Ask for some with `metric`, or leave it out for every one. A metric keeps its name and unit on every channel, so a new channel or metric adds names without changing the shape.
 //
-// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. Meta revises recent days for a while, so read the last few again. Needs the Meta connection to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when it does not, or when Meta gives none: nothing is answered in part.
+// The span covers 31 days at most, ends today at the latest, and starts at most 37 months back: read a longer one in parts. The networks revise recent days for a while, so read the last few again. Needs the connection of each network read to grant insights; refused (`CHANNEL_EXPORT_RESULTS_REFUSED`) as a whole when one does not, or when a network gives none: nothing is answered in part.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -132331,7 +139566,7 @@ func (c *ClientWithResponses) GetChannelExportInsightsV2WithResponse(ctx context
 
 // RetireChannelExportV2WithResponse Retire a channel export
 //
-// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
+// Take a published channel export down, in the background: poll it until it is `retired`. On Meta ads the ad is paused, never deleted, and on Google Ads the Demand Gen ad or the asset group the export made: files added to an asset group that held others stay, and fail to retire. Retiring a channel export that is retired or being retired changes nothing. Refused (`CHANNEL_EXPORT_NOT_RETIRABLE`) on a channel Layer takes nothing down from (see `is_retirable` on the destination), and for a library file.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -133475,43 +140710,149 @@ func (c *ClientWithResponses) RemoveProjectMemberV2WithResponse(ctx context.Cont
 	return ParseRemoveProjectMemberV2HTTPResponse(rsp)
 }
 
-// ListOrcStatesWithResponse List ORC states
+// ListOrcEnvironmentsWithResponse List ORC environments
 //
-// The project's state documents by key, without their contents. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// The project's ORC environments by key, each with its state's version and its snapshot's header, without their documents. An environment exists while its state or its snapshot does. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states (the `ListOrcStates` operationId).
-func (c *ClientWithResponses) ListOrcStatesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrcStatesHTTPResponse, error) {
-	rsp, err := c.ListOrcStates(ctx, workspaceId, projectId, reqEditors...)
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments (the `ListOrcEnvironments` operationId).
+func (c *ClientWithResponses) ListOrcEnvironmentsWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListOrcEnvironmentsHTTPResponse, error) {
+	rsp, err := c.ListOrcEnvironments(ctx, workspaceId, projectId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseListOrcStatesHTTPResponse(rsp)
+	return ParseListOrcEnvironmentsHTTPResponse(rsp)
 }
 
-// DeleteOrcStateWithResponse Delete an ORC state
+// DeleteOrcEnvironmentWithResponse Delete an ORC environment
 //
-// Delete the state document stored under the key, while its current ETag is the one in `If-Match`. 412 when it is another or there is no state; 428 when `If-Match` is not sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Delete the environment's state, its snapshot and the graph read from the snapshot, in one step. The history of how the graph's nodes changed stays. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `DeleteOrcState` operationId).
-func (c *ClientWithResponses) DeleteOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcStateParams, reqEditors ...RequestEditorFn) (*DeleteOrcStateHTTPResponse, error) {
-	rsp, err := c.DeleteOrcState(ctx, workspaceId, projectId, key, params, reqEditors...)
+// Corresponds with DELETE /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `DeleteOrcEnvironment` operationId).
+func (c *ClientWithResponses) DeleteOrcEnvironmentWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *DeleteOrcEnvironmentParams, reqEditors ...RequestEditorFn) (*DeleteOrcEnvironmentHTTPResponse, error) {
+	rsp, err := c.DeleteOrcEnvironment(ctx, workspaceId, projectId, key, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDeleteOrcStateHTTPResponse(rsp)
+	return ParseDeleteOrcEnvironmentHTTPResponse(rsp)
+}
+
+// GetOrcEnvironmentWithResponse Get an ORC environment
+//
+// The environment's state version and snapshot header, without their documents, and whether the state moved on since the snapshot was taken. 404 when it has neither. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key} (the `GetOrcEnvironment` operationId).
+func (c *ClientWithResponses) GetOrcEnvironmentWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcEnvironmentHTTPResponse, error) {
+	rsp, err := c.GetOrcEnvironment(ctx, workspaceId, projectId, key, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrcEnvironmentHTTPResponse(rsp)
+}
+
+// ListOrcNodesWithResponse List ORC nodes
+//
+// The nodes of the environment's graph, as its latest snapshot lists them, by node ID, a page at a time. Each filter given must hold: `kind` and `status` keep any of the values repeated, `axis` and `label` keep the nodes with every value named, and `depends_on` keeps the nodes made from that node, directly or through others ("what uses the Yeti"), never through a removed one. Nodes the latest snapshot no longer lists are left out unless `include_removed` is true. Empty when there is no snapshot. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes (the `ListOrcNodes` operationId).
+func (c *ClientWithResponses) ListOrcNodesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *ListOrcNodesParams, reqEditors ...RequestEditorFn) (*ListOrcNodesHTTPResponse, error) {
+	rsp, err := c.ListOrcNodes(ctx, workspaceId, projectId, key, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrcNodesHTTPResponse(rsp)
+}
+
+// GetOrcNodeWithResponse Get an ORC node
+//
+// One node of the environment's graph, removed or not, with how it changed between snapshots (newest first, a page at a time), the Layer file holding each output of its last build, and, for a node Layer published, its channel export and each it replaced (newest first, at most 50), each with its results summed over the span from `results_since` to `results_until`. The node ID goes percent-encoded as one path segment. The networks are read as `listChannelExportResults` reads them: when they refuse, the node is still answered, with `results_refusal` saying why. 404 when the graph has no such node. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/nodes/{node_id} (the `GetOrcNode` operationId).
+func (c *ClientWithResponses) GetOrcNodeWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, nodeId string, params *GetOrcNodeParams, reqEditors ...RequestEditorFn) (*GetOrcNodeHTTPResponse, error) {
+	rsp, err := c.GetOrcNode(ctx, workspaceId, projectId, key, nodeId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrcNodeHTTPResponse(rsp)
+}
+
+// GetOrcSnapshotWithResponse Get an ORC snapshot
+//
+// The environment's snapshot document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `snapshot_address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `GetOrcSnapshot` operationId).
+func (c *ClientWithResponses) GetOrcSnapshotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcSnapshotHTTPResponse, error) {
+	rsp, err := c.GetOrcSnapshot(ctx, workspaceId, projectId, key, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrcSnapshotHTTPResponse(rsp)
+}
+
+// PutOrcSnapshotWithBodyWithResponse Write an ORC snapshot
+//
+// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+//
+// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+//
+// Exactly one precondition is required:
+// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+//
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+func (c *ClientWithResponses) PutOrcSnapshotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutOrcSnapshotHTTPResponse, error) {
+	rsp, err := c.PutOrcSnapshotWithBody(ctx, workspaceId, projectId, key, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutOrcSnapshotHTTPResponse(rsp)
+}
+
+// PutOrcSnapshotWithResponse Write an ORC snapshot
+//
+// Create or replace the environment's snapshot: the document ORC writes after each command that saves the state when the state settings say `snapshot: true`. A snapshot needs no state beside it.
+//
+// The body must be an ORC snapshot in format 1, at most 32 MB: a JSON object whose `nodes` each have an `id`, `kind` and `status`. Fields Layer does not know are ignored. Anything else fails with 422 and nothing is written. The document is stored as sent, and its nodes become the environment's graph in the same step.
+//
+// Exactly one precondition is required:
+// - `If-None-Match: *` creates the snapshot, and fails with 412 when it exists (201 on success)
+// - `If-Match: <etag>` replaces the snapshot while its current ETag is that one, and fails with 412 otherwise (200 on success)
+//
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/snapshot (the `PutOrcSnapshot` operationId).
+func (c *ClientWithResponses) PutOrcSnapshotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcSnapshotParams, body PutOrcSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*PutOrcSnapshotHTTPResponse, error) {
+	rsp, err := c.PutOrcSnapshot(ctx, workspaceId, projectId, key, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutOrcSnapshotHTTPResponse(rsp)
 }
 
 // GetOrcStateWithResponse Get an ORC state
 //
-// The state document stored under the key, as the bytes last written, with its `ETag`. 404 when there is none. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// The environment's state document, as the bytes last written, with its `ETag`. 404 when there is none. ORC's `http` state store reads its `address` here. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `GetOrcState` operationId).
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `GetOrcState` operationId).
 func (c *ClientWithResponses) GetOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, reqEditors ...RequestEditorFn) (*GetOrcStateHTTPResponse, error) {
 	rsp, err := c.GetOrcState(ctx, workspaceId, projectId, key, reqEditors...)
 	if err != nil {
@@ -133522,17 +140863,17 @@ func (c *ClientWithResponses) GetOrcStateWithResponse(ctx context.Context, works
 
 // PutOrcStateWithBodyWithResponse Write an ORC state
 //
-// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 //
 // Exactly one precondition is required:
 // - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 // - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 //
-// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 func (c *ClientWithResponses) PutOrcStateWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutOrcStateHTTPResponse, error) {
 	rsp, err := c.PutOrcStateWithBody(ctx, workspaceId, projectId, key, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -133543,17 +140884,17 @@ func (c *ClientWithResponses) PutOrcStateWithBodyWithResponse(ctx context.Contex
 
 // PutOrcStateWithResponse Write an ORC state
 //
-// Create or replace the state document stored under the key. The body is stored as sent, up to 32 MB, and never parsed.
+// Create or replace the environment's state document. The body is stored as sent, up to 32 MB, and never parsed.
 //
 // Exactly one precondition is required:
 // - `If-None-Match: *` creates the state, and fails with 412 when it exists (201 on success)
 // - `If-Match: <etag>` replaces the state while its current ETag is that one, and fails with 412 otherwise (200 on success)
 //
-// The compare and the write are one atomic step: of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+// Of two writers naming the same ETag, exactly one succeeds. Every write returns a new ETag, even for the same bytes. 428 when no precondition is sent. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-states/{key} (the `PutOrcState` operationId).
+// Corresponds with PUT /v2/workspaces/{workspace_id}/projects/{project_id}/orc-environments/{key}/state (the `PutOrcState` operationId).
 func (c *ClientWithResponses) PutOrcStateWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, key string, params *PutOrcStateParams, body PutOrcStateJSONRequestBody, reqEditors ...RequestEditorFn) (*PutOrcStateHTTPResponse, error) {
 	rsp, err := c.PutOrcState(ctx, workspaceId, projectId, key, params, body, reqEditors...)
 	if err != nil {
@@ -133651,6 +140992,171 @@ func (c *ClientWithResponses) UpdateProductV2WithResponse(ctx context.Context, w
 		return nil, err
 	}
 	return ParseUpdateProductV2HTTPResponse(rsp)
+}
+
+// ListSlotsWithResponse List slots
+//
+// The project's slots, newest first. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `ListSlots` operationId).
+func (c *ClientWithResponses) ListSlotsWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *ListSlotsParams, reqEditors ...RequestEditorFn) (*ListSlotsHTTPResponse, error) {
+	rsp, err := c.ListSlots(ctx, workspaceId, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSlotsHTTPResponse(rsp)
+}
+
+// CreateSlotWithBodyWithResponse Create a slot
+//
+// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+func (c *ClientWithResponses) CreateSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSlotHTTPResponse, error) {
+	rsp, err := c.CreateSlotWithBody(ctx, workspaceId, projectId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSlotHTTPResponse(rsp)
+}
+
+// CreateSlotWithResponse Create a slot
+//
+// Make a slot in the project, offering the files given, for a person to fill. 201 when made; 200 with the open slot of the same `ref` when there is one. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots (the `CreateSlot` operationId).
+func (c *ClientWithResponses) CreateSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, params *CreateSlotParams, body CreateSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSlotHTTPResponse, error) {
+	rsp, err := c.CreateSlot(ctx, workspaceId, projectId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSlotHTTPResponse(rsp)
+}
+
+// GetSlotWithResponse Get a slot
+//
+// The slot, with the files offered for it and the one it was filled with. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id} (the `GetSlot` operationId).
+func (c *ClientWithResponses) GetSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetSlotHTTPResponse, error) {
+	rsp, err := c.GetSlot(ctx, workspaceId, projectId, slotId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSlotHTTPResponse(rsp)
+}
+
+// AssignSlotWithBodyWithResponse Assign a slot
+//
+// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+func (c *ClientWithResponses) AssignSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignSlotHTTPResponse, error) {
+	rsp, err := c.AssignSlotWithBody(ctx, workspaceId, projectId, slotId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignSlotHTTPResponse(rsp)
+}
+
+// AssignSlotWithResponse Assign a slot
+//
+// Set who an open slot is assigned to, whole: the person asked to fill it, and the agent working it for them, such as when they hand it to their agent. Null for both leaves it unassigned. A new assignee is notified. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/assign (the `AssignSlot` operationId).
+func (c *ClientWithResponses) AssignSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AssignSlotParams, body AssignSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignSlotHTTPResponse, error) {
+	rsp, err := c.AssignSlot(ctx, workspaceId, projectId, slotId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignSlotHTTPResponse(rsp)
+}
+
+// CancelSlotWithResponse Cancel a slot
+//
+// End an open slot without filling it, such as when the caller stops waiting for it. Canceling a canceled slot returns it as it is. 409 when the slot is filled. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/cancel (the `CancelSlot` operationId).
+func (c *ClientWithResponses) CancelSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *CancelSlotParams, reqEditors ...RequestEditorFn) (*CancelSlotHTTPResponse, error) {
+	rsp, err := c.CancelSlot(ctx, workspaceId, projectId, slotId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelSlotHTTPResponse(rsp)
+}
+
+// AddSlotCandidatesWithBodyWithResponse Offer files for a slot
+//
+// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+func (c *ClientWithResponses) AddSlotCandidatesWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddSlotCandidatesHTTPResponse, error) {
+	rsp, err := c.AddSlotCandidatesWithBody(ctx, workspaceId, projectId, slotId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddSlotCandidatesHTTPResponse(rsp)
+}
+
+// AddSlotCandidatesWithResponse Offer files for a slot
+//
+// Offer more files for an open slot. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/candidates (the `AddSlotCandidates` operationId).
+func (c *ClientWithResponses) AddSlotCandidatesWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *AddSlotCandidatesParams, body AddSlotCandidatesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddSlotCandidatesHTTPResponse, error) {
+	rsp, err := c.AddSlotCandidates(ctx, workspaceId, projectId, slotId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddSlotCandidatesHTTPResponse(rsp)
+}
+
+// FillSlotWithBodyWithResponse Fill a slot
+//
+// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+func (c *ClientWithResponses) FillSlotWithBodyWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FillSlotHTTPResponse, error) {
+	rsp, err := c.FillSlotWithBody(ctx, workspaceId, projectId, slotId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFillSlotHTTPResponse(rsp)
+}
+
+// FillSlotWithResponse Fill a slot
+//
+// Fill an open slot with one file, which takes the workspace's approved status. 409 when the slot is filled or canceled: those never change. Reading needs view access to the workspace's assets, writing needs edit access, and both need a way into the project: its members, and workspace admins unless the project is members-only. Anyone else gets 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/workspaces/{workspace_id}/projects/{project_id}/slots/{slot_id}/fill (the `FillSlot` operationId).
+func (c *ClientWithResponses) FillSlotWithResponse(ctx context.Context, workspaceId openapi_types.UUID, projectId openapi_types.UUID, slotId openapi_types.UUID, params *FillSlotParams, body FillSlotJSONRequestBody, reqEditors ...RequestEditorFn) (*FillSlotHTTPResponse, error) {
+	rsp, err := c.FillSlot(ctx, workspaceId, projectId, slotId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFillSlotHTTPResponse(rsp)
 }
 
 // ListReferenceSetsWithResponse List reference sets
@@ -133870,7 +141376,7 @@ func (c *ClientWithResponses) GetScoringRunV2WithResponse(ctx context.Context, w
 
 // ListSessionsWithResponse List sessions
 //
-// List the workspace's active sessions, most recently used first. A client resuming work can take the first row; one letting a person choose can page through the rest.
+// List the workspace's active sessions, most recently used first. Sessions a teammate's jobs run in, and each teammate's home, are left out. A client resuming work can take the first row; one letting a person choose can page through the rest.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -174717,22 +182223,22 @@ func ParseRemoveProjectMemberV2HTTPResponse(rsp *http.Response) (*RemoveProjectM
 	return response, nil
 }
 
-// ParseListOrcStatesHTTPResponse parses an HTTP response from a ListOrcStatesWithResponse call
-func ParseListOrcStatesHTTPResponse(rsp *http.Response) (*ListOrcStatesHTTPResponse, error) {
+// ParseListOrcEnvironmentsHTTPResponse parses an HTTP response from a ListOrcEnvironmentsWithResponse call
+func ParseListOrcEnvironmentsHTTPResponse(rsp *http.Response) (*ListOrcEnvironmentsHTTPResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ListOrcStatesHTTPResponse{
+	response := &ListOrcEnvironmentsHTTPResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListOrcStatesOutput
+		var dest ListOrcEnvironmentsOutput
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -174946,15 +182452,15 @@ func ParseListOrcStatesHTTPResponse(rsp *http.Response) (*ListOrcStatesHTTPRespo
 	return response, nil
 }
 
-// ParseDeleteOrcStateHTTPResponse parses an HTTP response from a DeleteOrcStateWithResponse call
-func ParseDeleteOrcStateHTTPResponse(rsp *http.Response) (*DeleteOrcStateHTTPResponse, error) {
+// ParseDeleteOrcEnvironmentHTTPResponse parses an HTTP response from a DeleteOrcEnvironmentWithResponse call
+func ParseDeleteOrcEnvironmentHTTPResponse(rsp *http.Response) (*DeleteOrcEnvironmentHTTPResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteOrcStateHTTPResponse{
+	response := &DeleteOrcEnvironmentHTTPResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -175079,8 +182585,234 @@ func ParseDeleteOrcStateHTTPResponse(rsp *http.Response) (*DeleteOrcStateHTTPRes
 		}
 		response.ApplicationproblemJSON409 = &dest
 
-	case rsp.StatusCode == 412:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOrcEnvironmentHTTPResponse parses an HTTP response from a GetOrcEnvironmentWithResponse call
+func ParseGetOrcEnvironmentHTTPResponse(rsp *http.Response) (*GetOrcEnvironmentHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOrcEnvironmentHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrcEnvironmentOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest struct {
@@ -175110,6 +182842,919 @@ func ParseDeleteOrcStateHTTPResponse(rsp *http.Response) (*DeleteOrcStateHTTPRes
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOrcNodesHTTPResponse parses an HTTP response from a ListOrcNodesWithResponse call
+func ParseListOrcNodesHTTPResponse(rsp *http.Response) (*ListOrcNodesHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrcNodesHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListOrcNodesOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOrcNodeHTTPResponse parses an HTTP response from a GetOrcNodeWithResponse call
+func ParseGetOrcNodeHTTPResponse(rsp *http.Response) (*GetOrcNodeHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOrcNodeHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetOrcNodeOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOrcSnapshotHTTPResponse parses an HTTP response from a GetOrcSnapshotWithResponse call
+func ParseGetOrcSnapshotHTTPResponse(rsp *http.Response) (*GetOrcSnapshotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOrcSnapshotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetOrcSnapshotHTTPResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value any
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParsePutOrcSnapshotHTTPResponse parses an HTTP response from a PutOrcSnapshotWithResponse call
+func ParsePutOrcSnapshotHTTPResponse(rsp *http.Response) (*PutOrcSnapshotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutOrcSnapshotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrcSnapshotVersionOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OrcSnapshotVersionOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case rsp.StatusCode == 412:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
 
 	case rsp.StatusCode == 428:
 		break // No content-type
@@ -175172,6 +183817,29 @@ func ParseDeleteOrcStateHTTPResponse(rsp *http.Response) (*DeleteOrcStateHTTPRes
 		}
 		response.ApplicationproblemJSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers PutOrcSnapshotHTTPResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value any
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 201:
+		var headers PutOrcSnapshotHTTPResponse201Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value any
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers201 = &headers
 	}
 
 	return response, nil
@@ -176612,6 +185280,1616 @@ func ParseUpdateProductV2HTTPResponse(rsp *http.Response) (*UpdateProductV2HTTPR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ProductOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListSlotsHTTPResponse parses an HTTP response from a ListSlotsWithResponse call
+func ParseListSlotsHTTPResponse(rsp *http.Response) (*ListSlotsHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSlotsHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListSlotsOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSlotHTTPResponse parses an HTTP response from a CreateSlotWithResponse call
+func ParseCreateSlotHTTPResponse(rsp *http.Response) (*CreateSlotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSlotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSlotHTTPResponse parses an HTTP response from a GetSlotWithResponse call
+func ParseGetSlotHTTPResponse(rsp *http.Response) (*GetSlotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSlotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAssignSlotHTTPResponse parses an HTTP response from a AssignSlotWithResponse call
+func ParseAssignSlotHTTPResponse(rsp *http.Response) (*AssignSlotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AssignSlotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelSlotHTTPResponse parses an HTTP response from a CancelSlotWithResponse call
+func ParseCancelSlotHTTPResponse(rsp *http.Response) (*CancelSlotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelSlotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddSlotCandidatesHTTPResponse parses an HTTP response from a AddSlotCandidatesWithResponse call
+func ParseAddSlotCandidatesHTTPResponse(rsp *http.Response) (*AddSlotCandidatesHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddSlotCandidatesHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			// Detail Example: Human-readable description.
+			Detail string `json:"detail"`
+
+			// ErrorCode Machine-readable error code: the last path segment of `type`.
+			//
+			// Example: ERROR_CODE
+			ErrorCode string `json:"error_code"`
+
+			// Field The request field the error is about, by its name in the body (on a tool run, in `input`), on the errors that name one: so far the value a Layer tool fixes on an `INFERENCE_TOOL_PIN_MISMATCH`, and the scale factor on an `INFERENCE_TOOL_UPSCALE_COPIES_SOURCE`. Absent otherwise, even when `detail` names a field.
+			//
+			// Example: tileability
+			Field *string `json:"field,omitempty"`
+
+			// Status Example: 400
+			Status int `json:"status"`
+
+			// Title Example: Error Title
+			Title string `json:"title"`
+
+			// Type Example: https://api.layer.ai/errors/ERROR_CODE
+			Type string `json:"type"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFillSlotHTTPResponse parses an HTTP response from a FillSlotWithResponse call
+func ParseFillSlotHTTPResponse(rsp *http.Response) (*FillSlotHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FillSlotHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlotOutput
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
