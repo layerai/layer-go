@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/layerai/layer-go/compare/v0.6.0...v0.7.0) (2026-12-22)
+
+
+### Features
+
+* update the API to Layer's current schema, with slots ([#14](https://github.com/layerai/layer-go/issues/14)) ([87af0e6](https://github.com/layerai/layer-go/commit/87af0e6052ec11cf675b388910b81219fe61d26a))
+
 ## [0.6.0](https://github.com/layerai/layer-go/compare/v0.5.0...v0.6.0) (2026-12-20)
 
 
